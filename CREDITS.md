@@ -52,3 +52,13 @@ All Ro-Studio source code, UI, Android runtime, plugins, and clean-room modules 
 - **MPL-2.0 Crates (Unmodified Larger-Work Dependencies)**: `option-ext` (`0.2.0`) and `symphonia` / `symphonia-*` (`0.5.5`) are licensed under the Mozilla Public License 2.0. Unmodified upstream source code is available at `https://crates.io/crates/option-ext` and `https://crates.io/crates/symphonia`.
 - **Bundled Fallback Fonts**: `epaint_default_fonts` (`0.36.2`) includes fonts under SIL OFL-1.1 and Ubuntu Font Licence 1.0.
 - **Pre-Fork MIT Baseline**: Retained verbatim in [`LICENSE-MIT`](LICENSE-MIT).
+
+## Android GPU Driver & Native Runtime Attributions
+
+| Component | License | Notes |
+|---|---|---|
+| **Mesa Turnip** (Freedreno Vulkan driver) | MIT | Adreno Vulkan driver compatibility / optional user-loaded driver support (`https://mesa3d.org/`) |
+| **Mesa PanVK** (Panfrost Vulkan driver) | MIT | Mali Vulkan driver compatibility / optional user-loaded driver support (`https://mesa3d.org/`) |
+| **libadrenotools** | BSD-2-Clause | Android Adreno Vulkan driver loading utilities (`https://github.com/bylaws/libadrenotools`) |
+| **libshadowhook** / **libbytehook** | MIT | Android native inline/PLT hook libraries (`https://github.com/bytedance/android-inline-hook`, `https://github.com/bytedance/bhook`) |
+| **LLVM `compiler-rt`** (`clear_cache.c`) | Apache-2.0 WITH LLVM-exception | AArch64 instruction-cache flush adapted in `vendor/luau0-src/luau/CodeGen/src/CodeAllocator.cpp` (`https://llvm.org/LICENSE.txt`) |

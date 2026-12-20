@@ -86,6 +86,11 @@ jobs:
       - name: Install Linux audio/input dev headers
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libasound2-dev libudev-dev
 
+      - name: Enforce zero GPL/LGPL/AGPL dependencies (cargo-deny)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses
+
       - name: Run core, API, IntelliSense, import & accessibility unit tests
         env:
           CARGO_PROFILE_TEST_DEBUG: 0

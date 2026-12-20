@@ -5,12 +5,16 @@ Copyright (c) 2026 Ro-Studio / LogosForge Studios. All rights reserved.
 1. DEFINITIONS
 ================================================================================
 
-"Licensor" means Ro-Studio / LogosForge Studios, the sole copyright holder and
-project owner of this Software.
+"Licensor" means Ro-Studio / LogosForge Studios, the copyright holder and
+project owner of Ro-Studio's original source code, modifications, Android
+runtime, UI, plugins, clean-room modules, and collective work (excluding
+pre-fork MIT baseline components listed in LICENSE-MIT and third-party
+open-source components listed in CREDITS.md).
 
-"Software" means the Ro-Studio source code, compiled binaries, Android APK
-packages, assets, icons, shaders, documentation, and accompanying files
-distributed in this repository or through official Licensor releases.
+"Software" means the Ro-Studio collective work, original source code,
+modifications, compiled binaries, Android APK packages, assets, icons, shaders,
+documentation, and accompanying files distributed in this repository or through
+official Licensor releases, subject to the carve-outs in Section 6.
 
 "Official Distribution Channel" means the official GitHub repository
 (https://github.com/ro-stud/Ro-Studio) and official GitHub Releases page
@@ -128,12 +132,16 @@ primary attribution to the Official Distribution Channel.
 6. THIRD-PARTY OPEN-SOURCE COMPONENTS
 ================================================================================
 
-The Software incorporates permissive third-party open-source libraries, icons,
-and fonts (such as MIT, Apache-2.0, BSD, Zlib, and SIL OFL-1.1 components).
-Those third-party components remain governed by their respective licenses, as
-documented in CREDITS.md. Nothing in this License restricts any rights granted
-to you by those third-party licenses with respect to those standalone
-third-party components.
+The Software incorporates pre-fork MIT-licensed baseline components
+(Copyright (c) 2026 rustudio contributors, retained in LICENSE-MIT) as well as
+third-party open-source libraries, drivers, icons, and fonts (such as MIT,
+Apache-2.0, Apache-2.0 WITH LLVM-exception, BSD-2-Clause, BSD-3-Clause,
+MPL-2.0, Zlib, SIL OFL-1.1, and Ubuntu Font Licence 1.0 components), as
+documented in CREDITS.md. LogosForge Studios claims copyright solely in its
+original code, modifications, and collective work; those pre-fork baseline
+files and third-party components remain governed by their respective licenses.
+Nothing in this License restricts any rights granted to you by LICENSE-MIT or
+by those third-party licenses with respect to those standalone components.
 
 ================================================================================
 7. TERMINATION

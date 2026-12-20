@@ -16,7 +16,7 @@ local toolbar = plugin:CreateToolbar("Camera Shakify")
 local toggleBtn = toolbar:CreateButton(
 	"CameraShakifyToggle",
 	"Open procedural 6-DOF Camera Shakify panel",
-	"rbxassetid://6031280882",
+	"",
 	"Camera Shakify"
 )
 
