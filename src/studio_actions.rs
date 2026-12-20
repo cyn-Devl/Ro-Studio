@@ -1665,34 +1665,86 @@ impl Editor {
         rostudio_core::rostudio_settings::tick();
     }
 
-    /// File > About rostudio.
+    /// File > About Ro-Studio (with Open Source Licenses modal).
     pub fn about_ui(&mut self, ctx: &egui::Context) {
-        if !self.ui.about {
-            return;
-        }
-        let mut open = true;
-        egui::Window::new("About Ro-Studio")
-            .order(egui::Order::Foreground)
-            .open(&mut open)
-            .collapsible(false)
-            .resizable(false)
-            .show(ctx, |ui| {
-                crate::icons::logo(ui, 32.0);
-                ui.label(RichText::new(format!("Ro-Studio {}", env!("CARGO_PKG_VERSION"))).strong());
-                ui.label("A native editor for Roblox places. Not made by Roblox.");
-                ui.label("Icons: Tabler Icons (MIT). See CREDITS.md.");
-                ui.add_space(6.0);
-                ui.horizontal(|ui| {
-                    if ui.link("Discord").clicked() {
-                        crate::browser::open_url(ctx, "https://discord.gg/WpWHUzXDsR");
-                    }
-                    ui.label("·");
-                    if ui.link("GitHub").clicked() {
-                        crate::browser::open_url(ctx, "https://github.com/ro-stud/Ro-Studio");
-                    }
+        let licenses_id = egui::Id::new("rostudio_open_source_licenses_open");
+        let mut show_licenses = ctx.data(|d| d.get_temp::<bool>(licenses_id).unwrap_or(false));
+
+        if self.ui.about {
+            let mut open = true;
+            egui::Window::new("About Ro-Studio")
+                .order(egui::Order::Foreground)
+                .open(&mut open)
+                .collapsible(false)
+                .resizable(false)
+                .show(ctx, |ui| {
+                    crate::icons::logo(ui, 32.0);
+                    ui.label(RichText::new(format!("Ro-Studio {}", env!("CARGO_PKG_VERSION"))).strong());
+                    ui.label("A native Luau and .rbxl/.rbxlx 3D creation engine.");
+                    ui.label("Copyright (c) 2026 LogosForge Studios. See LICENSE & CREDITS.md.");
+                    ui.add_space(6.0);
+                    ui.horizontal(|ui| {
+                        if ui.button("Open Source Licenses").clicked() {
+                            show_licenses = true;
+                        }
+                        if ui.link("Discord").clicked() {
+                            crate::browser::open_url(ctx, "https://discord.gg/WpWHUzXDsR");
+                        }
+                        ui.label("·");
+                        if ui.link("GitHub").clicked() {
+                            crate::browser::open_url(ctx, "https://github.com/ro-stud/Ro-Studio");
+                        }
+                    });
                 });
-            });
-        self.ui.about = open;
+            self.ui.about = open;
+        }
+
+        if show_licenses {
+            let mut lic_open = true;
+            egui::Window::new("Open Source Licenses")
+                .order(egui::Order::Foreground)
+                .open(&mut lic_open)
+                .collapsible(false)
+                .default_size(egui::vec2(520.0, 380.0))
+                .show(ctx, |ui| {
+                    egui::ScrollArea::vertical().show(ui, |ui| {
+                        ui.label(RichText::new("Pre-Fork MIT Baseline (LICENSE-MIT)").strong());
+                        ui.label("Copyright (c) 2026 rustudio contributors — MIT License.");
+                        ui.add_space(6.0);
+
+                        ui.label(RichText::new("Android GPU Drivers & Native Runtime").strong());
+                        ui.label("• Mesa Turnip (Freedreno Vulkan) — MIT License");
+                        ui.label("• Mesa PanVK (Panfrost Vulkan) — MIT License");
+                        ui.label("• libadrenotools — BSD-2-Clause License");
+                        ui.label("• libshadowhook / libbytehook — MIT License");
+                        ui.label("• LLVM compiler-rt (clear_cache.c) — Apache-2.0 WITH LLVM-exception");
+                        ui.add_space(6.0);
+
+                        ui.label(RichText::new("MPL-2.0 Dependencies (Source Links)").strong());
+                        ui.horizontal(|ui| {
+                            ui.label("• symphonia / symphonia-* (MPL-2.0):");
+                            if ui.link("crates.io/crates/symphonia").clicked() {
+                                crate::browser::open_url(ctx, "https://crates.io/crates/symphonia");
+                            }
+                        });
+                        ui.horizontal(|ui| {
+                            ui.label("• option-ext (MPL-2.0):");
+                            if ui.link("crates.io/crates/option-ext").clicked() {
+                                crate::browser::open_url(ctx, "https://crates.io/crates/option-ext");
+                            }
+                        });
+                        ui.add_space(6.0);
+
+                        ui.label(RichText::new("Vendored Crates, Fonts & Icons").strong());
+                        ui.label("• luau0-src, mlua, rbx_dom_weak, egui_dock — MIT");
+                        ui.label("• egui, egui-wgpu, epaint — MIT OR Apache-2.0");
+                        ui.label("• rapier3d, parry3d, winit — Apache-2.0; rustls — Apache-2.0 / ISC / MIT");
+                        ui.label("• Tabler Icons — MIT; Plus Jakarta Sans & Great Vibes — SIL OFL-1.1");
+                    });
+                });
+            show_licenses = lic_open;
+        }
+        ctx.data_mut(|d| d.insert_temp(licenses_id, show_licenses));
     }
 }
 

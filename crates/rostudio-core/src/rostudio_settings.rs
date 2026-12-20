@@ -1562,15 +1562,13 @@ pub fn set_show_view_selector(on: bool) {
 }
 
 pub fn virtual_mouse_enabled() -> bool {
-    resolve_bool_opt(
-        env("ROSTUDIO_VIRTUAL_MOUSE").as_deref(),
-        saved("virtual_mouse").as_ref(),
-        bool_default("virtual_mouse"),
-    )
+    let override_env = env("ROSTUDIO_VIRTUAL_MOUSE");
+    let persisted = saved("virtual_mouse");
+    resolve_bool_opt(override_env.as_deref(), persisted.as_ref(), bool_default("virtual_mouse"))
 }
 
-pub fn set_virtual_mouse_enabled(on: bool) {
-    set_bool("virtual_mouse", on);
+pub fn set_virtual_mouse_enabled(enabled: bool) {
+    set_bool("virtual_mouse", enabled);
 }
 
 pub fn virtual_mouse_sensitivity_id() -> &'static str {
@@ -1578,72 +1576,61 @@ pub fn virtual_mouse_sensitivity_id() -> &'static str {
 }
 
 pub fn virtual_mouse_sensitivity() -> f32 {
-    let raw = virtual_mouse_sensitivity_id().trim().trim_end_matches(|c: char| c == 'x' || c == 'X');
-    raw.parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0).unwrap_or(1.0)
+    parse_scale_multiplier(virtual_mouse_sensitivity_id()).unwrap_or(1.0)
 }
 
-pub fn set_virtual_mouse_sensitivity(id: &str) {
-    set_choice("virtual_mouse_sensitivity", id, "1.0x");
+pub fn set_virtual_mouse_sensitivity(choice_id: &str) {
+    set_choice("virtual_mouse_sensitivity", choice_id, "1.0x");
 }
 
 pub fn virtual_mouse_auto_hide() -> bool {
-    resolve_bool_opt(
-        env("ROSTUDIO_VIRTUAL_MOUSE_AUTO_HIDE").as_deref(),
-        saved("virtual_mouse_auto_hide").as_ref(),
-        bool_default("virtual_mouse_auto_hide"),
-    )
+    let override_env = env("ROSTUDIO_VIRTUAL_MOUSE_AUTO_HIDE");
+    let persisted = saved("virtual_mouse_auto_hide");
+    resolve_bool_opt(override_env.as_deref(), persisted.as_ref(), bool_default("virtual_mouse_auto_hide"))
 }
 
-pub fn set_virtual_mouse_auto_hide(on: bool) {
-    set_bool("virtual_mouse_auto_hide", on);
+pub fn set_virtual_mouse_auto_hide(enabled: bool) {
+    set_bool("virtual_mouse_auto_hide", enabled);
 }
 
 pub fn virtual_mouse_tap_click() -> bool {
-    resolve_bool_opt(
-        env("ROSTUDIO_VIRTUAL_MOUSE_TAP_CLICK").as_deref(),
-        saved("virtual_mouse_tap_click").as_ref(),
-        bool_default("virtual_mouse_tap_click"),
-    )
+    let override_env = env("ROSTUDIO_VIRTUAL_MOUSE_TAP_CLICK");
+    let persisted = saved("virtual_mouse_tap_click");
+    resolve_bool_opt(override_env.as_deref(), persisted.as_ref(), bool_default("virtual_mouse_tap_click"))
 }
 
-pub fn set_virtual_mouse_tap_click(on: bool) {
-    set_bool("virtual_mouse_tap_click", on);
+pub fn set_virtual_mouse_tap_click(enabled: bool) {
+    set_bool("virtual_mouse_tap_click", enabled);
 }
 
 pub fn virtual_mouse_double_tap_drag() -> bool {
-    resolve_bool_opt(
-        env("ROSTUDIO_VIRTUAL_MOUSE_DOUBLE_TAP_DRAG").as_deref(),
-        saved("virtual_mouse_double_tap_drag").as_ref(),
-        bool_default("virtual_mouse_double_tap_drag"),
-    )
+    let override_env = env("ROSTUDIO_VIRTUAL_MOUSE_DOUBLE_TAP_DRAG");
+    let persisted = saved("virtual_mouse_double_tap_drag");
+    resolve_bool_opt(override_env.as_deref(), persisted.as_ref(), bool_default("virtual_mouse_double_tap_drag"))
 }
 
-pub fn set_virtual_mouse_double_tap_drag(on: bool) {
-    set_bool("virtual_mouse_double_tap_drag", on);
+pub fn set_virtual_mouse_double_tap_drag(enabled: bool) {
+    set_bool("virtual_mouse_double_tap_drag", enabled);
 }
 
 pub fn virtual_mouse_two_finger_rmb() -> bool {
-    resolve_bool_opt(
-        env("ROSTUDIO_VIRTUAL_MOUSE_TWO_FINGER_RMB").as_deref(),
-        saved("virtual_mouse_two_finger_rmb").as_ref(),
-        bool_default("virtual_mouse_two_finger_rmb"),
-    )
+    let override_env = env("ROSTUDIO_VIRTUAL_MOUSE_TWO_FINGER_RMB");
+    let persisted = saved("virtual_mouse_two_finger_rmb");
+    resolve_bool_opt(override_env.as_deref(), persisted.as_ref(), bool_default("virtual_mouse_two_finger_rmb"))
 }
 
-pub fn set_virtual_mouse_two_finger_rmb(on: bool) {
-    set_bool("virtual_mouse_two_finger_rmb", on);
+pub fn set_virtual_mouse_two_finger_rmb(enabled: bool) {
+    set_bool("virtual_mouse_two_finger_rmb", enabled);
 }
 
 pub fn virtual_mouse_natural_scroll() -> bool {
-    resolve_bool_opt(
-        env("ROSTUDIO_VIRTUAL_MOUSE_NATURAL_SCROLL").as_deref(),
-        saved("virtual_mouse_natural_scroll").as_ref(),
-        bool_default("virtual_mouse_natural_scroll"),
-    )
+    let override_env = env("ROSTUDIO_VIRTUAL_MOUSE_NATURAL_SCROLL");
+    let persisted = saved("virtual_mouse_natural_scroll");
+    resolve_bool_opt(override_env.as_deref(), persisted.as_ref(), bool_default("virtual_mouse_natural_scroll"))
 }
 
-pub fn set_virtual_mouse_natural_scroll(on: bool) {
-    set_bool("virtual_mouse_natural_scroll", on);
+pub fn set_virtual_mouse_natural_scroll(enabled: bool) {
+    set_bool("virtual_mouse_natural_scroll", enabled);
 }
 
 pub fn virtual_mouse_scroll_speed_id() -> &'static str {
@@ -1651,12 +1638,16 @@ pub fn virtual_mouse_scroll_speed_id() -> &'static str {
 }
 
 pub fn virtual_mouse_scroll_speed() -> f32 {
-    let raw = virtual_mouse_scroll_speed_id().trim().trim_end_matches(|c: char| c == 'x' || c == 'X');
-    raw.parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0).unwrap_or(1.0)
+    parse_scale_multiplier(virtual_mouse_scroll_speed_id()).unwrap_or(1.0)
 }
 
-pub fn set_virtual_mouse_scroll_speed(id: &str) {
-    set_choice("virtual_mouse_scroll_speed", id, "1.0x");
+pub fn set_virtual_mouse_scroll_speed(choice_id: &str) {
+    set_choice("virtual_mouse_scroll_speed", choice_id, "1.0x");
+}
+
+fn parse_scale_multiplier(text: &str) -> Option<f32> {
+    let cleaned = text.trim().trim_end_matches(['x', 'X']);
+    cleaned.parse::<f32>().ok().filter(|v| v.is_finite() && *v > 0.0)
 }
 
 pub const VIRTUAL_MOUSE_OPACITY_DEFAULT: u64 = 90;
@@ -1664,34 +1655,34 @@ pub const VIRTUAL_MOUSE_OPACITY_MIN: u64 = 25;
 pub const VIRTUAL_MOUSE_OPACITY_MAX: u64 = 100;
 
 pub fn parse_virtual_mouse_opacity_pct(raw: &str) -> Option<u64> {
-    let t = raw.trim().trim_end_matches(|c: char| c == '%' || c.is_whitespace());
-    if let Ok(n) = t.parse::<u64>() {
-        return Some(n.clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX));
+    let trimmed = raw.trim().trim_end_matches(|ch: char| ch == '%' || ch.is_whitespace());
+    if let Ok(whole) = trimmed.parse::<u64>() {
+        return Some(whole.clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX));
     }
-    let f: f64 = t.parse().ok()?;
-    if f.is_finite() && f >= 0.0 {
-        Some((f.round() as u64).clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX))
+    let float_val = trimmed.parse::<f64>().ok()?;
+    if float_val.is_finite() && float_val >= 0.0 {
+        Some((float_val.round() as u64).clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX))
     } else {
         None
     }
 }
 
 pub fn virtual_mouse_opacity_pct() -> u64 {
-    if let Some(raw) = env("ROSTUDIO_VIRTUAL_MOUSE_OPACITY") {
-        if let Some(n) = parse_virtual_mouse_opacity_pct(&raw) {
-            return n;
+    if let Some(env_val) = env("ROSTUDIO_VIRTUAL_MOUSE_OPACITY") {
+        if let Some(parsed) = parse_virtual_mouse_opacity_pct(&env_val) {
+            return parsed;
         }
     }
-    if let Some(val) = saved("virtual_mouse_opacity") {
-        if let Some(n) = val.as_u64() {
-            return n.clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX);
+    if let Some(stored) = saved("virtual_mouse_opacity") {
+        if let Some(u) = stored.as_u64() {
+            return u.clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX);
         }
-        if let Some(f) = val.as_f64().filter(|f| f.is_finite() && *f >= 0.0) {
+        if let Some(f) = stored.as_f64().filter(|v| v.is_finite() && *v >= 0.0) {
             return (f.round() as u64).clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX);
         }
-        if let Some(s) = val.as_str() {
-            if let Some(n) = parse_virtual_mouse_opacity_pct(s) {
-                return n;
+        if let Some(s) = stored.as_str() {
+            if let Some(parsed) = parse_virtual_mouse_opacity_pct(s) {
+                return parsed;
             }
         }
     }
@@ -1699,25 +1690,24 @@ pub fn virtual_mouse_opacity_pct() -> u64 {
 }
 
 pub fn virtual_mouse_opacity() -> f32 {
-    (virtual_mouse_opacity_pct() as f32 / 100.0).clamp(0.25, 1.0)
+    virtual_mouse_opacity_pct() as f32 / 100.0
 }
 
 pub fn set_virtual_mouse_opacity_pct(pct: u64) {
     let clamped = pct.clamp(VIRTUAL_MOUSE_OPACITY_MIN, VIRTUAL_MOUSE_OPACITY_MAX);
-    set(
-        "virtual_mouse_opacity",
-        (clamped != VIRTUAL_MOUSE_OPACITY_DEFAULT).then(|| Value::from(clamped)),
-    );
+    let next = (clamped != VIRTUAL_MOUSE_OPACITY_DEFAULT).then_some(Value::from(clamped));
+    set("virtual_mouse_opacity", next);
 }
 
-static VIRTUAL_MOUSE_RESET: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+static VIRTUAL_MOUSE_RESET_FLAG: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
 
 pub fn request_virtual_mouse_reset() {
-    VIRTUAL_MOUSE_RESET.store(true, Ordering::Relaxed);
+    VIRTUAL_MOUSE_RESET_FLAG.store(true, std::sync::atomic::Ordering::Release);
 }
 
 pub fn take_virtual_mouse_reset() -> bool {
-    VIRTUAL_MOUSE_RESET.swap(false, Ordering::Relaxed)
+    VIRTUAL_MOUSE_RESET_FLAG.swap(false, std::sync::atomic::Ordering::AcqRel)
 }
 
 pub fn display_cutout_mode() -> &'static str {

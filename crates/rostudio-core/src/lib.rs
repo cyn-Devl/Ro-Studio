@@ -47,6 +47,7 @@ pub type RefMap = std::collections::HashMap<rbx_dom_weak::types::Ref, rbx_dom_we
 pub mod editable_source;
 pub mod attachment;
 pub mod game_settings;
+pub mod client_flags;
 pub mod rostudio_settings;
 pub mod fbx;
 pub mod fbx_anim;

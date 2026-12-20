@@ -17,16 +17,16 @@ use std::sync::atomic::{AtomicBool, Ordering};
 // (false when the surface lacked Mailbox and fell back to Fifo, e.g. Metal
 // or OpenGL, so native_loop.rs doesn't double-pace Fifo with a software timer).
 static ROOT_SURFACE_MAILBOX: AtomicBool = AtomicBool::new(false);
-static RUNTIME_PRESENT_MODE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+static PRESENT_MODE_OVERRIDE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 
-/// rostudio: returns whether the root window's configured surface is actually
-/// presenting in `PresentMode::Mailbox` (as opposed to falling back to `Fifo`).
+/// Returns true when the root surface is configured with `PresentMode::Mailbox`.
 pub fn root_surface_uses_mailbox() -> bool {
     ROOT_SURFACE_MAILBOX.load(Ordering::Relaxed)
 }
 
+/// Sets a process-wide runtime `wgpu::PresentMode` override applied on surface reconfigure.
 pub fn set_runtime_present_mode(mode: wgpu::PresentMode) {
-    let encoded = match mode {
+    let code: u8 = match mode {
         wgpu::PresentMode::AutoVsync => 1,
         wgpu::PresentMode::AutoNoVsync => 2,
         wgpu::PresentMode::Fifo => 3,
@@ -34,11 +34,11 @@ pub fn set_runtime_present_mode(mode: wgpu::PresentMode) {
         wgpu::PresentMode::Immediate => 5,
         wgpu::PresentMode::Mailbox => 6,
     };
-    RUNTIME_PRESENT_MODE.store(encoded, Ordering::Relaxed);
+    PRESENT_MODE_OVERRIDE.store(code, Ordering::Release);
 }
 
 fn runtime_present_mode() -> Option<wgpu::PresentMode> {
-    match RUNTIME_PRESENT_MODE.load(Ordering::Relaxed) {
+    match PRESENT_MODE_OVERRIDE.load(Ordering::Acquire) {
         1 => Some(wgpu::PresentMode::AutoVsync),
         2 => Some(wgpu::PresentMode::AutoNoVsync),
         3 => Some(wgpu::PresentMode::Fifo),
