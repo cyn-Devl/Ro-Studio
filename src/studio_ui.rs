@@ -756,6 +756,12 @@ mod tests {
     }
 
     #[test]
+    fn compact_action_bar_is_enabled_by_default() {
+        let ui = UiState::default();
+        assert!(ui.compact_action_bar);
+    }
+
+    #[test]
     fn server_clients_available_and_default_count() {
         assert!(RunType::ServerClients.available());
         let ui = UiState::default();
