@@ -493,7 +493,7 @@ pub fn default_placement_for(
         return (pos, size);
     }
 
-    let right_col_w = (bounds.width() * 0.28).clamp(240.0, 340.0).min(w_avail);
+    let right_col_w = (bounds.width() * 0.37).clamp(360.0, 620.0).min(w_avail);
     let left_col_w = (bounds.width() * 0.26).clamp(240.0, 320.0).min(w_avail);
     let bottom_h = (bounds.height() * 0.28).clamp(140.0, 240.0).min(h_avail);
     let right_top_h = ((h_avail - PLACEMENT_GAP) * 0.48)
@@ -505,8 +505,13 @@ pub fn default_placement_for(
 
     let (pref_pos, pref_size) = match tab_key {
         "explorer" => {
-            let size = Vec2::new(right_col_w, right_top_h);
-            let pos = Pos2::new(bounds.min.x + PLACEMENT_MARGIN, bounds.min.y + PLACEMENT_MARGIN);
+            // The reference workspace keeps Explorer as a large floating drawer
+            // on the right, with the vertical panel rail immediately to its left.
+            let size = Vec2::new(right_col_w, (h_avail * 0.86).min(h_avail));
+            let pos = Pos2::new(
+                bounds.max.x - PLACEMENT_MARGIN - size.x,
+                bounds.min.y + 72.0_f32.min((bounds.height() * 0.12).max(PLACEMENT_MARGIN)),
+            );
             (pos, size)
         }
         "properties" | "file_sync" => {
