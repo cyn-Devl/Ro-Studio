@@ -2579,8 +2579,16 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                             .show(|ui| self.snap_widget(ui));
                         let focus = self.rb_icon(ui, "focus-2", None, "Focus", false, self.can_focus_or_lock_camera());
                         if focus.clicked() { self.focus_camera_on_selection(); }
-                        let fly = self.rb_icon(ui, "gamepad-2", None, "Fly", self.game.cam.fly, true);
-                        if fly.clicked() { self.game.cam.fly = !self.game.cam.fly; }
+                        let fly_active = self.game.cam.mode == rostudio_render::camera::CameraMode::Fly;
+                        let fly = self.rb_icon(ui, "gamepad-2", None, "Fly", fly_active, true);
+                        if fly.clicked() {
+                            self.game.cam.mode = if fly_active {
+                                rostudio_render::camera::CameraMode::Orbit
+                            } else {
+                                rostudio_render::camera::CameraMode::Fly
+                            };
+                            self.game.cam.basis = None;
+                        }
                     });
                 });
             });
