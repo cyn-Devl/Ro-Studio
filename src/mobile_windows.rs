@@ -468,6 +468,23 @@ pub fn default_placement_for(
     // Open panels as roomy, near-full-width cards with enough height to work,
     // then let the user drag, resize, collapse, or stack them as desired.
     if bounds.width() < 720.0 {
+        let shared_drawer = matches!(
+            tab_key,
+            "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager"
+        );
+        if shared_drawer {
+            // Keep a narrow but usable viewport lane for the vertical tool rail.
+            // The active panel occupies the right side, just like the landscape layout.
+            let panel_w = (bounds.width() * 0.72).min(w_avail).max(DEFAULT_MIN_SIZE[0].min(bounds.width()));
+            let panel_h = (bounds.height() * 0.78).min(h_avail).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
+            let size = Vec2::new(panel_w, panel_h);
+            let pos = Pos2::new(
+                (bounds.max.x - PLACEMENT_MARGIN - panel_w).max(bounds.min.x),
+                (bounds.min.y + 72.0_f32.min((bounds.height() * 0.12).max(PLACEMENT_MARGIN)))
+                    .min(bounds.max.y - PLACEMENT_MARGIN - panel_h),
+            );
+            return (pos, size);
+        }
         let panel_w = (bounds.width() * 0.92).min(w_avail).max(DEFAULT_MIN_SIZE[0].min(bounds.width()));
         let panel_h = (bounds.height() * 0.62).min(h_avail).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
         let size = Vec2::new(panel_w, panel_h);
