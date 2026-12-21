@@ -98,6 +98,10 @@ pub struct UiState {
     pub tab: RibbonTab,
     /// Collapse the horizontal ribbon into the floating viewport icon palette.
     pub ribbon_collapsed: bool,
+    /// User-hidden command groups in the ribbon. Presentation only; commands remain available in menus.
+    pub hidden_ribbon_groups: std::collections::HashSet<&'static str>,
+    /// Keep the compact action bar visible independently of full ribbon collapse.
+    pub compact_action_bar: bool,
     /// Active Script tab `Ref` when Scripting mode is currently active (transient, not persisted).
     pub active_script_ref: Option<rbx_dom_weak::types::Ref>,
     /// True when the 3D ribbon is auto-collapsed because a Script tab is active (transient, not persisted).
@@ -166,6 +170,8 @@ impl Default for UiState {
         UiState {
             tab: RibbonTab::Home,
             ribbon_collapsed: false,
+            hidden_ribbon_groups: std::collections::HashSet::new(),
+            compact_action_bar: true,
             active_script_ref: None,
             ribbon_script_auto_collapsed: false,
             ribbon_script_user_expanded: false,
@@ -212,6 +218,25 @@ impl Default for UiState {
 }
 
 impl UiState {
+    /// Hide or show a named ribbon group without disabling editor commands.
+    pub fn set_ribbon_group_visible(&mut self, group: &'static str, visible: bool) {
+        if visible {
+            self.hidden_ribbon_groups.remove(group);
+        } else {
+            self.hidden_ribbon_groups.insert(group);
+        }
+    }
+
+    /// Restore all ribbon groups to their default visible state.
+    pub fn reset_ribbon_visibility(&mut self) {
+        self.hidden_ribbon_groups.clear();
+    }
+
+    /// Whether a named ribbon group should be rendered.
+    pub fn ribbon_group_visible(&self, group: &'static str) -> bool {
+        !self.hidden_ribbon_groups.contains(group)
+    }
+
     /// Returns `true` when the horizontal 3D ribbon should be collapsed (either
     /// explicitly collapsed by the user or auto-collapsed for Scripting mode).
     pub fn effective_ribbon_collapsed(&self) -> bool {
