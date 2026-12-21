@@ -876,18 +876,18 @@ impl Editor {
                                     act_row(ui, "terminal", "Output", "panel_output");
                                     act_row(ui, "rs-assistant", "Assistant", "panel_assistant");
                                     act_row(ui, "tools", "Toolbox", "toolbox");
-                                    act_row(ui, "file-sync", "File Sync", "file_sync");
-                                    act_row(ui, "history", "Activity History", "activity_history");
-                                    act_row(ui, "folder-open", "Asset Manager", "asset_manager");
+                                    act_row(ui, "file-import", "File Sync", "file_sync");
+                                    act_row(ui, "activity", "Activity History", "activity_history");
+                                    act_row(ui, "cube", "Asset Manager", "asset_manager");
                                     ui.separator();
                                     ui.label("Workspace");
-                                    act_row(ui, "panels-top-left", "Dock All Windows", "dock_all");
-                                    act_row(ui, "layout-dashboard", "Reset Workspace Layout", "reset_layout");
+                                    act_row(ui, "app-window", "Dock All Windows", "dock_all");
+                                    act_row(ui, "cube", "Reset Workspace Layout", "reset_layout");
                                     act_row(ui, "app-window", "Floating Mobile Windows", "mobile_floating_windows");
                                 }
                                 ui.separator();
                                 let compact_enabled = ed.ui.compact_action_bar;
-                                if row(ui, "layout-dashboard", "Compact Quick Actions", true, compact_enabled) {
+                                if row(ui, "app-window", "Compact Quick Actions", true, compact_enabled) {
                                     compact_action_bar_change = Some(!compact_enabled);
                                 }
                                 ui.label("Ribbon tabs");
