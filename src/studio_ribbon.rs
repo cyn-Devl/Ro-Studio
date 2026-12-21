@@ -2498,462 +2498,179 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         joystick_zone: Option<egui::Rect>,
         has_view_selector: bool,
     ) -> Vec<egui::Rect> {
-        let mut rects = Vec::with_capacity(5);
-        if rect.width() < 120.0 || rect.height() < 90.0 {
+        let mut rects = Vec::with_capacity(8);
+        if rect.width() < 260.0 || rect.height() < 120.0 {
             return rects;
         }
+
         let pal = theme::current();
         let bg = Color32::from_rgba_unmultiplied(
-            pal.panel.r(),
-            pal.panel.g(),
-            pal.panel.b(),
-            if pal.is_light { 232 } else { 218 },
+            27, 35, 48, if pal.is_light { 238 } else { 238 },
         );
-        let pill_frame = egui::Frame::new()
+        let frame = egui::Frame::new()
             .fill(bg)
-            .stroke(egui::Stroke::new(1.0, pal.border))
-            .corner_radius(egui::CornerRadius::same(12))
-            .inner_margin(egui::Margin::same(6));
+            .stroke(egui::Stroke::new(1.0, Color32::from_rgb(62, 78, 98)))
+            .corner_radius(egui::CornerRadius::same(18))
+            .inner_margin(egui::Margin::symmetric(8, 6));
 
         if self.ui.tab != RibbonTab::Plugins {
             self.plugins_tab_hidden();
         }
 
         let mut act: Option<String> = None;
-        let mut do_focus = false;
-        let mut do_toggle_cam_lock = false;
+        let top_y = rect.min.y + 12.0;
 
-        // ── 1. Top-Left `[Icon] <ActiveTab> ▾` Mode-Switcher Pill ─────────────
-        let top_bar_pos = egui::pos2(rect.min.x + 12.0, rect.min.y + 12.0);
-        let top_bar_resp = egui::Area::new(egui::Id::new("collapsed_vp_top_bar"))
-            .order(egui::Order::Background)
-            .fixed_pos(top_bar_pos)
+        // Left capsule: menu, undo and redo.
+        let left = egui::Area::new(egui::Id::new("ro_floating_left_capsule"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(egui::pos2(rect.min.x + 14.0, top_y))
             .show(ctx, |ui| {
-                pill_frame
-                    .inner_margin(egui::Margin::symmetric(6, 4))
-                    .show(ui, |ui| {
-                        ui.horizontal(|ui| {
-                            ui.spacing_mut().item_spacing = egui::vec2(4.0, 0.0);
-
-                            // Mode/Tab dropdown pill: `[Icon] <ActiveTab> ▾`
-                            let cur_tab = self.ui.tab;
-                            let font = egui::FontId::proportional(13.0);
-                            let label_w = ui.fonts_mut(|f| {
-                                f.layout_no_wrap(cur_tab.label().into(), font.clone(), pal.text).size().x
-                            });
-                            let dd_w = (18.0 + 6.0 + label_w + 6.0 + 14.0 + 12.0).max(96.0);
-                            let (dd_r, dd_resp) = ui.allocate_exact_size(Vec2::new(dd_w, 30.0), Sense::click());
-                            let dd_bg = if dd_resp.hovered() { pal.hover } else { pal.pill_bg };
-                            ui.painter().rect_filled(dd_r, 6.0, dd_bg);
-                            ui.painter().rect_stroke(
-                                dd_r,
-                                6.0,
-                                egui::Stroke::new(1.0, pal.border_strong),
-                                egui::StrokeKind::Inside,
-                            );
-                            let icon_r = Rect::from_center_size(
-                                egui::pos2(dd_r.left() + 15.0, dd_r.center().y),
-                                Vec2::splat(16.0),
-                            );
-                            rostudio_engine::ti::paint(
-                                ui.painter(),
-                                icon_r,
-                                cur_tab.icon(),
-                                ribbon_icon_color(cur_tab.icon(), &pal),
-                            );
-                            ui.painter().text(
-                                egui::pos2(dd_r.left() + 28.0, dd_r.center().y),
-                                egui::Align2::LEFT_CENTER,
-                                cur_tab.label(),
-                                font.clone(),
-                                pal.text,
-                            );
-                            let chev_r = Rect::from_center_size(
-                                egui::pos2(dd_r.right() - 12.0, dd_r.center().y),
-                                Vec2::splat(12.0),
-                            );
-                            rostudio_engine::ti::paint(ui.painter(), chev_r, "chevron-down", pal.text_muted);
-
-                            egui::Popup::menu(&dd_resp)
-                                .id(egui::Id::new("collapsed_vp_tab_menu"))
-                                .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
-                                .show(|ui| {
-                                    ui.set_min_width(142.0);
-                                    for t in RibbonTab::ALL {
-                                        let active = self.ui.tab == t;
-                                        let (row_r, row_resp) = ui.allocate_exact_size(
-                                            Vec2::new(ui.available_width().max(142.0), 30.0),
-                                            Sense::click(),
-                                        );
-                                        if active {
-                                            ui.painter().rect_filled(row_r, 5.0, pal.tab_active);
-                                            ui.painter().rect_stroke(
-                                                row_r,
-                                                5.0,
-                                                egui::Stroke::new(1.0, pal.accent),
-                                                egui::StrokeKind::Inside,
-                                            );
-                                        } else if row_resp.hovered() {
-                                            ui.painter().rect_filled(row_r, 5.0, pal.hover);
-                                        }
-                                        let ir = Rect::from_center_size(
-                                            egui::pos2(row_r.left() + 15.0, row_r.center().y),
-                                            Vec2::splat(16.0),
-                                        );
-                                        rostudio_engine::ti::paint(
-                                            ui.painter(),
-                                            ir,
-                                            t.icon(),
-                                            ribbon_icon_color(t.icon(), &pal),
-                                        );
-                                        ui.painter().text(
-                                            egui::pos2(row_r.left() + 30.0, row_r.center().y),
-                                            egui::Align2::LEFT_CENTER,
-                                            t.label(),
-                                            egui::FontId::proportional(13.0),
-                                            if active { pal.text } else { pal.text_muted },
-                                        );
-                                        if row_resp.clicked() {
-                                            self.ui.tab = t;
-                                            ui.close();
-                                        }
+                frame.show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                        let menu = ui.add_sized([34.0, 34.0], egui::Button::new("☰").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
+                        egui::Popup::menu(&menu)
+                            .id(egui::Id::new("ro_floating_menu"))
+                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                            .show(|ui| {
+                                ui.set_min_width(150.0);
+                                ui.label("Workspace");
+                                ui.separator();
+                                for tab in RibbonTab::ALL {
+                                    if ui.selectable_label(self.ui.tab == tab, tab.label()).clicked() {
+                                        self.ui.tab = tab;
+                                        ui.close();
                                     }
-                                });
-
-                        });
+                                }
+                            });
+                        let undo = ui.add_enabled(self.game.doc.can_undo().is_some(), egui::Button::new("↶").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
+                        if undo.clicked() { self.undo(); }
+                        let redo = ui.add_enabled(self.game.doc.can_redo().is_some(), egui::Button::new("↷").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
+                        if redo.clicked() { self.redo(); }
                     });
+                });
             });
-        let top_bar_rect = top_bar_resp.response.rect;
-        rects.push(top_bar_rect);
+        rects.push(left.response.rect);
 
-        // ── 2. Left Vertical Icon Rail (clamped above joystick_zone) ──────────
-        let left_top = top_bar_rect.max.y + 12.0;
-        let left_bottom_limit = joystick_zone
-            .map(|jr| jr.min.y - 8.0)
-            .unwrap_or(rect.max.y - 8.0)
-            .min(rect.max.y - 8.0);
-        let left_max_h = (left_bottom_limit - left_top).max(0.0);
-        if left_max_h >= 44.0 {
-            let (left_icons, left_dividers) = match self.ui.tab {
-                RibbonTab::Home | RibbonTab::Model | RibbonTab::Avatar | RibbonTab::Plugins => (7, 0),
-                RibbonTab::Ui => (4, 0),
-                RibbonTab::Script => (2, 0),
-            };
-            let left_avail_inner = (left_max_h - 8.0).max(34.0);
-            let left_needs_scroll =
-                Self::rail_content_height(left_icons, left_dividers) > left_avail_inner + 0.5;
-            let left_rail_h = if left_needs_scroll {
-                Self::snap_rail_max_height(left_avail_inner)
-            } else {
-                Self::rail_content_height(left_icons, left_dividers)
-            } + 8.0;
-            let left_rail_rect = egui::Rect::from_min_size(
-                egui::pos2(rect.min.x + 12.0, left_top),
-                Vec2::new(42.0, left_rail_h),
-            );
-            if !self.core_gui_overlaps_rect(left_rail_rect) {
-            let left_resp = egui::Area::new(egui::Id::new("collapsed_vp_left_rail"))
-                .order(egui::Order::Background)
-                .fixed_pos(egui::pos2(rect.min.x + 8.0, left_top))
-                .show(ctx, |ui| {
-                    pill_frame.show(ui, |ui| {
-                        let paint_left = |ui: &mut egui::Ui, ed: &mut Editor, a: &mut Option<String>| {
-                            ui.vertical(|ui| {
-                                ui.spacing_mut().item_spacing = egui::vec2(0.0, 4.0);
-                                match ed.ui.tab {
-                                        RibbonTab::Home
-                                        | RibbonTab::Model
-                                        | RibbonTab::Avatar
-                                        | RibbonTab::Plugins => {
-                                            ed.rail_transform_tools(ui, a);
-                                        }
-                                        RibbonTab::Ui => {
-                                            let ap = ["UICorner", "UIStroke", "UIShadow", "UIGradient", "UIPadding", "UIScale", "UIBlur"];
-                                            ed.rail_class_menu(ui, "border-corner-rounded", "Appearance", "ui_appearance", &ap, a);
-                                            let la = ["UIListLayout", "UIGridLayout", "UIPageLayout", "UITableLayout", "UIFlexItem"];
-                                            ed.rail_class_menu(ui, "layout-list", "Layout", "ui_layout", &la, a);
-                                            let co = ["UIAspectRatioConstraint", "UISizeConstraint", "UITextSizeConstraint"];
-                                            ed.rail_class_menu(ui, "aspect-ratio", "Constraint", "ui_constraint", &co, a);
-                                            let st = ["StyleSheet", "StyleRule", "StyleLink", "StyleDerive", "StyleQuery"];
-                                            ed.rail_class_menu(ui, "palette", "Styling", "ui_styling", &st, a);
-                                        }
-                                        RibbonTab::Script => {
-                                            ed.rail_action(ui, "chevron-left", "Back", "script_back", false, a);
-                                            ed.rail_action(ui, "chevron-right", "Forward", "script_fwd", false, a);
-                                        }
-                                }
-                            });
-                        };
-                        if left_needs_scroll {
-                            egui::ScrollArea::vertical()
-                                .id_salt(("collapsed_left_rail_scroll", self.ui.tab as u8))
-                                .max_height(Self::snap_rail_max_height(left_avail_inner))
-                                .auto_shrink([true, false])
-                                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
-                                .show(ui, |ui| {
-                                    paint_left(ui, self, &mut act);
-                                });
-                        } else {
-                            paint_left(ui, self, &mut act);
-                        }
+        // Main floating tool dock: tools are horizontal, not stacked in a left rail.
+        let center = egui::Area::new(egui::Id::new("ro_floating_tool_dock"))
+            .order(egui::Order::Foreground)
+            .pivot(egui::Align2::CENTER_TOP)
+            .fixed_pos(egui::pos2(rect.center().x, top_y))
+            .show(ctx, |ui| {
+                frame.show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing = egui::vec2(3.0, 0.0);
+                        let a = &mut act;
+                        self.rb(ui, "pointer", "Select", "tool_select", self.tool == Tool::Select, a);
+                        self.rb(ui, "arrows-move", "Move", "tool_move", self.tool == Tool::Move, a);
+                        self.rb(ui, "resize", "Scale", "tool_scale", self.tool == Tool::Scale, a);
+                        self.rb(ui, "rotate-clockwise-2", "Rotate", "tool_rotate", self.tool == Tool::Rotate, a);
+                        self.rb(ui, "transform", "Xform", "transform", self.tool == Tool::Transform, a);
+                        let snap = self.rb_icon_dropdown(ui, "magnet", None, "Snap", self.game.snap_move || self.game.snap_rotate, true);
+                        egui::Popup::menu(&snap)
+                            .id(egui::Id::new("ro_floating_snap_menu"))
+                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                            .show(|ui| self.snap_widget(ui));
+                        let focus = self.rb_icon(ui, "focus-2", None, "Focus", false, self.can_focus_or_lock_camera());
+                        if focus.clicked() { self.focus_camera_on_selection(); }
                     });
                 });
-            rects.push(left_resp.response.rect);
-            }
-        }
+            });
+        rects.push(center.response.rect);
 
-        // ── 2b. Floating Plugins Strip when `Plugins` tab is selected ─────────
-        if self.ui.tab == RibbonTab::Plugins && self.has_visible_plugins_ribbon_items() {
-            let strip_left = top_bar_rect.max.x + 8.0;
-            let strip_right = if has_view_selector {
-                rect.max.x - 108.0
-            } else {
-                rect.max.x - 56.0
-            };
-            let strip_w = (strip_right - strip_left).max(0.0);
-            if strip_w >= 80.0 {
-                let p_resp = egui::Area::new(egui::Id::new("collapsed_vp_plugins_strip"))
-                    .order(egui::Order::Background)
-                    .fixed_pos(egui::pos2(strip_left, rect.min.y + 8.0))
-                    .show(ctx, |ui| {
-                        pill_frame.show(ui, |ui| {
-                            self.plugins_ribbon_compact(ui, (strip_w - 8.0).max(0.0));
-                        });
+        // Play / stop capsule, separated from the editing tools.
+        let play = egui::Area::new(egui::Id::new("ro_floating_play_capsule"))
+            .order(egui::Order::Foreground)
+            .pivot(egui::Align2::RIGHT_TOP)
+            .fixed_pos(egui::pos2(rect.max.x - 116.0, top_y))
+            .show(ctx, |ui| {
+                frame.show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
+                        let playing = self.game.is_playing();
+                        let (enabled, _) = self.action_state(if playing { "stop" } else { "test" });
+                        let label = if playing { "■ Stop" } else { "▶ Play" };
+                        let button = ui.add_enabled(enabled, egui::Button::new(label).fill(pal.accent).corner_radius(egui::CornerRadius::same(12)));
+                        if button.clicked() {
+                            self.ui_action(ctx, if playing { "stop" } else { "test" });
+                        }
+                        ui.label(egui::RichText::new(format!("{:.0} fps", self.fps)).color(pal.text_muted).monospace());
                     });
-                rects.push(p_resp.response.rect);
-            }
-        }
+                });
+            });
+        rects.push(play.response.rect);
 
-        // ── 3. Right Vertical Icon Rail (below ViewCube if present) ───────────
-        let right_top = if has_view_selector {
-            rect.min.y + 108.0
-        } else {
-            rect.min.y + 8.0
-        };
-        let right_max_h = (rect.max.y - 8.0 - right_top).max(0.0);
-        if right_max_h >= 44.0 {
-            let (right_icons, right_dividers) = match self.ui.tab {
-                RibbonTab::Home => (9, 1),
-                RibbonTab::Model => (12, 2),
-                RibbonTab::Avatar => (5, 0),
-                RibbonTab::Ui => (4, 1),
-                RibbonTab::Script => (7, 1),
-                RibbonTab::Plugins => (3, 0),
-            };
-            let right_avail_inner = (right_max_h - 8.0).max(34.0);
-            let right_needs_scroll =
-                Self::rail_content_height(right_icons, right_dividers) > right_avail_inner + 0.5;
-            let right_rail_h = if right_needs_scroll {
-                Self::snap_rail_max_height(right_avail_inner)
-            } else {
-                Self::rail_content_height(right_icons, right_dividers)
-            } + 8.0;
-            let right_rail_rect = egui::Rect::from_min_size(
-                egui::pos2(rect.max.x - 12.0 - 42.0, right_top),
-                Vec2::new(42.0, right_rail_h),
-            );
-            if !self.core_gui_overlaps_rect(right_rail_rect) {
-            let right_resp = egui::Area::new(egui::Id::new("collapsed_vp_right_rail"))
-                .order(egui::Order::Background)
+        // Right-side tool rail: panels and utilities only.
+        let right_top = if has_view_selector { rect.min.y + 100.0 } else { rect.min.y + 78.0 };
+        let right_bottom = rect.max.y - 12.0;
+        let max_h = (right_bottom - right_top).max(0.0);
+        if max_h >= 48.0 {
+            let rail = egui::Area::new(egui::Id::new("ro_floating_panel_rail"))
+                .order(egui::Order::Foreground)
                 .pivot(egui::Align2::RIGHT_TOP)
-                .fixed_pos(egui::pos2(rect.max.x - 12.0, right_top))
+                .fixed_pos(egui::pos2(rect.max.x - 14.0, right_top))
                 .show(ctx, |ui| {
-                    pill_frame.show(ui, |ui| {
-                        let paint_right = |ui: &mut egui::Ui, ed: &mut Editor, a: &mut Option<String>| {
-                            ui.vertical(|ui| {
-                                ui.spacing_mut().item_spacing = egui::vec2(0.0, 4.0);
-                                match ed.ui.tab {
-                                        RibbonTab::Home => {
-                                            let mat_on = ed.action_state("material").1 == Some(true);
-                                            ed.rail_action(ui, "palette", "Material", "material", mat_on, a);
-                                            ed.rail_color_button(ui, rect);
-                                            let lock = ed.action_state("lock").1 == Some(true);
-                                            ed.rail_action(ui, "lock", "Lock", "lock", lock, a);
-                                            let anchored = ed.action_state("anchor").1 == Some(true);
-                                            ed.rail_action(ui, "anchor", "Anchor", "anchor", anchored, a);
-                                            Self::rail_divider(ui);
-                                            let e = ed.ui.panels_open.contains("Explorer");
-                                            ed.rail_action(ui, "list-tree", "Explorer", "panel_explorer", e, a);
-                                            let p = ed.ui.panels_open.contains("Properties");
-                                            ed.rail_action(ui, "list-details", "Properties", "panel_properties", p, a);
-                                            let tb_on = ed.action_state("toolbox").1 == Some(true);
-                                            ed.rail_action(ui, "tools", "Toolbox", "toolbox", tb_on, a);
-        let asst_on = ed.ui.panels_open.contains("Assistant");
-        ed.rail_action(ui, "rs-assistant", "Assistant", "panel_assistant", asst_on, a);
-                                            ed.rail_action(ui, "folders", "Assets", "asset_manager", false, a);
-                                        }
-                                        RibbonTab::Model => {
-                                            let mat_on = ed.action_state("material").1 == Some(true);
-                                            ed.rail_action(ui, "palette", "Material", "material", mat_on, a);
-                                            ed.rail_color_button(ui, rect);
-                                            let tex = ["Texture", "Decal", "SurfaceAppearance"];
-                                            ed.rail_class_menu(ui, "photo", "Texture", "texture_tool", &tex, a);
-                                            ed.rail_action(ui, "box-multiple", "Group", "group", false, a);
-                                            let lock = ed.action_state("lock").1 == Some(true);
-                                            ed.rail_action(ui, "lock", "Lock", "lock", lock, a);
-                                            let anchored = ed.action_state("anchor").1 == Some(true);
-                                            ed.rail_action(ui, "anchor", "Anchor", "anchor", anchored, a);
-                                            Self::rail_divider(ui);
-                                            ed.rail_action(ui, "layers-union", "Union", "csg_union", false, a);
-                                            ed.rail_action(ui, "layers-subtract", "Negate", "csg_negate", false, a);
-                                            ed.rail_action(ui, "layers-intersect", "Intersect", "csg_intersect", false, a);
-                                            ed.rail_action(ui, "layers-off", "Separate", "csg_separate", false, a);
-                                            Self::rail_divider(ui);
-                                            let align_on = ed.action_state("align").1 == Some(true);
-                                            ed.rail_action(ui, "layout-align-center", "Align", "align", align_on, a);
-                                            let wf_on = ed.ui.wireframe_mode;
-                                            if ed
-                                                .rail_icon_btn(
-                                                    ui,
-                                                    "polygon",
-                                                    None,
-                                                    "Wireframe View",
-                                                    wf_on,
-                                                    true,
-                                                    if wf_on { Some(pal.accent) } else { None },
-                                                )
-                                                .clicked()
-                                            {
-                                                ed.ui.wireframe_mode = !ed.ui.wireframe_mode;
-                                            }
-                                        }
-                                        RibbonTab::Avatar => {
-                                            let clip_on = ed.action_state("clip_editor").1 == Some(true);
-                                            ed.rail_action(ui, "movie", "Clip Editor", "clip_editor", clip_on, a);
-                                            let graph_on = ed.action_state("graph_editor").1 == Some(true);
-                                            ed.rail_action(ui, "chart-line", "Graph Editor", "graph_editor", graph_on, a);
-                                            let ruanim_on = ed.action_state("ru_animator").1 == Some(true);
-                                            ed.rail_action(ui, "sparkles", "RuANIMATOR", "ru_animator", ruanim_on, a);
-                                            let sb_on = ed.action_state("smart_bones").1 == Some(true);
-                                            ed.rail_action(ui, "link", "Smart Bones", "smart_bones", sb_on, a);
-                                            let att_on = ed.action_state("attach_part").1 == Some(true);
-                                            ed.rail_action(ui, "link-plus", "Attach Part", "attach_part", att_on, a);
-                                        }
-                                        RibbonTab::Ui => {
-                                            ed.rail_ui_anchor_button(ui);
-                                            let style_on = ed.action_state("style_editor").1 == Some(true);
-                                            ed.rail_action(ui, "brush", "Style Editor", "style_editor", style_on, a);
-                                            Self::rail_divider(ui);
-                                            let e = ed.ui.panels_open.contains("Explorer");
-                                            ed.rail_action(ui, "list-tree", "Explorer", "panel_explorer", e, a);
-                                            let p = ed.ui.panels_open.contains("Properties");
-                                            ed.rail_action(ui, "list-details", "Properties", "panel_properties", p, a);
-                                        }
-                                        RibbonTab::Script => {
-                                            ed.rail_action(ui, "terminal-2", "Command Bar", "command_bar", false, a);
-                                            let o = ed.ui.panels_open.contains("Output");
-                                            ed.rail_action(ui, "terminal", "Output", "panel_output", o, a);
-                                            Self::rail_divider(ui);
-                                            let bp_on = ed.is_tool_panel_open(crate::studio_panels::studio_tools_panels::ToolPanel::Breakpoints);
-                                            ed.rail_action(ui, "point", "Breakpoints", "breakpoints", bp_on, a);
-                                            let cs_on = ed.is_tool_panel_open(crate::studio_panels::studio_tools_panels::ToolPanel::CallStack);
-                                            ed.rail_action(ui, "stack-2", "Call Stack", "call_stack", cs_on, a);
-                                            let w_on = ed.is_tool_panel_open(crate::studio_panels::studio_tools_panels::ToolPanel::Watch);
-                                            ed.rail_action(ui, "eye", "Watch", "watch", w_on, a);
-                                            ed.rail_action(ui, "chart-bar", "Analysis", "script_analysis", false, a);
-                                            ed.rail_action(ui, "activity", "Script Activity", "script_activity", false, a);
-                                        }
-                                        RibbonTab::Plugins => {
-                                            let e = ed.ui.panels_open.contains("Explorer");
-                                            ed.rail_action(ui, "list-tree", "Explorer", "panel_explorer", e, a);
-                                            let p = ed.ui.panels_open.contains("Properties");
-                                            ed.rail_action(ui, "list-details", "Properties", "panel_properties", p, a);
-                                            let o = ed.ui.panels_open.contains("Output");
-                                            ed.rail_action(ui, "terminal", "Output", "panel_output", o, a);
-                                        }
-                                }
-                            });
-                        };
-                        if right_needs_scroll {
-                            egui::ScrollArea::vertical()
-                                .id_salt(("collapsed_right_rail_scroll", self.ui.tab as u8))
-                                .max_height(Self::snap_rail_max_height(right_avail_inner))
-                                .auto_shrink([true, false])
-                                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
-                                .show(ui, |ui| {
-                                    paint_right(ui, self, &mut act);
+                    frame.show(ui, |ui| {
+                        egui::ScrollArea::vertical()
+                            .max_height((max_h - 12.0).max(36.0))
+                            .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                            .show(ui, |ui| {
+                                ui.vertical(|ui| {
+                                    ui.spacing_mut().item_spacing = egui::vec2(0.0, 4.0);
+                                    let a = &mut act;
+                                    let e = self.ui.panels_open.contains("Explorer");
+                                    self.rail_action(ui, "list-tree", "Explorer", "panel_explorer", e, a);
+                                    let p = self.ui.panels_open.contains("Properties");
+                                    self.rail_action(ui, "list-details", "Props", "panel_properties", p, a);
+                                    let o = self.ui.panels_open.contains("Output");
+                                    self.rail_action(ui, "terminal", "Output", "panel_output", o, a);
+                                    Self::rail_divider(ui);
+                                    let tb = self.action_state("toolbox").1 == Some(true);
+                                    self.rail_action(ui, "tools", "Toolbox", "toolbox", tb, a);
+                                    let terrain = self.action_state("terrain_editor").1 == Some(true);
+                                    self.rail_action(ui, "mountain", "Terrain", "terrain_editor", terrain, a);
+                                    self.rail_action(ui, "file-code", "Scripts", "command_bar", false, a);
+                                    self.rail_action(ui, "puzzle", "Plugins", "manage_plugins", false, a);
+                                    self.rail_action(ui, "folders", "Assets", "asset_manager", false, a);
+                                    self.rail_action(ui, "sparkles", "AI", "panel_assistant", self.ui.panels_open.contains("Assistant"), a);
                                 });
-                        } else {
-                            paint_right(ui, self, &mut act);
-                        }
+                            });
                     });
                 });
-            rects.push(right_resp.response.rect);
-            }
+            rects.push(rail.response.rect);
         }
 
-        // ── 4. Bottom-Center Quick Pill (when selection is non-empty or camera is locked) ─
+        // Selection quick actions remain near the bottom, clear of the mobile joystick.
         let cam_locked = self.is_camera_locked();
         let can_focus = self.can_focus_or_lock_camera();
         if !self.game.doc.selection.is_empty() || cam_locked {
-            let est_pill_w = 4.0 * 34.0 + 3.0 * 4.0 + 12.0;
-            let right_margin = if right_max_h >= 44.0 { 58.0 } else { 8.0 };
-            let max_cx = (rect.max.x - right_margin - est_pill_w * 0.5).max(rect.center().x);
-            let mut cx = rect.center().x.min(max_cx);
-            if let Some(jr) = joystick_zone {
-                let min_cx = jr.max.x + 10.0 + est_pill_w * 0.5;
-                if cx < min_cx {
-                    cx = min_cx.min(max_cx);
-                }
-            }
-            let quick_pill_rect = egui::Rect::from_min_size(
-                egui::pos2(cx - est_pill_w * 0.5, rect.max.y - 8.0 - 42.0),
-                Vec2::new(est_pill_w, 42.0),
-            );
-            if !self.core_gui_overlaps_rect(quick_pill_rect) {
-            let pill_resp = egui::Area::new(egui::Id::new("collapsed_vp_quick_pill"))
-                .order(egui::Order::Background)
+            let x = rect.center().x;
+            let y = rect.max.y - 14.0;
+            let quick = egui::Area::new(egui::Id::new("ro_floating_selection_capsule"))
+                .order(egui::Order::Foreground)
                 .pivot(egui::Align2::CENTER_BOTTOM)
-                .fixed_pos(egui::pos2(cx, rect.max.y - 8.0))
+                .fixed_pos(egui::pos2(x, y))
                 .show(ctx, |ui| {
-                    pill_frame.show(ui, |ui| {
+                    frame.show(ui, |ui| {
                         ui.horizontal(|ui| {
-                            ui.spacing_mut().item_spacing = egui::vec2(4.0, 0.0);
                             let a = &mut act;
                             self.rail_action(ui, "copy", "Duplicate", "duplicate", false, a);
-                            let del_en = self.action_state("delete").0;
-                            if self
-                                .rail_icon_btn(ui, "trash", None, "Delete", false, del_en, Some(pal.danger))
-                                .clicked()
-                                && del_en
-                            {
-                                *a = Some("delete".into());
-                            }
-                            if self
-                                .rail_icon_btn(ui, "focus-2", None, "Focus Camera", false, can_focus, Some(pal.accent))
-                                .clicked()
-                                && can_focus
-                            {
-                                do_focus = true;
-                            }
-                            let lock_en = cam_locked || can_focus;
-                            let lock_icon = if cam_locked { "pinned" } else { "pin" };
-                            let lock_tip = if cam_locked { "Unlock Camera" } else { "Lock Camera" };
-                            let lock_tint = if cam_locked { Some(pal.accent) } else { None };
-                            if self
-                                .rail_icon_btn(ui, lock_icon, None, lock_tip, cam_locked, lock_en, lock_tint)
-                                .clicked()
-                                && lock_en
-                            {
-                                do_toggle_cam_lock = true;
+                            self.rail_action(ui, "trash", "Delete", "delete", false, a);
+                            if ui.button("Focus").clicked() && can_focus { self.focus_camera_on_selection(); }
+                            if ui.button(if cam_locked { "Unlock" } else { "Lock" }).clicked() && (cam_locked || can_focus) {
+                                self.toggle_camera_lock();
                             }
                         });
                     });
                 });
-            rects.push(pill_resp.response.rect);
-            }
+            rects.push(quick.response.rect);
         }
 
         self.ribbon_color_popup(ctx);
-        if do_focus {
-            self.focus_camera_on_selection();
-        }
-        if do_toggle_cam_lock {
-            self.toggle_camera_lock();
-        }
-        if let Some(a) = act {
-            self.ui_action(ctx, &a);
-            if let Some(class) = a.strip_prefix("class:") {
+        if let Some(action) = act {
+            self.ui_action(ctx, &action);
+            if let Some(class) = action.strip_prefix("class:") {
                 if let Some(&r) = self.game.doc.selection.first() {
                     if self.game.doc.class_of(r).as_deref() == Some(class) {
                         apply_gui_visible_defaults(&mut self.game.doc, r, class);
@@ -2961,9 +2678,9 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                 }
             }
         }
+        let _ = joystick_zone;
         rects
-    }
-}
+    }}
 
 #[cfg(test)]
 mod tests {
