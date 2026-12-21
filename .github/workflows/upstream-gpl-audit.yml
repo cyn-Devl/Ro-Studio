@@ -1,0 +1,18 @@
+name: Upstream GPL Source Audit
+
+on:
+  push:
+    branches: [main, license-audit-cleanup]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Scan source for GPL markers and upstream fingerprints
+        run: python3 scripts/audit_upstream_gpl.py
