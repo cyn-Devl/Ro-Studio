@@ -1900,6 +1900,29 @@ mod tests {
     }
 
     #[test]
+    fn every_workspace_tool_uses_the_same_desktop_drawer_geometry() {
+        let bounds = tablet_bounds();
+        let tool_keys = [
+            "explorer",
+            "properties",
+            "output",
+            "toolbox",
+            "terrain_editor",
+            "assistant",
+            "asset_manager",
+            "avatar_settings",
+            "file_sync",
+            "profiler",
+            "anim_editor",
+        ];
+        let expected = default_placement_for(tool_keys[0], bounds, &[]);
+        for key in tool_keys {
+            let actual = default_placement_for(key, bounds, &[]);
+            assert_eq!(actual, expected, "{key} should open in the same shared drawer");
+        }
+    }
+
+    #[test]
     fn touch_workspace_chrome_has_room_for_finger_targets() {
         assert!(TITLE_BAR_HEIGHT_TOUCH >= 54.0);
         assert!(TITLE_BAR_HEIGHT_TOUCH > TITLE_BAR_HEIGHT_DESKTOP);
