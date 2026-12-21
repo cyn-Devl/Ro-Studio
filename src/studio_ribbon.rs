@@ -940,6 +940,12 @@ impl Editor {
                                 if row(ui, "eye", "Restore all tabs", true, false) {
                                     ed.ui.reset_ribbon_visibility();
                                 }
+                                ui.separator();
+                                ui.label("Workspace Customization");
+                                if row(ui, "rotate-ccw", "Restore all workspace shortcuts & tabs", true, false) {
+                                    ed.ui.reset_quick_action_visibility();
+                                    ed.ui.reset_ribbon_visibility();
+                                }
                                 if row(ui, "polygon", "Wireframe View", true, ed.ui.wireframe_mode) {
                                     toggle_wireframe = true;
                                     ui.close();
