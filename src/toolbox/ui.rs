@@ -413,23 +413,32 @@ impl Editor {
 
     fn toolbox_tabs(&mut self, ui: &mut egui::Ui) {
         let w = ui.available_width();
-        let h = 32.0;
+        let h = if w < 300.0 { 34.0 } else { 38.0 };
         let (rect, _) = ui.allocate_exact_size(Vec2::new(w, h), Sense::hover());
         let n = Tab::ALL.len() as f32;
         let icons = ["shopping-bag", "layout-grid", "clock", "bulb", "hanger"];
+        let labels = ["Store", "Catalog", "Recent", "Creations", "Inventory"];
+        let show_labels = w / n >= 66.0;
         for (i, t) in Tab::ALL.iter().enumerate() {
             let r = Rect::from_min_size(Pos2::new(rect.min.x + w * i as f32 / n, rect.min.y), Vec2::new(w / n, h));
             let resp = ui.interact(r, ui.id().with(("tbtab", i)), Sense::click()).on_hover_text(t.label());
             let sel = self.toolbox.st.tab == *t;
             let pal = current_pal();
             let bg = if sel { pal.tab_active } else if resp.hovered() { pal.tab_hover } else { pal.bar };
-            ui.painter().rect_filled(r.shrink2(Vec2::new(0.5, 0.0)), 0.0, bg);
+            ui.painter().rect_filled(r.shrink2(Vec2::new(0.5, 0.0)), 4.0, bg);
             if sel {
-                ui.painter().rect_filled(Rect::from_min_size(Pos2::new(r.min.x, r.max.y - 2.0), Vec2::new(r.width(), 2.0)), 0.0, pal.accent);
+                ui.painter().rect_filled(Rect::from_min_size(Pos2::new(r.min.x + 5.0, r.max.y - 2.0), Vec2::new((r.width() - 10.0).max(1.0), 2.0)), 1.0, pal.accent);
             }
             let name = if sel { format!("{}-filled", icons[i]) } else { icons[i].to_string() };
             let name = if rostudio_engine::ti::has(&name) { name } else { icons[i].to_string() };
-            icon(ui.painter(), Rect::from_center_size(r.center(), Vec2::splat(18.0)), &name, if sel { pal.accent } else { pal.text_muted });
+            if show_labels {
+                let center = Pos2::new(r.center().x, r.center().y - 7.0);
+                icon(ui.painter(), Rect::from_center_size(center, Vec2::splat(16.0)), &name, if sel { pal.accent } else { pal.text_muted });
+                let galley = ui.painter().layout_no_wrap(labels[i].to_string(), FontId::proportional(10.0), if sel { pal.text } else { pal.text_muted });
+                ui.painter().galley(Pos2::new(r.center().x - galley.size().x * 0.5, r.max.y - galley.size().y - 3.0), galley, if sel { pal.text } else { pal.text_muted });
+            } else {
+                icon(ui.painter(), Rect::from_center_size(r.center(), Vec2::splat(18.0)), &name, if sel { pal.accent } else { pal.text_muted });
+            }
             if resp.clicked() {
                 self.toolbox.st.tab = *t;
                 self.toolbox.ui.dropdown = None;
