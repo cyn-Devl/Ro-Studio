@@ -6,7 +6,7 @@
 //! Plugins) are hosted inside `egui::Area` layers on `egui::Order::Middle`.
 //!
 //! Each floating window supports:
-//! - Dragging via a touch-sized title bar (`42.0` pt touch / `30.0` pt desktop), with larger tap targets on Android.
+//! - Dragging via a touch-sized title bar (`54.0` pt touch / `30.0` pt desktop), with larger tap targets on Android.
 //! - Tap-to-collapse on the title bar (with `<= 10.0` pt touch slop and
 //!   exclusion of title-bar action buttons), collapsing into a compact title
 //!   strip (`150..=240` pt wide) at the exact same position while preserving
@@ -32,7 +32,7 @@ use crate::app::Tab;
 use crate::layout_store::SavedTab;
 
 /// Title-bar height in touch / Android mode (logical points).
-pub const TITLE_BAR_HEIGHT_TOUCH: f32 = 42.0;
+pub const TITLE_BAR_HEIGHT_TOUCH: f32 = 54.0;
 /// Title-bar height in desktop / pointer mode (logical points).
 pub const TITLE_BAR_HEIGHT_DESKTOP: f32 = 30.0;
 /// Maximum pointer travel (in logical points) still treated as a title-bar tap
@@ -371,12 +371,12 @@ impl TitleBarLayout {
     /// Computes deterministic touch- or desktop-sized title-bar hit rectangles.
     pub fn compute(title_rect: Rect, touch_mode: bool) -> Self {
         let narrow = title_rect.width() < 200.0;
-        let close_w = if touch_mode { if narrow { 26.0 } else { 32.0 } } else { if narrow { 22.0 } else { 26.0 } };
-        let dock_w = if touch_mode { if narrow { 38.0 } else { 46.0 } } else { if narrow { 34.0 } else { 40.0 } };
-        let min_w = if touch_mode { if narrow { 26.0 } else { 32.0 } } else { if narrow { 22.0 } else { 26.0 } };
-        let pad_x = 4.0;
+        let close_w = if touch_mode { if narrow { 42.0 } else { 48.0 } } else { if narrow { 22.0 } else { 26.0 } };
+        let dock_w = if touch_mode { if narrow { 44.0 } else { 48.0 } } else { if narrow { 34.0 } else { 40.0 } };
+        let min_w = if touch_mode { if narrow { 42.0 } else { 48.0 } } else { if narrow { 22.0 } else { 26.0 } };
+        let pad_x = if touch_mode { 3.0 } else { 4.0 };
         let pad_y = 3.0;
-        let gap = 3.0;
+        let gap = if touch_mode { 2.0 } else { 3.0 };
 
         let btn_top = title_rect.min.y + pad_y;
         let btn_bottom = (title_rect.max.y - pad_y).max(btn_top + 14.0);
@@ -1824,7 +1824,7 @@ mod tests {
 
     #[test]
     fn touch_workspace_chrome_has_room_for_finger_targets() {
-        assert!(TITLE_BAR_HEIGHT_TOUCH >= 40.0);
+        assert!(TITLE_BAR_HEIGHT_TOUCH >= 54.0);
         assert!(TITLE_BAR_HEIGHT_TOUCH > TITLE_BAR_HEIGHT_DESKTOP);
         assert!(COLLAPSED_MIN_WIDTH >= 160.0);
         assert!(COLLAPSED_MAX_WIDTH > COLLAPSED_MIN_WIDTH);
@@ -1832,7 +1832,8 @@ mod tests {
         let title = Rect::from_min_size(Pos2::ZERO, Vec2::new(320.0, TITLE_BAR_HEIGHT_TOUCH));
         let layout = TitleBarLayout::compute(title, true);
         for button in layout.button_rects() {
-            assert!(button.height() >= 30.0, "touch title-bar action too small: {button:?}");
+            assert!(button.height() >= 48.0, "touch title-bar action too small: {button:?}");
+            assert!(button.width() >= 40.0, "touch title-bar action too narrow: {button:?}");
             assert!(title.contains_rect(button), "title-bar action escapes title: {button:?}");
         }
         assert!(!layout.min_rect.intersects(layout.dock_rect));
