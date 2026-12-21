@@ -787,6 +787,26 @@ impl Editor {
                 self.finish_slider_drag();
             }
             self.hud.property_rows = 0;
+            ui.add_space(10.0);
+            let available = ui.available_rect_before_wrap();
+            let center = available.center();
+            ui.allocate_ui_at_rect(
+                egui::Rect::from_center_size(center, egui::vec2(available.width().min(260.0), 76.0)),
+                |ui| {
+                    ui.vertical_centered(|ui| {
+                        ui.label(
+                            egui::RichText::new("No object selected")
+                                .strong()
+                                .color(crate::studio_ui::theme::current().text),
+                        );
+                        ui.label(
+                            egui::RichText::new("Select an item in Explorer or the viewport to inspect its properties.")
+                                .small()
+                                .color(crate::studio_ui::theme::current().text_muted),
+                        );
+                    });
+                },
+            );
             return;
         };
         let Some(class) = self.game.doc.class_of(first).map(|c| c.to_string()) else {
