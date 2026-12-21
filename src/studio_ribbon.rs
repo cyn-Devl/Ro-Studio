@@ -2610,6 +2610,18 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                         if button.clicked() {
                             self.ui_action(ctx, if playing { "stop" } else { "test" });
                         }
+                        let run_menu = ui.button("▾");
+                        egui::Popup::menu(&run_menu)
+                            .id(egui::Id::new("ro_floating_run_type_menu"))
+                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                            .show(|ui| {
+                                for run_type in RunType::ALL {
+                                    if ui.selectable_label(self.ui.run_type == run_type, run_type.label()).clicked() {
+                                        self.ui.run_type = run_type;
+                                        ui.close();
+                                    }
+                                }
+                            });
                         let fps = ctx.input(|i| 1.0 / i.stable_dt.max(0.001));
                         ui.label(egui::RichText::new(format!("{fps:.0} fps")).color(pal.text_muted).monospace());
                     });
