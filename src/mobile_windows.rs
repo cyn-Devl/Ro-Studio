@@ -468,6 +468,7 @@ pub fn default_placement_for(
         let shared_drawer = matches!(
             tab_key,
             "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager"
+                | "avatar_settings" | "file_sync" | "profiler" | "anim_editor"
         );
         if shared_drawer {
             // Keep a narrow but usable viewport lane for the vertical tool rail.
