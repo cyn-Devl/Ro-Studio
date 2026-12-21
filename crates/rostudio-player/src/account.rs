@@ -365,9 +365,27 @@ impl Account {
         let label = label.to_string();
         let _ = tx.send(Msg::Log(Level::Info, format!("{label}…")));
         std::thread::spawn(move || {
-            if let Err(e) = f(&client, &tx) {
-                let _ = tx.send(Msg::Log(Level::Error, format!("{label} failed: {e}")));
+            // A poisoned shared-client lock or an unexpected worker panic must
+            // never leave the account UI permanently stuck in its busy state.
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&client, &tx)));
+            match result {
+                Ok(Ok(())) => {}
+                Ok(Err(e)) => {
+                    let _ = tx.send(Msg::Log(Level::Error, format!("{label} failed: {e}")));
+                }
+                Err(payload) => {
+                    let detail = payload
+                        .downcast_ref::<&str>()
+                        .copied()
+                        .or_else(|| payload.downcast_ref::<String>().map(String::as_str))
+                        .unwrap_or("unexpected worker panic");
+                    let _ = tx.send(Msg::Log(
+                        Level::Error,
+                        format!("{label} stopped unexpectedly: {detail}"),
+                    ));
+                }
             }
+            // Always balance the jobs counter, including the panic path.
             let _ = tx.send(Msg::Done);
         });
     }
@@ -429,7 +447,7 @@ impl Account {
                     let _ = c.remember_account();
                     let profile = c.session.profile.clone();
                     let source = c.source;
-                    *client.lock().unwrap() = Some(c);
+                    *client.lock().unwrap_or_else(|e| e.into_inner()) = Some(c);
                     rostudio_core::assets::session_ready(Some(client.clone()));
                     let _ = tx.send(Msg::SignedIn {
                         profile,
@@ -437,7 +455,7 @@ impl Account {
                     });
                 }
                 Err(e) => {
-                    *client.lock().unwrap() = None;
+                    *client.lock().unwrap_or_else(|e| e.into_inner()) = None;
                     rostudio_core::assets::session_ready(None);
                     let _ = tx.send(Msg::SignedOut(e.describe()));
                 }
@@ -622,7 +640,7 @@ impl Account {
         self.config().signed_out = true;
         let cfg = self.config().clone();
         self.spawn("Signing out", move |client, tx| {
-            client.lock().unwrap().take();
+            client.lock().unwrap_or_else(|e| e.into_inner()).take();
             rostudio_core::assets::session_ready(None);
             if let Some(id) = id {
                 Client::forget_account(id);
