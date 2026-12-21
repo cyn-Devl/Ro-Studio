@@ -99,10 +99,10 @@ See [`docs/ANDROID.md`](docs/ANDROID.md) for the complete DEX compilation, resou
 
 ## License, Upstream Credit & Legal
 
-**Ro-Studio is a modified Android-focused fork/derivative of [Rustudio](https://github.com/rustudio-org/rustudio), the original cross-platform Roblox place editor by the Rustudio contributors.** Rustudio is licensed under the **GNU General Public License v3.0 (GPL-3.0-only)**. This repository acknowledges the upstream project and its copyright/license notices. Ro-Studio changes include Android-specific packaging/runtime work, interface changes, adaptations, and other modifications; see [CHANGELOG.md](CHANGELOG.md) and [UPSTREAM-NOTICE.md](UPSTREAM-NOTICE.md). This notice is not a claim that every file has been individually provenance-audited.
+**Ro-Studio is a modified Android-focused fork/derivative of [Rustudio](https://github.com/rustudio-org/rustudio), the original cross-platform Roblox place editor by the Rustudio contributors.** Rustudio is licensed under **GNU GPL v3.0 only (GPL-3.0-only)**. Ro-Studio includes Android-specific packaging/runtime work, interface changes, adaptations, and other modifications. See [CHANGELOG.md](CHANGELOG.md) and [UPSTREAM-NOTICE.md](UPSTREAM-NOTICE.md). This is project-level attribution, not a complete file-by-file provenance audit.
 
-- **GPL-3.0:** The Rustudio-derived project must be distributed in compliance with GPL-3.0. The full license text is in [LICENSE](LICENSE). Recipients must receive the license, notices, and corresponding source for distributed binaries as required by GPL-3.0.
-- **Third-party components:** Components with separate licenses retain those licenses and notices. See [CREDITS.md](CREDITS.md) and [LICENSE-MIT](LICENSE-MIT). GPL does not erase the independent licenses of separately licensed components.
-- **No Roblox affiliation:** Ro-Studio is independent and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox and Roblox Studio are Roblox trademarks. This repository should not bundle proprietary Roblox Studio binaries or assets unless their use and redistribution are authorized.
+- Rustudio-derived code must be distributed in compliance with GPL-3.0. The full license text is in [LICENSE](LICENSE); recipients must receive the license, notices, and corresponding source as required by GPL.
+- Separately licensed third-party components retain their own terms and notices. See [CREDITS.md](CREDITS.md) and [LICENSE-MIT](LICENSE-MIT).
+- Ro-Studio is independent and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox and Roblox Studio are Roblox trademarks. Do not bundle proprietary Roblox Studio binaries/assets unless authorized.
 
-This project is distributed under GPL-3.0-only, subject to the applicable separate licenses of third-party components. The prior Ro-Studio Source-Available License must not be presented as overriding GPL rights in Rustudio-derived material.
+The former Ro-Studio Source-Available License must not be presented as overriding GPL rights in Rustudio-derived material.
