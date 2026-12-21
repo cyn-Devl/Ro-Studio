@@ -504,7 +504,7 @@ pub fn default_placement_for(
         .min(h_avail);
 
     let (pref_pos, pref_size) = match tab_key {
-        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" => {
+        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" => {
             // The workspace rail switches the contents of one consistent right drawer.
             // Each tool opens in the same place and size instead of stacking separate panels.
             let size = Vec2::new(right_col_w, (h_avail * 0.86).min(h_avail));
