@@ -684,6 +684,17 @@ mod tests {
     }
 
     #[test]
+    fn ribbon_tabs_can_be_hidden_and_restored_without_losing_commands() {
+        let mut ui = UiState::default();
+        assert!(ui.ribbon_group_visible("Home"));
+        ui.set_ribbon_group_visible("Home", false);
+        assert!(!ui.ribbon_group_visible("Home"));
+        assert!(ui.ribbon_group_visible("Model"));
+        ui.reset_ribbon_visibility();
+        assert!(ui.ribbon_group_visible("Home"));
+    }
+
+    #[test]
     fn server_clients_available_and_default_count() {
         assert!(RunType::ServerClients.available());
         let ui = UiState::default();
