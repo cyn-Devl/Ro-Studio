@@ -62,3 +62,17 @@ All Ro-Studio source code, UI, Android runtime, plugins, and clean-room modules 
 | **libadrenotools** | BSD-2-Clause | Android Adreno Vulkan driver loading utilities (`https://github.com/bylaws/libadrenotools`) |
 | **libshadowhook** / **libbytehook** | MIT | Android native inline/PLT hook libraries (`https://github.com/bytedance/android-inline-hook`, `https://github.com/bytedance/bhook`) |
 | **LLVM `compiler-rt`** (`clear_cache.c`) | Apache-2.0 WITH LLVM-exception | AArch64 instruction-cache flush adapted in `vendor/luau0-src/luau/CodeGen/src/CodeAllocator.cpp` (`https://llvm.org/LICENSE.txt`) |
+
+
+## Rustudio Upstream Project Attribution
+
+Ro-Studio is a modified fork/derivative of the upstream Rustudio project:
+
+- **Project:** Rustudio — native cross-platform Roblox place editor written in Rust
+- **Upstream repository:** https://github.com/rustudio-org/rustudio
+- **Upstream license:** GNU General Public License v3.0 only (GPL-3.0-only)
+- **Upstream authors:** Rustudio contributors; preserve copyright and license notices from upstream files
+- **Ro-Studio fork/maintainer:** cyn-Devl — https://github.com/cyn-Devl/Ro-Studio
+- **Modification statement:** Ro-Studio is an Android-focused fork with changes to Android integration, runtime, packaging, UI, and related code. It is not the unmodified upstream Rustudio release. Changes should be dated and documented in release notes / CHANGELOG.
+
+Upstream Rustudio itself identifies certain GPL-derived files from r-engine in its own CREDITS.md, including crates/rustudio-engine/src/runtime_json.rs and crates/rustudio-physics/src/query_shapes.rs. Check whether those files or derivatives are present in Ro-Studio and retain their required per-file notices. This attribution section is a project-level notice, not a complete source-provenance inventory.
