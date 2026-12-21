@@ -6,7 +6,7 @@
 //! Plugins) are hosted inside `egui::Area` layers on `egui::Order::Middle`.
 //!
 //! Each floating window supports:
-//! - Dragging via a touch-sized title bar (`34.0` pt touch / `28.0` pt desktop).
+//! - Dragging via a touch-sized title bar (`42.0` pt touch / `30.0` pt desktop), with larger tap targets on Android.
 //! - Tap-to-collapse on the title bar (with `<= 10.0` pt touch slop and
 //!   exclusion of title-bar action buttons), collapsing into a compact title
 //!   strip (`150..=240` pt wide) at the exact same position while preserving
@@ -32,16 +32,16 @@ use crate::app::Tab;
 use crate::layout_store::SavedTab;
 
 /// Title-bar height in touch / Android mode (logical points).
-pub const TITLE_BAR_HEIGHT_TOUCH: f32 = 34.0;
+pub const TITLE_BAR_HEIGHT_TOUCH: f32 = 42.0;
 /// Title-bar height in desktop / pointer mode (logical points).
-pub const TITLE_BAR_HEIGHT_DESKTOP: f32 = 28.0;
+pub const TITLE_BAR_HEIGHT_DESKTOP: f32 = 30.0;
 /// Maximum pointer travel (in logical points) still treated as a title-bar tap
 /// rather than a drag gesture.
-pub const TITLE_TAP_SLOP: f32 = 10.0;
+pub const TITLE_TAP_SLOP: f32 = 12.0;
 /// Minimum width of a collapsed title strip.
-pub const COLLAPSED_MIN_WIDTH: f32 = 150.0;
+pub const COLLAPSED_MIN_WIDTH: f32 = 168.0;
 /// Maximum width of a collapsed title strip.
-pub const COLLAPSED_MAX_WIDTH: f32 = 240.0;
+pub const COLLAPSED_MAX_WIDTH: f32 = 260.0;
 /// Default minimum expanded window dimensions (`[width, height]`).
 pub const DEFAULT_MIN_SIZE: [f32; 2] = [176.0, 116.0];
 /// Touch-friendly bottom-right corner resize hit target size.
@@ -51,7 +51,7 @@ pub const RESIZE_EDGE_HIT_TOUCH: f32 = 18.0;
 /// Edge resize strip thickness in desktop mode.
 pub const RESIZE_EDGE_HIT_DESKTOP: f32 = 8.0;
 
-const WINDOW_CORNER_RADIUS: u8 = 6;
+const WINDOW_CORNER_RADIUS: u8 = 12;
 const PLACEMENT_MARGIN: f32 = 10.0;
 const PLACEMENT_GAP: f32 = 8.0;
 /// Fast ease-out cubic animation duration (155ms) for window appear and collapse/expand.
@@ -1396,7 +1396,7 @@ impl MobileWindowManager {
                         Pos2::new(text_x, layout.title_text_rect.center().y),
                         Align2::LEFT_CENTER,
                         &self.windows[idx].title,
-                        FontId::proportional(if self.touch_mode { 13.5 } else { 12.5 }),
+                        FontId::proportional(if self.touch_mode { 14.5 } else { 13.0 }),
                         chevron_color,
                     );
 
