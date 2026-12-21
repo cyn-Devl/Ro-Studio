@@ -7215,7 +7215,9 @@ impl RoStudioApp {
                 .frame(
                     egui::Frame::new()
                         .fill(theme::current().bar)
-                        .inner_margin(egui::Margin::symmetric(10, 4)),
+                        .stroke(egui::Stroke::new(1.0, theme::current().border_subtle))
+                        .corner_radius(egui::CornerRadius::same(13))
+                        .inner_margin(egui::Margin::symmetric(14, 6)),
                 )
                 .show(ui, |ui| {
                     let _p = rostudio_core::bench::scope("menu_bar");
@@ -7232,7 +7234,9 @@ impl RoStudioApp {
                 .frame(
                     egui::Frame::new()
                         .fill(theme::current().chrome)
-                        .inner_margin(egui::Margin::symmetric(10, 5)),
+                        .stroke(egui::Stroke::new(1.0, theme::current().border_subtle))
+                        .corner_radius(egui::CornerRadius::same(15))
+                        .inner_margin(egui::Margin::symmetric(14, 7)),
                 )
                 .show(ui, |ui| {
                     let _p = rostudio_core::bench::scope("test_toolbar");
