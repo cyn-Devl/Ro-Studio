@@ -974,7 +974,13 @@ impl MobileWindowManager {
         let title_h = self.current_title_bar_height();
         let edge_out = if self.touch_mode { PLACEMENT_GAP } else { 6.0 };
         let corner_in = 2.0_f32;
-        let corner_out = if self.touch_mode { PLACEMENT_GAP } else { 8.0 };
+        // Keep the touch resize target outside the panel so it stays easy to grab
+                        // without covering the editor body or its scrollbars.
+                        let corner_out = if self.touch_mode {
+                            RESIZE_CORNER_HIT
+                        } else {
+                            8.0
+                        };
         for w in self.windows.iter().filter(|w| !w.minimized && filter(w)) {
             let r = w.visible_rect(title_h);
             let title_r = Rect::from_min_max(r.min, Pos2::new(r.max.x, (r.min.y + title_h).min(r.max.y)));
