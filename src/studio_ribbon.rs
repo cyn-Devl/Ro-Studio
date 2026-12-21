@@ -2557,39 +2557,54 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             });
         rects.push(left.response.rect);
 
-        // Main floating tool dock: tools are horizontal, not stacked in a left rail.
+        // Main floating tool dock: centered on wide screens, but constrained to
+        // the gap between the left menu and Play controls on compact landscape screens.
+        let compact_top = rect.width() < 900.0;
+        let center_max_width = if compact_top {
+            (rect.width() - 120.0 - 286.0 - 28.0).max(116.0)
+        } else {
+            rect.width() - 40.0
+        };
         let center = egui::Area::new(egui::Id::new("ro_floating_tool_dock"))
             .order(egui::Order::Foreground)
-            .pivot(egui::Align2::CENTER_TOP)
-            .fixed_pos(egui::pos2(rect.center().x, top_y))
+            .pivot(if compact_top { egui::Align2::LEFT_TOP } else { egui::Align2::CENTER_TOP })
+            .fixed_pos(egui::pos2(
+                if compact_top { rect.min.x + 120.0 } else { rect.center().x },
+                top_y,
+            ))
             .show(ctx, |ui| {
                 frame.show(ui, |ui| {
-                    ui.horizontal(|ui| {
-                        ui.spacing_mut().item_spacing = egui::vec2(3.0, 0.0);
-                        let a = &mut act;
-                        self.rb(ui, "pointer", "Select", "tool_select", self.tool == Tool::Select, a);
-                        self.rb(ui, "arrows-move", "Move", "tool_move", self.tool == Tool::Move, a);
-                        self.rb(ui, "resize", "Scale", "tool_scale", self.tool == Tool::Scale, a);
-                        self.rb(ui, "rotate-clockwise-2", "Rotate", "tool_rotate", self.tool == Tool::Rotate, a);
-                        self.rb(ui, "transform", "Xform", "transform", self.tool == Tool::Transform, a);
-                        let snap = self.rb_icon_dropdown(ui, "magnet", None, "Snap", self.game.snap_move || self.game.snap_rotate, true);
-                        egui::Popup::menu(&snap)
-                            .id(egui::Id::new("ro_floating_snap_menu"))
-                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
-                            .show(|ui| self.snap_widget(ui));
-                        let focus = self.rb_icon(ui, "focus-2", None, "Focus", false, self.can_focus_or_lock_camera());
-                        if focus.clicked() { self.focus_camera_on_selection(); }
-                        let fly_active = self.game.cam.mode == rostudio_render::camera::CameraMode::Fly;
-                        let fly = self.rb_icon(ui, "gamepad-2", None, "Fly", fly_active, true);
-                        if fly.clicked() {
-                            self.game.cam.mode = if fly_active {
-                                rostudio_render::camera::CameraMode::Orbit
-                            } else {
-                                rostudio_render::camera::CameraMode::Fly
-                            };
-                            self.game.cam.basis = None;
-                        }
-                    });
+                    egui::ScrollArea::horizontal()
+                        .max_width(center_max_width)
+                        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                        .show(ui, |ui| {
+                            ui.horizontal(|ui| {
+                                ui.spacing_mut().item_spacing = egui::vec2(3.0, 0.0);
+                                let a = &mut act;
+                                self.rb(ui, "pointer", "Select", "tool_select", self.tool == Tool::Select, a);
+                                self.rb(ui, "arrows-move", "Move", "tool_move", self.tool == Tool::Move, a);
+                                self.rb(ui, "resize", "Scale", "tool_scale", self.tool == Tool::Scale, a);
+                                self.rb(ui, "rotate-clockwise-2", "Rotate", "tool_rotate", self.tool == Tool::Rotate, a);
+                                self.rb(ui, "transform", "Xform", "transform", self.tool == Tool::Transform, a);
+                                let snap = self.rb_icon_dropdown(ui, "magnet", None, "Snap", self.game.snap_move || self.game.snap_rotate, true);
+                                egui::Popup::menu(&snap)
+                                    .id(egui::Id::new("ro_floating_snap_menu"))
+                                    .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                                    .show(|ui| self.snap_widget(ui));
+                                let focus = self.rb_icon(ui, "focus-2", None, "Focus", false, self.can_focus_or_lock_camera());
+                                if focus.clicked() { self.focus_camera_on_selection(); }
+                                let fly_active = self.game.cam.mode == rostudio_render::camera::CameraMode::Fly;
+                                let fly = self.rb_icon(ui, "gamepad-2", None, "Fly", fly_active, true);
+                                if fly.clicked() {
+                                    self.game.cam.mode = if fly_active {
+                                        rostudio_render::camera::CameraMode::Orbit
+                                    } else {
+                                        rostudio_render::camera::CameraMode::Fly
+                                    };
+                                    self.game.cam.basis = None;
+                                }
+                            });
+                        });
                 });
             });
         rects.push(center.response.rect);
