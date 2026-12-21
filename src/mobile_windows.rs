@@ -445,12 +445,10 @@ struct TitlePressState {
 /// inside `bounds` given any `existing` floating windows.
 ///
 /// Layout conventions:
-/// - `explorer`: top-right column.
-/// - `properties`, `file_sync`: bottom-right column (below Explorer).
-/// - `output`, `avatar_settings`, `asset_manager`, `microprofiler`: bottom-left /
-///   bottom-center, leaving the right column and upper 3D viewport clear.
-/// - `toolbox`, `terrain_editor`: top-left column, staying above Output.
-/// - `script` / plugin / other panels: centered-left with cascading offset.
+/// - The floating workspace's Explorer / Properties / Output / Toolbox / Terrain /
+///   Assistant / Assets tools share one right-side drawer, with the tool rail beside it.
+/// - Narrow portrait layouts keep a 28% lane for the vertical rail.
+/// - Other utility panels retain their dedicated placement and cascading behavior.
 pub fn default_placement_for(
     tab_key: &str,
     bounds: Rect,
@@ -463,10 +461,9 @@ pub fn default_placement_for(
     let w_avail = (bounds.width() - 2.0 * PLACEMENT_MARGIN).max(DEFAULT_MIN_SIZE[0].min(bounds.width()));
     let h_avail = (bounds.height() - 2.0 * PLACEMENT_MARGIN).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
 
-    // Portrait / narrow workspace: avoid the desktop-style side-by-side
-    // panel columns that make every panel feel cramped on a phone.
-    // Open panels as roomy, near-full-width cards with enough height to work,
-    // then let the user drag, resize, collapse, or stack them as desired.
+    // Portrait / narrow workspace: avoid desktop-style multi-panel columns.
+    // Shared workspace tools use a right-side drawer and reserve a left lane
+    // for the vertical tool rail; other panels remain roomy, centered cards.
     if bounds.width() < 720.0 {
         let shared_drawer = matches!(
             tab_key,
