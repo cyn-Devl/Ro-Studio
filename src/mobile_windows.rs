@@ -1875,7 +1875,7 @@ mod tests {
         let drawer = Rect::from_min_size(pos, size);
         assert!(size.x >= bounds.width() * 0.68, "phone drawer should remain wide enough to work");
         assert!(size.x <= bounds.width() * 0.75, "phone drawer must leave a lane for the tool rail");
-        assert!(size.y >= bounds.height() * 0.55, "phone drawer should provide a useful work area");
+        assert!(size.y >= bounds.height() * 0.82, "phone drawer should use most of the available vertical workspace");
         assert!(drawer.intersects(bounds));
         assert!(bounds.contains_rect(drawer));
         assert!(drawer.min.x > bounds.min.x + 40.0, "drawer should leave room for the vertical rail");
