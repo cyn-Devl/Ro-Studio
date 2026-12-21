@@ -7630,6 +7630,28 @@ impl RoStudioApp {
                 .map(|w| (w.id.clone(), !w.minimized));
             let is_open = found.is_some() || mobile_id.as_ref().is_some_and(|(_, vis)| *vis);
             let open = want.unwrap_or(!is_open);
+            let floating_rail_tab = self.ed.ui.effective_ribbon_collapsed()
+                && (cfg!(target_os = "android") || rostudio_core::rostudio_settings::mobile_floating_windows())
+                && matches!(tab, Tab::Explorer | Tab::Properties | Tab::Output | Tab::Toolbox | Tab::TerrainEditor | Tab::Assistant | Tab::AssetManager);
+            if floating_rail_tab && open && mobile_id.is_none() {
+                // Migrate an already-docked rail tab into the new floating drawer
+                // the first time it is opened from the redesigned workspace.
+                if matches!(found, Some(Location::Main(_))) {
+                    self.panels.take(&mut self.dock, &tab);
+                }
+                let rail_tabs = [Tab::Explorer, Tab::Properties, Tab::Output, Tab::Toolbox, Tab::TerrainEditor, Tab::Assistant, Tab::AssetManager];
+                let other_drawers: Vec<String> = self.mobile_windows.windows()
+                    .iter()
+                    .filter(|w| rail_tabs.contains(&w.tab) && w.tab != tab)
+                    .map(|w| w.id.clone())
+                    .collect();
+                for id in other_drawers {
+                    self.mobile_windows.close(&id);
+                }
+                let title = self.ed.resolved_tab_title(&tab);
+                self.mobile_windows.open_or_focus(tab, title, dock_rect);
+                continue;
+            }
             if let Some((mid, _)) = mobile_id {
                 if !open {
                     self.mobile_windows.close(&mid);
