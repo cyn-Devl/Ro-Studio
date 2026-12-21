@@ -327,6 +327,18 @@ fn ribbon_collapsed_file() -> PathBuf {
 }
 
 fn load_ribbon_collapsed() -> bool {
+    // One-time migration: users who previously saved the classic expanded
+    // ribbon should land in the new floating workspace on their first launch.
+    // After this marker exists, their own expand/collapse choice is respected.
+    let config_dir = rostudio_core::paths::config().join("rostudio");
+    let migration_marker = config_dir.join("floating-workspace-v1.txt");
+    if !migration_marker.exists() {
+        let _ = std::fs::create_dir_all(&config_dir);
+        let _ = std::fs::write(&migration_marker, "1");
+        set_ribbon_collapsed(true);
+        return true;
+    }
+
     std::fs::read_to_string(ribbon_collapsed_file())
         .ok()
         .and_then(|v| v.trim().parse::<bool>().ok())
