@@ -261,6 +261,7 @@ impl UiState {
     pub fn ribbon_group_visible(&self, group: &'static str) -> bool {
         !self.hidden_ribbon_groups.contains(group)
     }
+}
 
 fn hidden_quick_actions_file() -> PathBuf {
     rostudio_core::paths::config().join("rostudio").join("quick-actions-hidden.txt")
@@ -400,8 +401,8 @@ fn save_hidden_ribbon_groups(groups: &HashSet<&'static str>) {
     if std::fs::write(&tmp, contents).is_ok() {
         let _ = std::fs::rename(tmp, path);
     }
-}
 
+impl UiState {
     /// Returns `true` when the horizontal 3D ribbon should be collapsed (either
     /// explicitly collapsed by the user or auto-collapsed for Scripting mode).
     pub fn effective_ribbon_collapsed(&self) -> bool {
