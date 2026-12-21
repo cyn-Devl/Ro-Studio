@@ -417,7 +417,7 @@ impl Editor {
         let (rect, _) = ui.allocate_exact_size(Vec2::new(w, h), Sense::hover());
         let n = Tab::ALL.len() as f32;
         let icons = ["shopping-bag", "layout-grid", "clock", "bulb", "hanger"];
-        let labels = ["Store", "Catalog", "Recent", "Creations", "Inventory"];
+        let labels = ["Store", "Inventory", "Recent", "Creations", "Catalog"];
         let show_labels = w / n >= 66.0;
         for (i, t) in Tab::ALL.iter().enumerate() {
             let r = Rect::from_min_size(Pos2::new(rect.min.x + w * i as f32 / n, rect.min.y), Vec2::new(w / n, h));
