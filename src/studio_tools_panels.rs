@@ -2093,6 +2093,13 @@ impl Editor {
     // =========================================================================
 
     pub fn script_analysis_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "file-search", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("SCRIPT ANALYSIS").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("DIAGNOSTICS").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         if let Some(rx) = self.ui.tools.analysis_rx.as_ref() {
             match rx.try_recv() {
                 Ok(res) => {
@@ -2384,6 +2391,13 @@ impl Editor {
     }
 
     pub fn script_activity_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "activity", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("SCRIPT ACTIVITY").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("RUNTIME EVENTS").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let playing = self.game.is_playing();
         let mut force_refresh = false;
         ui.horizontal(|ui| {
@@ -2574,6 +2588,13 @@ impl Editor {
     }
 
     pub fn run_script_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "play", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("RUN SCRIPT").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("EXECUTION TARGET").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let playing = self.game.is_playing();
         let has_client = playing && self.game.play_sides().contains(&Side::Client);
         let mut target = self.ui.tools.run_script_target;
@@ -2654,6 +2675,13 @@ impl Editor {
     // =========================================================================
 
     pub fn tag_editor_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "tags", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("TAG EDITOR").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("COLLECTIONS").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let playing = self.game.is_playing();
         let sel = self.game.doc.selection.clone();
 
@@ -2791,6 +2819,13 @@ impl Editor {
     // =========================================================================
 
     pub fn task_scheduler_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "calendar-clock", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("TASK SCHEDULER").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("FRAME TASKS").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let metrics = &self.perf_overlay.metrics;
         let fps = if metrics.sample_count() > 0 { metrics.smoothed_fps() } else { self.fps };
         let frame_ms = if metrics.sample_count() > 0 {
@@ -2973,6 +3008,13 @@ impl Editor {
     }
 
     pub fn collision_groups_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "layers", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("COLLISION GROUPS").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("PHYSICS FILTERS").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         self.sync_collision_groups_from_doc();
         let playing = self.game.is_playing();
         let selected_parts = self.selected_parts();
