@@ -2680,7 +2680,11 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         let drawer_open = ["Explorer", "Properties", "Output", "Toolbox", "Terrain Editor", "Assistant", "Asset Manager"]
             .iter()
             .any(|name| self.ui.panels_open.contains(name));
-        let drawer_width = (rect.width() * 0.37).clamp(360.0, 620.0).min((rect.width() - 90.0).max(180.0));
+        let drawer_width = if rect.width() < 720.0 {
+            rect.width() * 0.72
+        } else {
+            (rect.width() * 0.37).clamp(360.0, 620.0).min((rect.width() - 90.0).max(180.0))
+        };
         let rail_right = if drawer_open {
             rect.max.x - drawer_width - 24.0
         } else {
