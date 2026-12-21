@@ -2,6 +2,13 @@
 
 ## [0.0.2] - In Development
 
+### UI implementation progress
+- Restyled floating window surfaces, focus borders, title bars, and active-window accent rails.
+- Improved Android touch ergonomics: 54 pt title bars and larger title-bar Minimize / Dock / Close hit regions.
+- Added regression assertions for touch target dimensions and title-bar control non-overlap.
+- Existing ribbon collapse and View/Window panel visibility controls can hide broad UI areas; per-command visibility customization and the new compact action dock remain planned, not implemented.
+- No Android build or on-device validation is claimed.
+
 ### Planned (not implemented yet)
 - Add selectable Floating Workspace alongside existing Desktop Workspace.
 - Add an original touch-first panel system, compact tool launcher, workspace mode persistence, and panel visibility/position controls.
