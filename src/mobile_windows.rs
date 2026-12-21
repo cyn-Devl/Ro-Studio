@@ -504,7 +504,7 @@ pub fn default_placement_for(
         .min(h_avail);
 
     let (pref_pos, pref_size) = match tab_key {
-        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" => {
+        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager" => {
             // The workspace rail switches the contents of one consistent right drawer.
             // Each tool opens in the same place and size instead of stacking separate panels.
             let size = Vec2::new(right_col_w, (h_avail * 0.86).min(h_avail));
@@ -535,7 +535,7 @@ pub fn default_placement_for(
             let pos = Pos2::new(bounds.max.x - PLACEMENT_MARGIN - size.x, y);
             (pos, size)
         }
-        "asset_manager" | "microprofiler" => {
+        "microprofiler" => {
             // Utility panels stay to the left of the primary workspace drawer.
             let max_left_span = (bounds.width() - right_col_w - 2.0 * PLACEMENT_MARGIN - PLACEMENT_GAP)
                 .max(DEFAULT_MIN_SIZE[0].min(w_avail));
