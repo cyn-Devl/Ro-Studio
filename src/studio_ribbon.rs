@@ -2675,9 +2675,13 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
 
         // Right-side tool rail: when Explorer is open, the rail docks immediately
         // to its left; when closed, it returns to the viewport's right edge.
-        let drawer_open = ["Explorer", "Properties", "Output", "Toolbox", "Terrain Editor", "Assistant", "Asset Manager"]
-            .iter()
-            .any(|name| self.ui.panels_open.contains(name));
+        let drawer_open = [
+            "Explorer", "Properties", "Output", "Toolbox", "Terrain Editor",
+            "Assistant", "Asset Manager", "Avatar Settings", "File Sync",
+            "MicroProfiler", "RuANIMATOR",
+        ]
+        .iter()
+        .any(|name| self.ui.panels_open.contains(name));
         let drawer_width = if rect.width() < 720.0 {
             rect.width() * 0.72
         } else {
@@ -2722,6 +2726,13 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     self.rail_action(ui, "puzzle", "Plugins", "manage_plugins", false, a);
                                     self.rail_action(ui, "folders", "Assets", "asset_manager", self.ui.panels_open.contains("Asset Manager"), a);
                                     self.rail_action(ui, "sparkles", "AI", "panel_assistant", self.ui.panels_open.contains("Assistant"), a);
+                                    Self::rail_divider(ui);
+                                    self.rail_action(ui, "user", "Avatar", "avatar_settings", self.ui.panels_open.contains("Avatar Settings"), a);
+                                    self.rail_action(ui, "refresh-cw", "File Sync", "file_sync", self.ui.panels_open.contains("File Sync"), a);
+                                    self.rail_action(ui, "activity", "Profiler", "microprofiler", self.ui.panels_open.contains("MicroProfiler"), a);
+                                    self.rail_action(ui, "movie", "Animator", "ru_animator", self.ui.panels_open.contains("RuANIMATOR"), a);
+                                    self.rail_action(ui, "chart-no-axes-combined", "Graph", "graph_editor", self.ui.panels_open.contains("RuANIMATOR") && self.ui.anim.mode == crate::studio_panels::anim_editor::AnimViewMode::Graph, a);
+                                    self.rail_action(ui, "bone", "Smart Bones", "smart_bones", self.ui.smart_bones.open, a);
                                 });
                             });
                     });
