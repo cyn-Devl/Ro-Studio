@@ -7665,7 +7665,16 @@ impl RoStudioApp {
                     w.focus = true;
                 }
                 (None, true) => {
-                    if tab != Tab::Assistant && self.panels.restore_window(&self.dock, tab) {
+                    if self.ed.ui.effective_ribbon_collapsed()
+                        && (cfg!(target_os = "android") || rostudio_core::rostudio_settings::mobile_floating_windows())
+                        && matches!(tab, Tab::Explorer | Tab::Properties | Tab::Output | Tab::Toolbox | Tab::TerrainEditor)
+                    {
+                        // The floating workspace uses in-viewport drawers for its
+                        // right-rail tools, matching the reference layout instead of
+                        // inserting them as tabs into the legacy dock.
+                        let title = self.ed.resolved_tab_title(&tab);
+                        self.mobile_windows.open_or_focus(tab, title, dock_rect);
+                    } else if tab != Tab::Assistant && self.panels.restore_window(&self.dock, tab) {
                         // Restored the hidden panel in its original OS window.
                     } else if matches!(tab, Tab::Plugin(_))
                         && (cfg!(target_os = "android") || rostudio_core::rostudio_settings::mobile_floating_windows())
