@@ -3294,6 +3294,13 @@ impl Editor {
     // =========================================================================
 
     pub fn align_tool_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "align-horizontal-distribute-center", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("ALIGN TOOL").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("SELECTION LAYOUT").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let playing = self.game.is_playing();
         let top = self.game.doc.top_level(&self.game.doc.selection);
         let alignable_count = top
@@ -3732,6 +3739,13 @@ impl Editor {
     // =========================================================================
 
     pub fn breakpoints_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "circle-dot", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("BREAKPOINTS").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("DEBUGGER").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let p = pal();
         let bps = rostudio_engine::debugger::all_breakpoints();
         let snap = rostudio_engine::debugger::pause_snapshot();
@@ -3884,6 +3898,13 @@ impl Editor {
     }
 
     pub fn call_stack_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "list-tree", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("CALL STACK").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("EXECUTION FRAMES").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let p = pal();
         let snap = rostudio_engine::debugger::pause_snapshot();
         let is_playing = self.game.is_playing();
@@ -4021,6 +4042,13 @@ impl Editor {
     }
 
     pub fn watch_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "eye", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("WATCH").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("LIVE VALUES").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let p = pal();
         let snap = rostudio_engine::debugger::pause_snapshot();
 
