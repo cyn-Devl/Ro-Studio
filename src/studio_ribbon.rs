@@ -2610,7 +2610,8 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                         if button.clicked() {
                             self.ui_action(ctx, if playing { "stop" } else { "test" });
                         }
-                        ui.label(egui::RichText::new(format!("{:.0} fps", self.fps)).color(pal.text_muted).monospace());
+                        let fps = ctx.input(|i| 1.0 / i.stable_dt.max(0.001));
+                        ui.label(egui::RichText::new(format!("{fps:.0} fps")).color(pal.text_muted).monospace());
                     });
                 });
             });
@@ -2623,19 +2624,26 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             .fixed_pos(egui::pos2(rect.max.x - 14.0, top_y))
             .show(ctx, |ui| {
                 frame.show(ui, |ui| {
-                    let plus = ui.add_sized([38.0, 34.0], egui::Button::new("＋").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
-                    egui::Popup::menu(&plus)
-                        .id(egui::Id::new("ro_floating_add_menu"))
-                        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
-                        .show(|ui| {
-                            ui.set_min_width(150.0);
-                            for (label, action) in [("Insert Object…", "insert_object"), ("Insert Part", "part")] {
-                                if ui.button(label).clicked() {
-                                    act = Some(action.to_string());
-                                    ui.close();
+                    ui.horizontal(|ui| {
+                        let plus = ui.add_sized([34.0, 34.0], egui::Button::new("＋").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
+                        egui::Popup::menu(&plus)
+                            .id(egui::Id::new("ro_floating_add_menu"))
+                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                            .show(|ui| {
+                                ui.set_min_width(150.0);
+                                for (label, action) in [("Insert Object…", "insert_object"), ("Insert Part", "part")] {
+                                    if ui.button(label).clicked() {
+                                        act = Some(action.to_string());
+                                        ui.close();
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        let avatar = ui.allocate_response(egui::vec2(34.0, 34.0), egui::Sense::click());
+                        self.paint_account_avatar(ui, avatar.rect);
+                        if avatar.clicked() {
+                            self.game.account.open = true;
+                        }
+                    });
                 });
             });
         rects.push(add.response.rect);
