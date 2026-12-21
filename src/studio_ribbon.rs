@@ -2601,7 +2601,39 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             });
         rects.push(play.response.rect);
 
-        // Right-side tool rail: panels and utilities only.
+        // Add / insert capsule at the far right, separate from Play.
+        let add = egui::Area::new(egui::Id::new("ro_floating_add_capsule"))
+            .order(egui::Order::Foreground)
+            .pivot(egui::Align2::RIGHT_TOP)
+            .fixed_pos(egui::pos2(rect.max.x - 14.0, top_y))
+            .show(ctx, |ui| {
+                frame.show(ui, |ui| {
+                    let plus = ui.add_sized([38.0, 34.0], egui::Button::new("＋").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
+                    egui::Popup::menu(&plus)
+                        .id(egui::Id::new("ro_floating_add_menu"))
+                        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                        .show(|ui| {
+                            ui.set_min_width(150.0);
+                            for (label, action) in [("Insert Object…", "insert_object"), ("Insert Part", "part")] {
+                                if ui.button(label).clicked() {
+                                    act = Some(action.to_string());
+                                    ui.close();
+                                }
+                            }
+                        });
+                });
+            });
+        rects.push(add.response.rect);
+
+        // Right-side tool rail: when Explorer is open, the rail docks immediately
+        // to its left; when closed, it returns to the viewport's right edge.
+        let explorer_open = self.ui.panels_open.contains("Explorer");
+        let explorer_width = (rect.width() * 0.37).clamp(360.0, 620.0).min((rect.width() - 90.0).max(180.0));
+        let rail_right = if explorer_open {
+            rect.max.x - explorer_width - 10.0
+        } else {
+            rect.max.x - 14.0
+        };
         let right_top = if has_view_selector { rect.min.y + 100.0 } else { rect.min.y + 78.0 };
         let right_bottom = rect.max.y - 12.0;
         let max_h = (right_bottom - right_top).max(0.0);
@@ -2609,7 +2641,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             let rail = egui::Area::new(egui::Id::new("ro_floating_panel_rail"))
                 .order(egui::Order::Foreground)
                 .pivot(egui::Align2::RIGHT_TOP)
-                .fixed_pos(egui::pos2(rect.max.x - 14.0, right_top))
+                .fixed_pos(egui::pos2(rail_right, right_top))
                 .show(ctx, |ui| {
                     frame.show(ui, |ui| {
                         egui::ScrollArea::vertical()
