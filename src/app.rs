@@ -7461,6 +7461,7 @@ impl RoStudioApp {
             let view_selector = self.ed.ui.show_view_selector;
             let overlay_rects = self.ed.collapsed_viewport_toolbar(&ctx, dock_rect, None, view_selector);
             self.ed.ui.collapsed_toolbar_rects = overlay_rects;
+            self.ed.game.touch.zones.ui.extend_from_slice(&self.ed.ui.collapsed_toolbar_rects);
         }
         drop(_dock_scope);
         self.reset_document_tabs();
