@@ -2712,9 +2712,9 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     let o = self.ui.panels_open.contains("Output");
                                     self.rail_action(ui, "terminal", "Output", "panel_output", o, a);
                                     Self::rail_divider(ui);
-                                    let tb = self.action_state("toolbox").1 == Some(true);
+                                    let tb = self.ui.panels_open.contains("Toolbox");
                                     self.rail_action(ui, "tools", "Toolbox", "toolbox", tb, a);
-                                    let terrain = self.action_state("terrain_editor").1 == Some(true);
+                                    let terrain = self.ui.panels_open.contains("Terrain Editor");
                                     self.rail_action(ui, "mountain", "Terrain", "terrain_editor", terrain, a);
                                     self.rail_action(ui, "file-code", "Scripts", "command_bar", false, a);
                                     let clip = self.action_state("clip_editor").1 == Some(true);
