@@ -7756,6 +7756,20 @@ impl RoStudioApp {
                 (None, false) => {}
             }
         }
+        if self.ed.ui.effective_ribbon_collapsed()
+            && (cfg!(target_os = "android") || rostudio_core::rostudio_settings::mobile_floating_windows())
+            && !self.mobile_windows.windows().iter().any(|w| {
+                !w.minimized && matches!(w.tab, Tab::Explorer | Tab::Properties | Tab::Output | Tab::Toolbox | Tab::TerrainEditor | Tab::Assistant | Tab::AssetManager)
+            })
+        {
+            // First launch: migrate the existing Explorer tab out of the legacy dock
+            // so the redesigned workspace starts with the reference-style drawer open.
+            if matches!(self.panels.locate(&self.dock, &Tab::Explorer), Some(Location::Main(_))) {
+                self.panels.take(&mut self.dock, &Tab::Explorer);
+                let title = self.ed.resolved_tab_title(&Tab::Explorer);
+                self.mobile_windows.open_or_focus(Tab::Explorer, title, dock_rect);
+            }
+        }
         {
             crate::plugin_host::widgets_ui::set_dock_area(dock_rect);
             let (dock, panels, mobile_windows) = (&self.dock, &self.panels, &self.mobile_windows);
