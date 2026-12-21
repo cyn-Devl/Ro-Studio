@@ -225,7 +225,12 @@ impl Editor {
     pub fn studio_top_row(&mut self, ui: &mut egui::Ui) {
         let pal = theme::current();
         let mode = self.game.play.as_ref().map(|p| p.mode).or_else(|| self.game.starting_play_mode());
-        let (row_rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width().max(1.0), 30.0), Sense::hover());
+        let (row_rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width().max(1.0), 38.0), Sense::hover());
+        // Ro Studio floating chrome: a single elevated, rounded toolbar surface
+        // with breathing room around the controls instead of a flat full-width strip.
+        let toolbar_rect = row_rect.shrink2(Vec2::new(10.0, 2.0));
+        ui.painter().rect_filled(toolbar_rect, egui::CornerRadius::same(14), pal.panel_alt);
+        ui.painter().rect_stroke(toolbar_rect, egui::CornerRadius::same(14), egui::Stroke::new(1.0, pal.border_subtle), egui::StrokeKind::Inside);
         let full = row_rect;
         let compact_right = full.width() < 980.0;
 
