@@ -7211,44 +7211,42 @@ impl RoStudioApp {
 
         {
             let _p = rostudio_core::bench::scope("editor_chrome");
-            let menu_resp = egui::Panel::top("menu")
-                .frame(
-                    egui::Frame::new()
-                        .fill(theme::current().bar)
-                        .stroke(egui::Stroke::new(1.0, theme::current().border_subtle))
-                        .corner_radius(egui::CornerRadius::same(13))
-                        .inner_margin(egui::Margin::symmetric(14, 6)),
-                )
-                .show(ui, |ui| {
-                    let _p = rostudio_core::bench::scope("menu_bar");
-                    ui.horizontal_centered(|ui| {
-                        ui.spacing_mut().item_spacing.x = 6.0;
-                        crate::obsidian_chrome::paint_cursive_wordmark(ui, "Ro-Studio", 18.5);
-                        ui.add_space(8.0);
-                        ed.studio_menu_bar(ui);
-                    });
-                });
-            let mr = menu_resp.response.rect;
-            ui.painter().hline(mr.x_range(), mr.max.y, egui::Stroke::new(1.0, theme::current().divider));
-            let testbar_resp = egui::Panel::top("testbar")
-                .frame(
-                    egui::Frame::new()
-                        .fill(theme::current().chrome)
-                        .stroke(egui::Stroke::new(1.0, theme::current().border_subtle))
-                        .corner_radius(egui::CornerRadius::same(15))
-                        .inner_margin(egui::Margin::symmetric(14, 7)),
-                )
-                .show(ui, |ui| {
-                    let _p = rostudio_core::bench::scope("test_toolbar");
-                    ed.studio_top_row(ui);
-                });
-            ctx.data_mut(|d| d.insert_temp(egui::Id::new("rostudio_testbar_rect"), testbar_resp.response.rect));
             let effective_ribbon_collapsed = ed.ui.effective_ribbon_collapsed();
-            if hide_ribbon_for_kb || effective_ribbon_collapsed {
+            if !effective_ribbon_collapsed && !hide_ribbon_for_kb {
+                let menu_resp = egui::Panel::top("menu")
+                    .frame(
+                        egui::Frame::new()
+                            .fill(theme::current().bar)
+                            .stroke(egui::Stroke::new(1.0, theme::current().border_subtle))
+                            .corner_radius(egui::CornerRadius::same(13))
+                            .inner_margin(egui::Margin::symmetric(14, 6)),
+                    )
+                    .show(ui, |ui| {
+                        let _p = rostudio_core::bench::scope("menu_bar");
+                        ui.horizontal_centered(|ui| {
+                            ui.spacing_mut().item_spacing.x = 6.0;
+                            crate::obsidian_chrome::paint_cursive_wordmark(ui, "Ro-Studio", 18.5);
+                            ui.add_space(8.0);
+                            ed.studio_menu_bar(ui);
+                        });
+                    });
+                let mr = menu_resp.response.rect;
+                ui.painter().hline(mr.x_range(), mr.max.y, egui::Stroke::new(1.0, theme::current().divider));
+                let testbar_resp = egui::Panel::top("testbar")
+                    .frame(
+                        egui::Frame::new()
+                            .fill(theme::current().chrome)
+                            .stroke(egui::Stroke::new(1.0, theme::current().border_subtle))
+                            .corner_radius(egui::CornerRadius::same(15))
+                            .inner_margin(egui::Margin::symmetric(14, 7)),
+                    )
+                    .show(ui, |ui| {
+                        let _p = rostudio_core::bench::scope("test_toolbar");
+                        ed.studio_top_row(ui);
+                    });
+                ctx.data_mut(|d| d.insert_temp(egui::Id::new("rostudio_testbar_rect"), testbar_resp.response.rect));
                 let tbr = testbar_resp.response.rect;
                 ui.painter().hline(tbr.x_range(), tbr.max.y, egui::Stroke::new(1.0, theme::current().divider));
-            }
-            if !hide_ribbon_for_kb && !effective_ribbon_collapsed {
                 let toolbar_resp = egui::Panel::top("toolbar")
                     .frame(
                         egui::Frame::new()
@@ -7265,16 +7263,13 @@ impl RoStudioApp {
                 {
                     let tb_rect = toolbar_resp.response.rect;
                     let pointer_in_ribbon = ctx.input(|i| {
-                        i.pointer
-                            .interact_pos()
+                        i.pointer.interact_pos()
                             .or_else(|| i.pointer.press_origin())
                             .is_some_and(|p| tb_rect.contains(p))
                     });
                     self.ribbon_focused_id = ctx.memory(|m| m.focused()).filter(|fid| {
                         match ctx.read_response(*fid) {
                             Some(r) => tb_rect.intersects(r.rect),
-                            // Preserve focus across DragValue's 1-frame Button -> TextEdit
-                            // handoff when the newly focused TextEdit has not rendered yet.
                             None => pointer_in_ribbon || self.ribbon_focused_id == Some(*fid),
                         }
                     });
@@ -7282,7 +7277,9 @@ impl RoStudioApp {
                 #[cfg(not(target_os = "android"))]
                 let _ = toolbar_resp;
             } else {
-                // Keep ribbon color popup interactive even while the ribbon is collapsed.
+                // The floating workspace replaces the entire legacy menu / test / ribbon stack.
+                // No reserved top rows: the viewport owns the full canvas behind floating controls.
+                ctx.data_mut(|d| d.insert_temp(egui::Id::new("rostudio_testbar_rect"), egui::Rect::NOTHING));
                 ed.ribbon_color_popup(&ctx);
             }
             // Keep any currently-open tab out of minimized_tabs, and collect all minimized
