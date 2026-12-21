@@ -2712,7 +2712,8 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             "MicroProfiler", "RuANIMATOR",
         ]
         .iter()
-        .any(|name| self.ui.panels_open.contains(name));
+        .any(|name| self.ui.panels_open.contains(name))
+            || self.ui.smart_bones.open;
         let drawer_width = if rect.width() < 720.0 {
             rect.width() * 0.72
         } else {
@@ -2758,17 +2759,17 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     self.rail_action(ui, "palette", "Style", "style_editor", self.action_state("style_editor").1 == Some(true), a);
                                     self.rail_action(ui, "color-swatch", "Material", "material", self.action_state("material").1 == Some(true), a);
                                     let clip = self.action_state("clip_editor").1 == Some(true);
-                                    self.rail_action(ui, "movie", "Clip+", "clip_editor", clip, a);
+                                    self.rail_action(ui, "movie", "Clip Edit", "clip_editor", clip, a);
                                     self.rail_action(ui, "puzzle", "Plugins", "manage_plugins", false, a);
                                     self.rail_action(ui, "folders", "Assets", "asset_manager", self.ui.panels_open.contains("Asset Manager"), a);
                                     self.rail_action(ui, "sparkles", "AI", "panel_assistant", self.ui.panels_open.contains("Assistant"), a);
                                     Self::rail_divider(ui);
                                     self.rail_action(ui, "user", "Avatar", "avatar_settings", self.ui.panels_open.contains("Avatar Settings"), a);
                                     self.rail_action(ui, "refresh", "File Sync", "file_sync", self.ui.panels_open.contains("File Sync"), a);
-                                    self.rail_action(ui, "activity", "Profiler", "microprofiler", self.ui.panels_open.contains("MicroProfiler"), a);
+                                    self.rail_action(ui, "activity", "Micro Prof", "microprofiler", self.ui.panels_open.contains("MicroProfiler"), a);
                                     self.rail_action(ui, "movie", "Animator", "ru_animator", self.ui.panels_open.contains("RuANIMATOR"), a);
                                     self.rail_action(ui, "chart-line", "Graph", "graph_editor", self.ui.panels_open.contains("RuANIMATOR") && self.ui.anim.mode == crate::studio_panels::anim_editor::AnimViewMode::Graph, a);
-                                    self.rail_action(ui, "bone", "Smart Bones", "smart_bones", self.ui.smart_bones.open, a);
+                                    self.rail_action(ui, "bone", "Bones", "smart_bones", self.ui.smart_bones.open, a);
                                 });
                             });
                     });
