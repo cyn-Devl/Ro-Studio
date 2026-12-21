@@ -2,7 +2,7 @@ name: Android APK Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, v0.0.2-floating-workspace]
     tags: ["v*"]
     paths-ignore:
       - "CHANGELOG.md"
@@ -737,6 +737,14 @@ jobs:
         with:
           name: rostudio-v${{ steps.pack.outputs.version }}-android-sha256sums
           path: dist/out/SHA256SUMS-android.txt
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Upload named v0.0.2 test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rostudio v0.0.2 Test
+          path: dist/out/rostudio-v${{ steps.pack.outputs.version }}-universal-release.apk
           if-no-files-found: error
           retention-days: 3
 
