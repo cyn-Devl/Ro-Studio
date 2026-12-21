@@ -6,9 +6,9 @@
 
 **A native, high-performance Luau & `.rbxl` 3D creation engine built in Rust for Android.**
 
-[![Version](https://img.shields.io/badge/version-0.0.1-111218?style=for-the-badge&logoColor=white)](https://github.com/Xrezt-Hub/Ro-Studio)
-[![Platform](https://img.shields.io/badge/platform-Android%2010--15-161820?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Xrezt-Hub/Ro-Studio)
-[![Engine](https://img.shields.io/badge/built%20with-Rust%20%2B%20wgpu%20%2B%20Luau-161820?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/Xrezt-Hub/Ro-Studio)
+[![Version](https://img.shields.io/badge/version-0.0.1-111218?style=for-the-badge&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
+[![Platform](https://img.shields.io/badge/platform-Android%2010--15-161820?style=for-the-badge&logo=android&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
+[![Engine](https://img.shields.io/badge/built%20with-Rust%20%2B%20wgpu%20%2B%20Luau-161820?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
 [![License](https://img.shields.io/badge/license-Source--Available-F4F5F8?style=for-the-badge&labelColor=111218)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WpWHUzXDsR)
 
@@ -23,7 +23,7 @@
 **Ro-Studio** is an independent, **Android-only** native 3D creation environment and Luau runtime written in Rust. Instead of streaming a remote PC or wrapping a slow web view, Ro-Studio renders directly on your Android device's GPU via **Vulkan** and **OpenGL ES 3** (`wgpu`), runs real **Luau** scripts with **Rapier3D** physics, and delivers a sleek **Obsidian AMOLED** landscape workspace crafted for both touchscreens and external USB/Bluetooth mouse & keyboard setups.
 
 > [!IMPORTANT]
-> **Official Downloads Only:** Always download Ro-Studio directly from the official GitHub repository (`https://github.com/Xrezt-Hub/Ro-Studio`). Never download APKs from third-party mirrors, Telegram channels, or ad-gated redirect links (Linkvertise, LootLabs, AdFly, etc.).
+> **Official Downloads Only:** Always download Ro-Studio directly from the official GitHub repository (`https://github.com/cyn-Devl/Ro-Studio`). Never download APKs from third-party mirrors, Telegram channels, or ad-gated redirect links (Linkvertise, LootLabs, AdFly, etc.).
 
 ---
 
@@ -68,7 +68,7 @@
 
 ## Installation
 
-1. Visit the official **Releases** page on [`github.com/Xrezt-Hub/Ro-Studio`](https://github.com/Xrezt-Hub/Ro-Studio/releases).
+1. Visit the official **Releases** page on [`github.com/cyn-Devl/Ro-Studio`](https://github.com/cyn-Devl/Ro-Studio/releases).
 2. Download the APK matching your device architecture (choose `arm64-v8a` for almost all modern Android phones, or `universal` if unsure).
 3. Install the APK on your Android device (enable *Install unknown apps* if prompted).
 4. On first launch, Ro-Studio fetches standard runtime assets directly into your local app cache so you can edit offline afterward.
@@ -80,7 +80,7 @@
 Ro-Studio is built with Cargo and the Android NDK (r27+). Make sure `ANDROID_HOME` and `ANDROID_NDK_HOME` are configured and `cargo-ndk` + `aarch64-linux-android` are installed:
 
 ```bash
-git clone https://github.com/Xrezt-Hub/Ro-Studio.git
+git clone https://github.com/cyn-Devl/Ro-Studio.git
 cd Ro-Studio
 rustup target add aarch64-linux-android
 cargo ndk -t arm64-v8a -p 26 -o android/jniLibs build --release -p rostudio-android
@@ -93,18 +93,18 @@ See [`docs/ANDROID.md`](docs/ANDROID.md) for the complete DEX compilation, resou
 ## Community & Contributing
 
 - **Discord:** Join our official community server at [`discord.gg/WpWHUzXDsR`](https://discord.gg/WpWHUzXDsR) for dev updates, test builds, and support.
-- **GitHub:** Bug reports, performance profiles, and Pull Requests are welcome at [`github.com/Xrezt-Hub/Ro-Studio`](https://github.com/Xrezt-Hub/Ro-Studio). Every accepted contributor is credited in the repository / release notes and receives the **Contributor** role in our Discord server. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting a PR.
+- **GitHub:** Bug reports, performance profiles, and Pull Requests are welcome at [`github.com/cyn-Devl/Ro-Studio`](https://github.com/cyn-Devl/Ro-Studio). Every accepted contributor is credited in the repository / release notes and receives the **Contributor** role in our Discord server. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting a PR.
 
 ---
 
 ## License & Legal
 
-Ro-Studio is owned by **Ro-Studio / LogosForge Studios** (`https://github.com/Xrezt-Hub/Ro-Studio`) and licensed under the **[Ro-Studio Source-Available License (v1.1)](LICENSE)**.
+Ro-Studio is owned by **[cyn-Devl](https://github.com/cyn-Devl)** (`https://github.com/cyn-Devl/Ro-Studio`) and licensed under the **[Ro-Studio Source-Available License (v1.1)](LICENSE)**.
 
 - **Allowed:** Studying the source code, building for personal non-commercial use, and submitting Pull Requests back to the official repository.
-- **Not Allowed:** Closing source and releasing forks, re-hosting or mirroring APKs, publishing renamed/rebranded forks, claiming ownership of Ro-Studio or any fork, removing primary credit to `https://github.com/Xrezt-Hub/Ro-Studio`, commercial redistribution, or placing Ro-Studio links behind ad-gated shorteners / paywalls.
+- **Not Allowed:** Closing source and releasing forks, re-hosting or mirroring APKs, publishing renamed/rebranded forks, claiming ownership of Ro-Studio or any fork, removing primary credit to `https://github.com/cyn-Devl/Ro-Studio`, commercial redistribution, or placing Ro-Studio links behind ad-gated shorteners / paywalls.
 - **Automated License Compliance:** [`deny.toml`](deny.toml) enforces zero GPL/LGPL/AGPL dependencies in `Cargo.lock` while preserving all required third-party notices.
 
 Third-party open-source libraries, fonts (`Plus Jakarta Sans`, `Great Vibes`), icons (`Tabler Icons`), and unmodified MPL-2.0 crates (`symphonia`, `option-ext`) retain their respective licenses as listed in [`CREDITS.md`](CREDITS.md) and [`LICENSE-MIT`](LICENSE-MIT).
 
-*Ro-Studio is an independent project by LogosForge Studios and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. No Roblox Studio binaries or proprietary Roblox assets are redistributed in this repository. "Roblox" and "Roblox Studio" are registered trademarks of Roblox Corporation.*
+*Ro-Studio is an independent project owned by cyn-Devl and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. No Roblox Studio binaries or proprietary Roblox assets are redistributed in this repository. "Roblox" and "Roblox Studio" are registered trademarks of Roblox Corporation.*

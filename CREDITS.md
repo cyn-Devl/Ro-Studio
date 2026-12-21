@@ -41,9 +41,9 @@ Third-party crates under `vendor/` retain their respective license files and loc
 | `mlua-sys` | MIT | Local workspace C-API bindings |
 | `rapier3d` | Apache-2.0 | Physics engine backend |
 
-## Baseline Notice
+## Ownership & Baseline Notice
 
-All Ro-Studio source code, UI, Android runtime, plugins, and clean-room modules are owned by **LogosForge Studios** and governed exclusively by [LICENSE](LICENSE). [LICENSE-MIT](LICENSE-MIT) is retained solely as a historical attribution notice for pre-fork MIT-licensed baseline components and does not grant MIT rights over Ro-Studio or its Android implementation.
+All Ro-Studio source code, UI, Android runtime, plugins, and clean-room modules are owned by **[cyn-Devl](https://github.com/cyn-Devl)** and governed exclusively by [LICENSE](LICENSE), with full ownership and unilateral freedom transferred by original creator **Gaurav**. [LICENSE-MIT](LICENSE-MIT) is retained solely as a historical attribution notice for pre-fork MIT-licensed baseline components and does not grant MIT rights over Ro-Studio or its Android implementation.
 
 
 ## Additional Vendored & Weak-Copyleft Notices
