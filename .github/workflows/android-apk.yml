@@ -239,6 +239,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Android SDK and NDK for 32-bit builds
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.2.12479018"
+
       - name: Set up Rust (32-bit Android targets)
         uses: dtolnay/rust-toolchain@stable
         with:
