@@ -2119,9 +2119,9 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
 
     fn rail_divider(ui: &mut egui::Ui) {
         let pal = theme::current();
-        let (r, _) = ui.allocate_exact_size(Vec2::new(34.0, 5.0), Sense::hover());
+        let (r, _) = ui.allocate_exact_size(Vec2::new(64.0, 7.0), Sense::hover());
         ui.painter().hline(
-            (r.min.x + 4.0)..=(r.max.x - 4.0),
+            (r.min.x + 8.0)..=(r.max.x - 8.0),
             r.center().y,
             egui::Stroke::new(1.0, pal.divider),
         );
@@ -2129,13 +2129,13 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
 
     fn rail_content_height(icons: usize, dividers: usize) -> f32 {
         let total = icons + dividers;
-        icons as f32 * 34.0 + dividers as f32 * 5.0 + total.saturating_sub(1) as f32 * 4.0
+        icons as f32 * 50.0 + dividers as f32 * 7.0 + total.saturating_sub(1) as f32 * 4.0
     }
 
     fn snap_rail_max_height(avail_inner_h: f32) -> f32 {
-        const ROW_STEP: f32 = 34.0 + 4.0;
+        const ROW_STEP: f32 = 50.0 + 4.0;
         let full_rows = ((avail_inner_h + 4.0) / ROW_STEP).floor().max(1.0);
-        (full_rows * ROW_STEP - 4.0).max(34.0)
+        (full_rows * ROW_STEP - 4.0).max(50.0)
     }
 
     fn rail_icon_btn(
@@ -2150,17 +2150,23 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
     ) -> egui::Response {
         let pal = theme::current();
         let sense = if enabled { Sense::click() } else { Sense::hover() };
-        let (r, resp) = ui.allocate_exact_size(Vec2::splat(34.0), sense);
+        // The reference workspace uses a labelled vertical launcher, not a
+        // narrow icon-only strip. Keep a generous touch target and put the
+        // short tool name directly below its glyph.
+        let (r, resp) = ui.allocate_exact_size(Vec2::new(64.0, 50.0), sense);
         let ctx = ui.ctx().clone();
         let p = ui.painter().clone();
         let pill_r = r.shrink(1.0);
         if active {
-            p.rect_filled(pill_r, 6.0, pal.tab_active);
-            p.rect_stroke(pill_r, 6.0, egui::Stroke::new(1.2, pal.accent), egui::StrokeKind::Inside);
+            p.rect_filled(pill_r, 8.0, pal.tab_active);
+            p.rect_stroke(pill_r, 8.0, egui::Stroke::new(1.2, pal.accent), egui::StrokeKind::Inside);
         } else if enabled && resp.hovered() {
-            p.rect_filled(pill_r, 6.0, pal.hover);
+            p.rect_filled(pill_r, 8.0, pal.hover);
         }
-        let icon_r = Rect::from_center_size(r.center(), Vec2::splat(20.0));
+        let icon_r = Rect::from_center_size(
+            Pos2::new(r.center().x, r.min.y + 15.0),
+            Vec2::splat(19.0),
+        );
         let tint = if enabled { Color32::WHITE } else { Color32::WHITE.gamma_multiply(0.45) };
         let painted = plugin_icon.is_some_and(|uri| self.paint_builtin_icon(&ctx, &p, icon_r, uri, tint));
         if !painted {
@@ -2168,6 +2174,13 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             let col = if enabled { base_col } else { base_col.gamma_multiply(0.45) };
             rostudio_engine::ti::paint(&p, icon_r, fallback_icon, col);
         }
+        p.text(
+            Pos2::new(r.center().x, r.max.y - 9.0),
+            egui::Align2::CENTER_CENTER,
+            label,
+            egui::FontId::proportional(9.5),
+            if enabled { pal.text } else { pal.text_dim },
+        );
         if enabled {
             resp.on_hover_text(label)
         } else {
