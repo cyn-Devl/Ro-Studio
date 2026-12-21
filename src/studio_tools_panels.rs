@@ -955,6 +955,19 @@ impl Editor {
     // =========================================================================
 
     pub fn insert_object_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 7.0;
+            rostudio_engine::ti::paint(
+                ui.painter(),
+                egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)),
+                "plus-square",
+                pal().accent,
+            );
+            ui.add_space(17.0);
+            ui.label(RichText::new("INSERT OBJECT").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("INSTANCE BROWSER").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let playing = self.game.is_playing();
         let parent = self.insert_parent();
         let parent_path = crate::mcp::tree::path(&self.game.doc, parent);
