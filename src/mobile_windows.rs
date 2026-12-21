@@ -535,9 +535,8 @@ pub fn default_placement_for(
             let pos = Pos2::new(bounds.max.x - PLACEMENT_MARGIN - size.x, y);
             (pos, size)
         }
-        "output" | "avatar_settings" | "asset_manager" | "microprofiler" => {
-            // Stay to the left of the right-side column so Output + Properties + Explorer
-            // never overlap on standard landscape or tablet viewports.
+        "asset_manager" | "microprofiler" => {
+            // Utility panels stay to the left of the primary workspace drawer.
             let max_left_span = (bounds.width() - right_col_w - 2.0 * PLACEMENT_MARGIN - PLACEMENT_GAP)
                 .max(DEFAULT_MIN_SIZE[0].min(w_avail));
             let w = (bounds.width() * 0.48)
