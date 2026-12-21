@@ -872,6 +872,17 @@ impl Editor {
                                     act_row(ui, "list-details", "Properties", "panel_properties");
                                     act_row(ui, "terminal", "Output", "panel_output");
                                 }
+                                ui.separator();
+                                ui.label("Ribbon tabs");
+                                for hidden_tab in RibbonTab::ALL {
+                                    let visible = ed.ui.ribbon_group_visible(hidden_tab.label());
+                                    if row(ui, hidden_tab.icon(), hidden_tab.label(), true, visible) {
+                                        ed.ui.set_ribbon_group_visible(hidden_tab.label(), !visible);
+                                    }
+                                }
+                                if row(ui, "eye", "Restore all tabs", true, false) {
+                                    ed.ui.reset_ribbon_visibility();
+                                }
                                 if row(ui, "polygon", "Wireframe View", true, ed.ui.wireframe_mode) {
                                     toggle_wireframe = true;
                                     ui.close();
