@@ -435,11 +435,21 @@ impl Account {
         self.spawn(label, move |client, tx| {
             // Downloads waiting on the check (LoadAsset at Play start) go on
             // as soon as it ends, without waiting for the next frame.
-            let mut r = open(cfg.clone());
+            let mut r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| open(cfg.clone())))
+                .unwrap_or_else(|_| {
+                    Err(SignedOut::Rejected(
+                        "Roblox sign-in stopped unexpectedly. Please try again.".into(),
+                    ))
+                });
             if keep {
                 if let Err(e) = &r {
                     let _ = tx.send(Msg::Failed(e.describe()));
-                    r = Client::open(cfg);
+                    r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| Client::open(cfg)))
+                        .unwrap_or_else(|_| {
+                            Err(SignedOut::Rejected(
+                                "Restoring the previous Roblox session also stopped unexpectedly.".into(),
+                            ))
+                        });
                 }
             }
             match r {
