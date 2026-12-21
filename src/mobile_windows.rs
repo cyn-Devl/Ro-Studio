@@ -445,8 +445,9 @@ struct TitlePressState {
 /// inside `bounds` given any `existing` floating windows.
 ///
 /// Layout conventions:
-/// - The floating workspace's Explorer / Properties / Output / Toolbox / Terrain /
-///   Assistant / Assets tools share one right-side drawer, with the tool rail beside it.
+/// - Every built-in workspace panel (Explorer, Properties, Output, Toolbox,
+///   Terrain, Assistant, Assets, Avatar Settings, File Sync, MicroProfiler and
+///   RuANIMATOR) shares one right-side drawer, with the tool rail beside it.
 /// - Narrow portrait layouts keep a 28% lane for the vertical rail.
 /// - Other utility panels retain their dedicated placement and cascading behavior.
 pub fn default_placement_for(
