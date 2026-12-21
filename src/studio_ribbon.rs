@@ -808,8 +808,12 @@ impl Editor {
                             .id(plus_popup_id)
                             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
                             .show(|ui| {
-                                ui.set_min_width(200.0);
+                                ui.set_min_width(220.0);
                                 ui.spacing_mut().item_spacing.y = 2.0;
+                                egui::ScrollArea::vertical()
+                                    .max_height(460.0)
+                                    .auto_shrink([false, false])
+                                    .show(ui, |ui| {
                                 let row = |ui: &mut egui::Ui,
                                            icon: &str,
                                            label: &str,
@@ -933,6 +937,7 @@ impl Editor {
                                     toggle_wireframe = true;
                                     ui.close();
                                 }
+                                    });
                             });
                         plus_resp.on_hover_text("Quick Add & Studio Actions");
                         if let Some(a) = plus_act {
