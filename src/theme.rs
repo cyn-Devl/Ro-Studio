@@ -1001,11 +1001,12 @@ pub fn dock_style(ctx: &egui::Context) -> egui_dock::Style {
 pub fn dock_style_for_style(style: &egui::Style) -> egui_dock::Style {
     let p = current();
     let mut s = egui_dock::Style::from_egui(style);
-    s.dock_area_padding = Some(egui::Margin::same(4));
-    s.main_surface_border_stroke = Stroke::NONE;
+    // Roomier dock chrome gives each workspace panel a clearer visual boundary.
+    s.dock_area_padding = Some(egui::Margin::same(7));
+    s.main_surface_border_stroke = Stroke::new(1.0, p.border);
     s.tab_bar.bg_fill = p.chrome;
     s.tab_bar.hline_color = p.divider;
-    s.tab_bar.height = if cfg!(target_os = "android") { 28.0 } else { 26.0 };
+    s.tab_bar.height = if cfg!(target_os = "android") { 34.0 } else { 31.0 };
     s.tab_bar.corner_radius = CornerRadius {
         nw: 8,
         ne: 8,
@@ -1014,7 +1015,7 @@ pub fn dock_style_for_style(style: &egui::Style) -> egui_dock::Style {
     };
     // Left-align tabs consistently across single-tab and multi-tab dock panels.
     s.tab_bar.fill_tab_bar = false;
-    s.tab.spacing = 4.0;
+    s.tab.spacing = 6.0;
     s.tab.active.bg_fill = p.tab_active;
     s.tab.active.text_color = p.text;
     s.tab.active.outline_color = p.border;
@@ -1046,9 +1047,9 @@ pub fn dock_style_for_style(style: &egui::Style) -> egui_dock::Style {
         sw: 8,
         se: 8,
     };
-    s.tab.tab_body.inner_margin = egui::Margin::same(4);
-    s.separator.width = if cfg!(target_os = "android") { 6.0 } else { 4.0 };
-    s.separator.extra_interact_width = if cfg!(target_os = "android") { 16.0 } else { 8.0 };
+    s.tab.tab_body.inner_margin = egui::Margin::same(7);
+    s.separator.width = if cfg!(target_os = "android") { 7.0 } else { 5.0 };
+    s.separator.extra_interact_width = if cfg!(target_os = "android") { 18.0 } else { 10.0 };
     s.separator.color_idle = p.canvas;
     s.separator.color_hovered = p.accent;
     s.separator.color_dragged = p.accent_hover;
