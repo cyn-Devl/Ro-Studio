@@ -730,6 +730,43 @@ impl Editor {
 
     pub fn properties_ui(&mut self, ui: &mut egui::Ui) {
         let _p = rostudio_core::bench::scope("properties_build");
+        // A dedicated inspector header makes the Properties panel read as
+        // a distinct workspace tool, with a live selection count.
+        let selection_count = self.game.doc.selection.len();
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 6.0;
+            let icon_rect = egui::Rect::from_min_size(
+                ui.cursor().min + egui::vec2(0.0, 2.0),
+                egui::vec2(15.0, 15.0),
+            );
+            rostudio_engine::ti::paint(ui.painter(), icon_rect, "adjustments-horizontal", crate::studio_ui::theme::current().accent);
+            ui.add_space(17.0);
+            ui.label(
+                egui::RichText::new("INSPECTOR")
+                    .size(10.5)
+                    .strong()
+                    .color(crate::studio_ui::theme::current().text_muted),
+            );
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if selection_count > 0 {
+                    ui.label(
+                        egui::RichText::new(if selection_count == 1 {
+                            "1 OBJECT".to_string()
+                        } else {
+                            format!("{selection_count} OBJECTS")
+                        })
+                        .size(9.5)
+                        .strong()
+                        .color(crate::studio_ui::theme::current().accent),
+                    );
+                } else {
+                    ui.label(egui::RichText::new("NO SELECTION").size(9.5).color(crate::studio_ui::theme::current().text_dim));
+                }
+            });
+        });
+        ui.add_space(4.0);
+        ui.separator();
+        ui.add_space(4.0);
         // Studio: the filter field always, its shortcut in the hint; the
         // selection's class and name are in the panel's title.
         ui.horizontal(|ui| {
