@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.2] - In Development
+
+### Planned
+- Add selectable Floating Workspace alongside existing Desktop Workspace.
+- Add an original touch-first panel system, compact tool launcher, workspace mode persistence, and panel visibility/position controls.
+- Keep the current desktop UI as an explicit alternate mode and preserve editor state when switching.
+- Update Android version metadata to 0.0.2.
+- Clarify upstream Rustudio attribution and GPL-3.0-only distribution terms.
+
+### Status
+- Workspace switching and floating UI are planned, not implemented or tested in this commit.
+
+
 All notable changes to **Ro-Studio** are documented in this file.
 
 ## [0.0.1] - Unreleased (Pre-Public Baseline)

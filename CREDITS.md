@@ -62,3 +62,15 @@ All Ro-Studio source code, UI, Android runtime, plugins, and clean-room modules 
 | **libadrenotools** | BSD-2-Clause | Android Adreno Vulkan driver loading utilities (`https://github.com/bylaws/libadrenotools`) |
 | **libshadowhook** / **libbytehook** | MIT | Android native inline/PLT hook libraries (`https://github.com/bytedance/android-inline-hook`, `https://github.com/bytedance/bhook`) |
 | **LLVM `compiler-rt`** (`clear_cache.c`) | Apache-2.0 WITH LLVM-exception | AArch64 instruction-cache flush adapted in `vendor/luau0-src/luau/CodeGen/src/CodeAllocator.cpp` (`https://llvm.org/LICENSE.txt`) |
+
+
+## Rustudio Upstream Attribution
+
+Ro-Studio is a modified fork/derivative of Rustudio:
+- Upstream project: https://github.com/rustudio-org/rustudio
+- Upstream license: GNU GPL-3.0-only
+- Upstream authors: Rustudio contributors; retain source-file copyright and license notices
+- Ro-Studio fork/maintainer: cyn-Devl — https://github.com/cyn-Devl/Ro-Studio
+- Modifications include Android integration, packaging, UI/runtime adaptations, and other changes; document them in release notes.
+
+Rustudio's CREDITS.md identifies GPL-derived r-engine code in certain JSON and physics files. Check whether those files or derivatives occur here and preserve per-file notices. This attribution is not a complete provenance inventory.

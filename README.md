@@ -6,10 +6,10 @@
 
 **A native, high-performance Luau & `.rbxl` 3D creation engine built in Rust for Android.**
 
-[![Version](https://img.shields.io/badge/version-0.0.1-111218?style=for-the-badge&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
+[![Version](https://img.shields.io/badge/version-0.0.2-111218?style=for-the-badge&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
 [![Platform](https://img.shields.io/badge/platform-Android%2010--15-161820?style=for-the-badge&logo=android&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
 [![Engine](https://img.shields.io/badge/built%20with-Rust%20%2B%20wgpu%20%2B%20Luau-161820?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/cyn-Devl/Ro-Studio)
-[![License](https://img.shields.io/badge/license-Source--Available-F4F5F8?style=for-the-badge&labelColor=111218)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL--3.0-F4F5F8?style=for-the-badge&labelColor=111218)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WpWHUzXDsR)
 
 *Build, script, playtest, and edit `.rbxl` / `.rbxlx` experiences natively on your Android phone or tablet — no cloud streaming, no emulator lag.*
@@ -99,12 +99,12 @@ See [`docs/ANDROID.md`](docs/ANDROID.md) for the complete DEX compilation, resou
 
 ## License & Legal
 
-Ro-Studio is owned by **[cyn-Devl](https://github.com/cyn-Devl)** (`https://github.com/cyn-Devl/Ro-Studio`) and licensed under the **[Ro-Studio Source-Available License (v1.1)](LICENSE)**.
+Ro-Studio is a modified Android-focused fork/derivative of [Rustudio](https://github.com/rustudio-org/rustudio), the native Roblox place editor by Rustudio contributors. Upstream is licensed under **GNU GPL v3.0 only (GPL-3.0-only)**. Ro-Studio retains and modifies upstream-derived code; the combined derivative is distributed under GPL-3.0-only. See [LICENSE](LICENSE), [CREDITS.md](CREDITS.md), and [docs/UPSTREAM-NOTICE.md](docs/UPSTREAM-NOTICE.md).
 
-- **Allowed:** Studying the source code, building for personal non-commercial use, and submitting Pull Requests back to the official repository.
-- **Not Allowed:** Closing source and releasing forks, re-hosting or mirroring APKs, publishing renamed/rebranded forks, claiming ownership of Ro-Studio or any fork, removing primary credit to `https://github.com/cyn-Devl/Ro-Studio`, commercial redistribution, or placing Ro-Studio links behind ad-gated shorteners / paywalls.
-- **Automated License Compliance:** [`deny.toml`](deny.toml) enforces zero GPL/LGPL/AGPL dependencies in `Cargo.lock` while preserving all required third-party notices.
+- **Upstream credit:** Rustudio contributors — https://github.com/rustudio-org/rustudio
+- **Fork/maintainer:** cyn-Devl — https://github.com/cyn-Devl/Ro-Studio. Android packaging, UI/runtime changes, and other modifications are Ro-Studio changes; release notes identify them.
+- **Distribution:** provide applicable license, copyright and warranty notices, complete corresponding source, and build information as required by GPL-3.0. Do not impose additional restrictions that conflict with recipients' GPL rights.
+- **Third-party components:** retain separate license terms and notices; see CREDITS.md, LICENSE-MIT, and vendor notices.
+- **Roblox disclaimer:** Ro-Studio is independent and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox and Roblox Studio are Roblox trademarks. Do not redistribute proprietary Roblox Studio binaries or assets without authorization.
 
-Third-party open-source libraries, fonts (`Plus Jakarta Sans`, `Great Vibes`), icons (`Tabler Icons`), and unmodified MPL-2.0 crates (`symphonia`, `option-ext`) retain their respective licenses as listed in [`CREDITS.md`](CREDITS.md) and [`LICENSE-MIT`](LICENSE-MIT).
-
-*Ro-Studio is an independent project owned by cyn-Devl and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. No Roblox Studio binaries or proprietary Roblox assets are redistributed in this repository. "Roblox" and "Roblox Studio" are registered trademarks of Roblox Corporation.*
+This notice is not legal advice or a guarantee against claims. A complete source-provenance and asset audit remains necessary before distribution.
