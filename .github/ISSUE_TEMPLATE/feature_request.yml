@@ -8,7 +8,7 @@ body:
       value: |
         Thank you for helping improve **Ro-Studio for Android**!
 
-        Please review [CONTRIBUTING.md](https://github.com/ro-stud/Ro-Studio/blob/main/CONTRIBUTING.md) to understand our Android architecture and design philosophy, or discuss ideas in our [Discord server](https://discord.gg/WpWHUzXDsR).
+        Please review [CONTRIBUTING.md](https://github.com/cyn-Devl/Ro-Studio/blob/main/CONTRIBUTING.md) to understand our Android architecture and design philosophy, or discuss ideas in our [Discord server](https://discord.gg/WpWHUzXDsR).
   - type: textarea
     id: problem
     attributes:

@@ -8,7 +8,7 @@ body:
       value: |
         Thank you for reporting an issue with **Ro-Studio for Android**!
 
-        Please read [CONTRIBUTING.md](https://github.com/ro-stud/Ro-Studio/blob/main/CONTRIBUTING.md) and [docs/ANDROID.md](https://github.com/ro-stud/Ro-Studio/blob/main/docs/ANDROID.md) before submitting, or ask in our [Discord server](https://discord.gg/WpWHUzXDsR).
+        Please read [CONTRIBUTING.md](https://github.com/cyn-Devl/Ro-Studio/blob/main/CONTRIBUTING.md) and [docs/ANDROID.md](https://github.com/cyn-Devl/Ro-Studio/blob/main/docs/ANDROID.md) before submitting, or ask in our [Discord server](https://discord.gg/WpWHUzXDsR).
   - type: textarea
     id: description
     attributes:
