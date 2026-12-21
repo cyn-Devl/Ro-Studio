@@ -2,7 +2,7 @@
 //! account) and the ribbon tabs' buttons, as in an offline Studio
 //! (checks/ui/studio/ribbon-*.png).
 
-use egui::{Color32, Rect, Sense, Vec2};
+use egui::{Color32, Pos2, Rect, Sense, Vec2};
 
 use crate::app::{Editor, Tool};
 use crate::studio_ui::{run_type_key, tab_rect_key, RibbonTab, RunType};
