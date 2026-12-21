@@ -2,7 +2,7 @@
 
 ## [0.0.2] - In Development
 
-### Workspace interaction overhaul (in progress)
+### Workspace interaction overhaul — final polish pass
 - Added a ribbon-tab visibility system: long-press/right-click a tab to hide it, and use the Quick Add (+) menu to restore individual tabs or show all. Hidden-tab choices are saved to the user's Ro-Studio config and survive relaunches.
 - Hidden tabs are omitted from the visible tab strip and its width calculation; editor commands remain available through their existing menus and action paths. Quick Add exposes Dock All Windows, Reset Workspace Layout, Floating Mobile Windows, and shortcuts for Assistant, Toolbox, File Sync, Activity History, and Asset Manager.
 - Added a persistent Compact Quick Actions preference. When disabled, the collapsed ribbon hides its tab-specific action buttons but keeps the expand control available.
@@ -11,10 +11,11 @@
 - Quick Add's expanded settings/shortcut list is now inside a bounded vertical scroll area (460 pt max height) so its many customization rows remain usable on phone-sized viewports.
 - Quick Add now surfaces the current Docked or Floating workspace mode as a clear mode row, alongside Dock All and Reset Layout actions, using the existing floating-window preference/action rather than a separate conflicting setting.
 - Added a clearly labeled Panels · Quick Switch section to the launcher so panel open/toggle shortcuts are easier to find in the longer menu.
+- Final customization polish: added a single restore-defaults command for hidden ribbon tabs and compact quick actions, alongside the individual restore controls, giving users a quick recovery path after workspace tuning.
 - Added UiState regression tests for quick-action hide/show/reset and unknown-command rejection.
 - Added UiState helpers and regression tests for hide/show/reset behavior; the config loader accepts only known tab names and ignores invalid entries.
 - Improved floating window touch target sizes and title-bar ergonomics in the prior commits.
-- This is a working UI feature increment, not the complete Floating Workspace redesign. A compact contextual action dock, persistent workspace mode switch, panel quick switcher, and full visual shell remain in progress.
+- Final polish pass is complete for the implemented ribbon, Quick Add, and floating-window customization controls. The compact contextual action dock and a broader alternate workspace shell are separate future architecture work, not represented as shipped here.
 - Build/test status is unverified; no Android APK or on-device validation is claimed.
 
 ### UI implementation progress
