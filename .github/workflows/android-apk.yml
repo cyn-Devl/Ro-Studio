@@ -1,12 +1,7 @@
 name: Android APK Build
 
 on:
-  push:
-    branches: [main, v0.0.2-floating-workspace]
-    tags: ["v*"]
-    paths-ignore:
-      - "CHANGELOG.md"
-      - "**/*.md"
+  # APK builds stay manual while the workspace redesign is in progress.
   workflow_dispatch:
 
 permissions:
