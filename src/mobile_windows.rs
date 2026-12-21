@@ -1654,14 +1654,29 @@ impl MobileWindowManager {
                             ),
                         );
                         if body_rect.is_positive() {
+                            // Consistent inset workspace surface: panel contents no longer
+                            // collide with the floating card edge, and controls share a
+                            // calmer, roomier rhythm across Explorer, Properties and tools.
+                            let content_rect = body_rect.shrink2(Vec2::new(
+                                if self.touch_mode { 7.0 } else { 6.0 },
+                                if self.touch_mode { 6.0 } else { 5.0 },
+                            ));
                             let mut child_ui = ui.new_child(
                                 UiBuilder::new()
-                                    .max_rect(body_rect)
+                                    .max_rect(content_rect)
                                     .layout(egui::Layout::top_down(egui::Align::Min)),
                             );
-                            child_ui.set_clip_rect(body_rect.intersect(ui.clip_rect()));
+                            child_ui.set_clip_rect(content_rect.intersect(ui.clip_rect()));
                             child_ui.set_min_size(Vec2::ZERO);
-                            child_ui.set_max_size(body_rect.size());
+                            child_ui.set_max_size(content_rect.size());
+                            child_ui.spacing_mut().item_spacing = Vec2::new(
+                                if self.touch_mode { 7.0 } else { 6.0 },
+                                if self.touch_mode { 7.0 } else { 5.0 },
+                            );
+                            child_ui.spacing_mut().button_padding = Vec2::new(
+                                if self.touch_mode { 9.0 } else { 7.0 },
+                                if self.touch_mode { 6.0 } else { 4.0 },
+                            );
                             if expand_ease < 0.999 {
                                 child_ui.multiply_opacity(expand_ease);
                             }
