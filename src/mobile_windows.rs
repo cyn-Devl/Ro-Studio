@@ -1823,6 +1823,23 @@ mod tests {
     }
 
     #[test]
+    fn touch_workspace_chrome_has_room_for_finger_targets() {
+        assert!(TITLE_BAR_HEIGHT_TOUCH >= 40.0);
+        assert!(TITLE_BAR_HEIGHT_TOUCH > TITLE_BAR_HEIGHT_DESKTOP);
+        assert!(COLLAPSED_MIN_WIDTH >= 160.0);
+        assert!(COLLAPSED_MAX_WIDTH > COLLAPSED_MIN_WIDTH);
+
+        let title = Rect::from_min_size(Pos2::ZERO, Vec2::new(320.0, TITLE_BAR_HEIGHT_TOUCH));
+        let layout = TitleBarLayout::compute(title, true);
+        for button in layout.button_rects() {
+            assert!(button.height() >= 30.0, "touch title-bar action too small: {button:?}");
+            assert!(title.contains_rect(button), "title-bar action escapes title: {button:?}");
+        }
+        assert!(!layout.min_rect.intersects(layout.dock_rect));
+        assert!(!layout.dock_rect.intersects(layout.close_rect));
+    }
+
+    #[test]
     fn drag_and_clamp_cannot_escape_screen_bounds() {
         let bounds = tablet_bounds();
         let title_h = TITLE_BAR_HEIGHT_TOUCH;
