@@ -504,9 +504,9 @@ pub fn default_placement_for(
         .min(h_avail);
 
     let (pref_pos, pref_size) = match tab_key {
-        "explorer" => {
-            // The reference workspace keeps Explorer as a large floating drawer
-            // on the right, with the vertical panel rail immediately to its left.
+        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" => {
+            // The workspace rail switches the contents of one consistent right drawer.
+            // Each tool opens in the same place and size instead of stacking separate panels.
             let size = Vec2::new(right_col_w, (h_avail * 0.86).min(h_avail));
             let pos = Pos2::new(
                 bounds.max.x - PLACEMENT_MARGIN - size.x,
@@ -514,7 +514,7 @@ pub fn default_placement_for(
             );
             (pos, size)
         }
-        "properties" | "file_sync" => {
+        "file_sync" => {
             // Stack cleanly below an existing Explorer window if present, otherwise
             // anchor to the bottom-right so Explorer can still open above it.
             let explorer_bottom = existing
