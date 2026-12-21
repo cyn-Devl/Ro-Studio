@@ -250,7 +250,7 @@ impl Editor {
             collapsed_zone2_width(self.ui.tab)
         } else {
             // 6 tabs + "+" (26) + collapse toggle (26) + 7 inter-item gaps (5px).
-            tab_widths.iter().sum::<f32>() + 26.0 + 26.0 + 5.0 * 7.0
+            RibbonTab::ALL.iter().enumerate().filter(|(_, t)| self.ui.ribbon_group_visible(t.label())).map(|(i, _)| tab_widths[i]).sum::<f32>() + 26.0 + 26.0 + 5.0 * 7.0
         };
 
         // ── Zone 1: Left Cluster (Run type, Play/Pause/Stop, Device, Plugin Mode) ──
