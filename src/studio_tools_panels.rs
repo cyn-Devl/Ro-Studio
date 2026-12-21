@@ -1190,6 +1190,14 @@ impl Editor {
     }
 
     pub fn activity_history_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 7.0;
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "history", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("ACTIVITY HISTORY").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("UNDO / REDO").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         let playing = self.game.is_playing();
         let can_undo = self.game.doc.can_undo().map(str::to_string);
         let can_redo = self.game.doc.can_redo().map(str::to_string);
@@ -1445,6 +1453,14 @@ impl Editor {
     // =========================================================================
 
     pub fn find_in_place_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 7.0;
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "search-code", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("FIND IN SCRIPTS").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("SEARCH & REPLACE").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         ui.horizontal(|ui| {
             ui.add(
                 egui::TextEdit::singleline(&mut self.ui.tools.find_query)
@@ -1773,6 +1789,14 @@ impl Editor {
     // =========================================================================
 
     pub fn object_browser_panel_ui(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 7.0;
+            rostudio_engine::ti::paint(ui.painter(), egui::Rect::from_min_size(ui.cursor().min, egui::vec2(15.0, 15.0)), "book-open", pal().accent);
+            ui.add_space(17.0);
+            ui.label(RichText::new("OBJECT BROWSER").size(10.5).strong().color(pal().text));
+            ui.label(RichText::new("API REFERENCE").size(9.0).color(pal().text_muted));
+        });
+        ui.add_space(5.0);
         ui.horizontal(|ui| {
             if ui.selectable_label(self.ui.tools.browser_tab == 0, "Classes").clicked() {
                 self.ui.tools.browser_tab = 0;
