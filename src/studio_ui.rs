@@ -838,6 +838,23 @@ mod tests {
     }
 
     #[test]
+    fn quick_action_visibility_defaults_to_visible_and_can_be_reset() {
+        let mut ui = UiState::default();
+        assert!(ui.quick_action_visible("part"));
+        ui.set_quick_action_visible("part", false);
+        assert!(!ui.quick_action_visible("part"));
+        ui.reset_quick_action_visibility();
+        assert!(ui.quick_action_visible("part"));
+        assert!(!ui.hidden_quick_actions.contains("not-a-real-action"));
+    }
+
+    #[test]
+    fn quick_action_config_accepts_only_known_commands() {
+        assert_eq!(known_quick_action("part"), Some("part"));
+        assert_eq!(known_quick_action("made-up-command"), None);
+    }
+
+    #[test]
     fn compact_action_bar_is_enabled_by_default() {
         let ui = UiState::default();
         assert!(ui.compact_action_bar);
