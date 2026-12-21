@@ -635,6 +635,7 @@ impl Editor {
                         ed.ui_rects.insert("ribbon.collapse", cresp.rect);
                         if cresp.on_hover_text("Expand 3D Ribbon Toolbar").clicked() {
                             ed.ui.ribbon_collapsed = false;
+                            crate::studio_ui::set_ribbon_collapsed(false);
                             ed.ui.ribbon_script_auto_collapsed = false;
                             ed.ui.ribbon_script_user_expanded = true;
                         }
@@ -966,6 +967,7 @@ impl Editor {
                                 ed.ui.ribbon_script_auto_collapsed = true;
                             } else {
                                 ed.ui.ribbon_collapsed = true;
+                                crate::studio_ui::set_ribbon_collapsed(true);
                             }
                         }
                     }
