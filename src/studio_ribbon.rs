@@ -2559,7 +2559,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         // the gap between the left menu and Play controls on compact landscape screens.
         let compact_top = rect.width() < 900.0;
         let center_max_width = if compact_top {
-            (rect.width() - 148.0 - 286.0 - 28.0).max(116.0)
+            (rect.width() - 128.0 - 104.0 - 28.0).max(72.0)
         } else {
             rect.width() - 40.0
         };
@@ -2567,7 +2567,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             .order(egui::Order::Foreground)
             .pivot(if compact_top { egui::Align2::LEFT_TOP } else { egui::Align2::CENTER_TOP })
             .fixed_pos(egui::pos2(
-                if compact_top { rect.min.x + 148.0 } else { rect.center().x },
+                if compact_top { rect.min.x + 128.0 } else { rect.center().x },
                 top_y,
             ))
             .show(ctx, |ui| {
@@ -2618,25 +2618,39 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                         ui.spacing_mut().item_spacing = egui::vec2(8.0, 0.0);
                         let playing = self.game.is_playing();
                         let (enabled, _) = self.action_state(if playing { "stop" } else { "test" });
-                        let label = if playing { "■ Stop" } else { "▶ Play" };
-                        let button = ui.add_enabled(enabled, egui::Button::new(label).fill(pal.accent).corner_radius(egui::CornerRadius::same(12)));
+                        let label = if compact_top {
+                            if playing { "■" } else { "▶" }
+                        } else if playing {
+                            "■ Stop"
+                        } else {
+                            "▶ Play"
+                        };
+                        let button = ui.add_enabled(
+                            enabled,
+                            egui::Button::new(label)
+                                .min_size(if compact_top { egui::vec2(48.0, 34.0) } else { egui::vec2(88.0, 34.0) })
+                                .fill(pal.accent)
+                                .corner_radius(egui::CornerRadius::same(12)),
+                        );
                         if button.clicked() {
                             self.ui_action(ctx, if playing { "stop" } else { "test" });
                         }
-                        let run_menu = ui.button("▾");
-                        egui::Popup::menu(&run_menu)
-                            .id(egui::Id::new("ro_floating_run_type_menu"))
-                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
-                            .show(|ui| {
-                                for run_type in RunType::ALL {
-                                    if ui.selectable_label(self.ui.run_type == run_type, run_type.label()).clicked() {
-                                        self.ui.run_type = run_type;
-                                        ui.close();
+                        if !compact_top {
+                            let run_menu = ui.button("▾");
+                            egui::Popup::menu(&run_menu)
+                                .id(egui::Id::new("ro_floating_run_type_menu"))
+                                .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                                .show(|ui| {
+                                    for run_type in RunType::ALL {
+                                        if ui.selectable_label(self.ui.run_type == run_type, run_type.label()).clicked() {
+                                            self.ui.run_type = run_type;
+                                            ui.close();
+                                        }
                                     }
-                                }
-                            });
-                        let fps = ctx.input(|i| 1.0 / i.stable_dt.max(0.001));
-                        ui.label(egui::RichText::new(format!("{fps:.0} fps")).color(pal.text_muted).monospace());
+                                });
+                            let fps = ctx.input(|i| 1.0 / i.stable_dt.max(0.001));
+                            ui.label(egui::RichText::new(format!("{fps:.0} fps")).color(pal.text_muted).monospace());
+                        }
                     });
                 });
             });
