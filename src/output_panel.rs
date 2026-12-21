@@ -620,6 +620,18 @@ impl Editor {
             .corner_radius(5.0)
             .inner_margin(egui::Margin::symmetric(5, 3))
             .show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 7.0;
+                    let icon_rect = Rect::from_min_size(ui.cursor().min + Vec2::new(0.0, 1.0), Vec2::splat(15.0));
+                    rostudio_engine::ti::paint(ui.painter(), icon_rect, "terminal", pal.accent);
+                    ui.add_space(16.0);
+                    ui.label(RichText::new("OUTPUT").size(10.5).strong().color(pal.text));
+                    ui.label(RichText::new("LIVE CONSOLE").size(9.0).color(pal.text_muted));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.label(RichText::new(format!("{} LINES", self.game.log.len())).size(9.0).color(pal.text_muted));
+                    });
+                });
+                ui.add_space(3.0);
                 let avail_w = ui.available_width();
                 let narrow = avail_w < 360.0;
                 let combo_w = if narrow {
