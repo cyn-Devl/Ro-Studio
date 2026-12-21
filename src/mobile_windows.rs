@@ -463,6 +463,36 @@ pub fn default_placement_for(
     let w_avail = (bounds.width() - 2.0 * PLACEMENT_MARGIN).max(DEFAULT_MIN_SIZE[0].min(bounds.width()));
     let h_avail = (bounds.height() - 2.0 * PLACEMENT_MARGIN).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
 
+    // Portrait / narrow workspace: avoid the desktop-style side-by-side
+    // panel columns that make every panel feel cramped on a phone.
+    // Open panels as roomy, near-full-width cards with enough height to work,
+    // then let the user drag, resize, collapse, or stack them as desired.
+    if bounds.width() < 720.0 {
+        let panel_w = (bounds.width() * 0.92).min(w_avail).max(DEFAULT_MIN_SIZE[0].min(bounds.width()));
+        let panel_h = (bounds.height() * 0.62).min(h_avail).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
+        let size = Vec2::new(panel_w, panel_h);
+        let centered = Pos2::new(
+            bounds.center().x - panel_w * 0.5,
+            bounds.center().y - panel_h * 0.5,
+        );
+        let stagger = (existing.len() as f32 * 24.0).min(96.0);
+        let pos = Pos2::new(
+            (centered.x + stagger).clamp(bounds.min.x, (bounds.max.x - panel_w).max(bounds.min.x)),
+            (centered.y + stagger).clamp(bounds.min.y, (bounds.max.y - panel_h).max(bounds.min.y)),
+        );
+        let existing_rects: Vec<Rect> = existing
+            .iter()
+            .filter(|w| !w.minimized)
+            .map(|w| w.visible_rect(TITLE_BAR_HEIGHT_TOUCH))
+            .collect();
+        if overlap_area(Rect::from_min_size(pos, size), &existing_rects) <= 1.0 {
+            return (pos, size);
+        }
+        // On small screens, readable panel area is more important than
+        // forcing an artificial non-overlap layout. Cascade for clear focus.
+        return (pos, size);
+    }
+
     let right_col_w = (bounds.width() * 0.28).clamp(240.0, 340.0).min(w_avail);
     let left_col_w = (bounds.width() * 0.26).clamp(240.0, 320.0).min(w_avail);
     let bottom_h = (bounds.height() * 0.28).clamp(140.0, 240.0).min(h_avail);
