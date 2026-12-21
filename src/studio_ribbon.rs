@@ -874,6 +874,11 @@ impl Editor {
                                     act_row(ui, "list-tree", "Explorer", "panel_explorer");
                                     act_row(ui, "list-details", "Properties", "panel_properties");
                                     act_row(ui, "terminal", "Output", "panel_output");
+                                    act_row(ui, "rs-assistant", "Assistant", "panel_assistant");
+                                    act_row(ui, "tools", "Toolbox", "toolbox");
+                                    act_row(ui, "file-sync", "File Sync", "file_sync");
+                                    act_row(ui, "history", "Activity History", "activity_history");
+                                    act_row(ui, "folder-open", "Asset Manager", "asset_manager");
                                     ui.separator();
                                     ui.label("Workspace");
                                     act_row(ui, "panels-top-left", "Dock All Windows", "dock_all");
