@@ -519,58 +519,16 @@ pub fn default_placement_for(
         .min(h_avail);
 
     let (pref_pos, pref_size) = match tab_key {
-        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager" => {
-            // The workspace rail switches the contents of one consistent right drawer.
-            // Each tool opens in the same place and size instead of stacking separate panels.
+        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager"
+        | "avatar_settings" | "file_sync" | "profiler" | "anim_editor" => {
+            // Every built-in workspace tool opens in the same right-side drawer.
+            // The vertical rail remains immediately beside it; no panel is stranded
+            // in an unrelated corner of the viewport.
             let size = Vec2::new(right_col_w, (h_avail * 0.86).min(h_avail));
             let pos = Pos2::new(
                 bounds.max.x - PLACEMENT_MARGIN - size.x,
                 bounds.min.y + 72.0_f32.min((bounds.height() * 0.12).max(PLACEMENT_MARGIN)),
             );
-            (pos, size)
-        }
-        "file_sync" => {
-            // Stack cleanly below an existing Explorer window if present, otherwise
-            // anchor to the bottom-right so Explorer can still open above it.
-            let explorer_bottom = existing
-                .iter()
-                .filter(|w| !w.minimized)
-                .find(|w| w.id == "explorer" || w.tab.key() == "explorer")
-                .map(|w| w.pos[1] + w.size[1]);
-            let (y, h) = if let Some(exp_bot) = explorer_bottom {
-                let top = exp_bot + PLACEMENT_GAP;
-                let rem = (bounds.max.y - PLACEMENT_MARGIN - top).max(DEFAULT_MIN_SIZE[1].min(h_avail));
-                let h = rem.clamp(140.0, 380.0).min(h_avail);
-                (top.min(bounds.max.y - PLACEMENT_MARGIN - h), h)
-            } else {
-                let h = right_bot_h;
-                (bounds.max.y - PLACEMENT_MARGIN - h, h)
-            };
-            let size = Vec2::new(right_col_w, h);
-            let pos = Pos2::new(bounds.max.x - PLACEMENT_MARGIN - size.x, y);
-            (pos, size)
-        }
-        "microprofiler" => {
-            // Utility panels stay to the left of the primary workspace drawer.
-            let max_left_span = (bounds.width() - right_col_w - 2.0 * PLACEMENT_MARGIN - PLACEMENT_GAP)
-                .max(DEFAULT_MIN_SIZE[0].min(w_avail));
-            let w = (bounds.width() * 0.48)
-                .clamp(260.0, 560.0)
-                .min(max_left_span)
-                .min(w_avail);
-            let h = bottom_h;
-            let pos = Pos2::new(
-                bounds.min.x + PLACEMENT_MARGIN,
-                bounds.max.y - PLACEMENT_MARGIN - h,
-            );
-            (pos, Vec2::new(w, h))
-        }
-        "avatar_settings" => {
-            // Avatar settings remains a compact utility panel near the upper-left.
-            let max_top_h = (h_avail - bottom_h - PLACEMENT_GAP).max(DEFAULT_MIN_SIZE[1].min(h_avail));
-            let h = (h_avail * 0.56).clamp(180.0, 380.0).min(max_top_h).min(h_avail);
-            let size = Vec2::new(left_col_w, h);
-            let pos = Pos2::new(bounds.min.x + PLACEMENT_MARGIN, bounds.min.y + PLACEMENT_MARGIN);
             (pos, size)
         }
         _ => {
