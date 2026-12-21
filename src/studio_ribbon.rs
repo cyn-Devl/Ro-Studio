@@ -2512,8 +2512,8 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         let pill_frame = egui::Frame::new()
             .fill(bg)
             .stroke(egui::Stroke::new(1.0, pal.border))
-            .corner_radius(egui::CornerRadius::same(7))
-            .inner_margin(egui::Margin::same(4));
+            .corner_radius(egui::CornerRadius::same(12))
+            .inner_margin(egui::Margin::same(6));
 
         if self.ui.tab != RibbonTab::Plugins {
             self.plugins_tab_hidden();
@@ -2524,7 +2524,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         let mut do_toggle_cam_lock = false;
 
         // ── 1. Top-Left `[Icon] <ActiveTab> ▾` Mode-Switcher Pill ─────────────
-        let top_bar_pos = egui::pos2(rect.min.x + 8.0, rect.min.y + 8.0);
+        let top_bar_pos = egui::pos2(rect.min.x + 12.0, rect.min.y + 12.0);
         let top_bar_resp = egui::Area::new(egui::Id::new("collapsed_vp_top_bar"))
             .order(egui::Order::Background)
             .fixed_pos(top_bar_pos)
@@ -2627,7 +2627,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         rects.push(top_bar_rect);
 
         // ── 2. Left Vertical Icon Rail (clamped above joystick_zone) ──────────
-        let left_top = top_bar_rect.max.y + 8.0;
+        let left_top = top_bar_rect.max.y + 12.0;
         let left_bottom_limit = joystick_zone
             .map(|jr| jr.min.y - 8.0)
             .unwrap_or(rect.max.y - 8.0)
@@ -2648,7 +2648,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                 Self::rail_content_height(left_icons, left_dividers)
             } + 8.0;
             let left_rail_rect = egui::Rect::from_min_size(
-                egui::pos2(rect.min.x + 8.0, left_top),
+                egui::pos2(rect.min.x + 12.0, left_top),
                 Vec2::new(42.0, left_rail_h),
             );
             if !self.core_gui_overlaps_rect(left_rail_rect) {
@@ -2749,14 +2749,14 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                 Self::rail_content_height(right_icons, right_dividers)
             } + 8.0;
             let right_rail_rect = egui::Rect::from_min_size(
-                egui::pos2(rect.max.x - 8.0 - 42.0, right_top),
+                egui::pos2(rect.max.x - 12.0 - 42.0, right_top),
                 Vec2::new(42.0, right_rail_h),
             );
             if !self.core_gui_overlaps_rect(right_rail_rect) {
             let right_resp = egui::Area::new(egui::Id::new("collapsed_vp_right_rail"))
                 .order(egui::Order::Background)
                 .pivot(egui::Align2::RIGHT_TOP)
-                .fixed_pos(egui::pos2(rect.max.x - 8.0, right_top))
+                .fixed_pos(egui::pos2(rect.max.x - 12.0, right_top))
                 .show(ctx, |ui| {
                     pill_frame.show(ui, |ui| {
                         let paint_right = |ui: &mut egui::Ui, ed: &mut Editor, a: &mut Option<String>| {
