@@ -9,6 +9,7 @@
 - Added individual collapsed-ribbon command visibility controls to Quick Add, with a Restore All Quick Actions option. Hidden command choices are saved to user config, validated against a known-action allowlist, and affect only the compact quick-action strip (full ribbon commands and other action paths remain intact).
 - Ribbon expanded/collapsed preference now persists across launches, including explicit expand/collapse toolbar actions; script-mode auto-collapse remains transient and does not overwrite the user's preference.
 - Quick Add's expanded settings/shortcut list is now inside a bounded vertical scroll area (460 pt max height) so its many customization rows remain usable on phone-sized viewports.
+- Quick Add now surfaces the current Docked or Floating workspace mode as a clear mode row, alongside Dock All and Reset Layout actions, using the existing floating-window preference/action rather than a separate conflicting setting.
 - Added UiState regression tests for quick-action hide/show/reset and unknown-command rejection.
 - Added UiState helpers and regression tests for hide/show/reset behavior; the config loader accepts only known tab names and ignores invalid entries.
 - Improved floating window touch target sizes and title-bar ergonomics in the prior commits.
