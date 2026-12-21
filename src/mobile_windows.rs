@@ -553,6 +553,15 @@ pub fn default_placement_for(
     };
 
     let primary = clamp_pos(pref_pos);
+    if matches!(
+        tab_key,
+        "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant"
+            | "asset_manager" | "avatar_settings" | "file_sync" | "profiler" | "anim_editor"
+    ) {
+        // These are alternate contents of one drawer, not independent floating
+        // cards. Keep their geometry identical and let z-order focus the chosen tool.
+        return (primary, size);
+    }
     let existing_rects: Vec<Rect> = existing
         .iter()
         .filter(|w| !w.minimized)
