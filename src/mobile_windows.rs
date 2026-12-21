@@ -1908,6 +1908,31 @@ mod tests {
     }
 
     #[test]
+    fn every_workspace_tool_uses_the_shared_phone_drawer_lane() {
+        let bounds = Rect::from_min_size(Pos2::new(0.0, 24.0), Vec2::new(390.0, 820.0));
+        let tool_keys = [
+            "explorer",
+            "properties",
+            "output",
+            "toolbox",
+            "terrain_editor",
+            "assistant",
+            "asset_manager",
+            "avatar_settings",
+            "file_sync",
+            "profiler",
+            "anim_editor",
+        ];
+        let expected_x = default_placement_for(tool_keys[0], bounds, &[]).0.x;
+        for key in tool_keys {
+            let (pos, size) = default_placement_for(key, bounds, &[]);
+            assert!((pos.x - expected_x).abs() < 0.1, "{key} should align with the shared drawer edge");
+            assert!(size.x >= bounds.width() * 0.68 && size.x <= bounds.width() * 0.75, "{key} should reserve the tool-rail lane");
+            assert!(bounds.contains_rect(Rect::from_min_size(pos, size)), "{key} should stay inside the phone viewport");
+        }
+    }
+
+    #[test]
     fn touch_workspace_chrome_has_room_for_finger_targets() {
         assert!(TITLE_BAR_HEIGHT_TOUCH >= 54.0);
         assert!(TITLE_BAR_HEIGHT_TOUCH > TITLE_BAR_HEIGHT_DESKTOP);
