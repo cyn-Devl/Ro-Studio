@@ -170,7 +170,7 @@ impl Default for UiState {
         UiState {
             tab: RibbonTab::Home,
             ribbon_collapsed: false,
-            hidden_ribbon_groups: std::collections::HashSet::new(),
+            hidden_ribbon_groups: load_hidden_ribbon_groups(),
             compact_action_bar: true,
             active_script_ref: None,
             ribbon_script_auto_collapsed: false,
@@ -225,17 +225,56 @@ impl UiState {
         } else {
             self.hidden_ribbon_groups.insert(group);
         }
+        save_hidden_ribbon_groups(&self.hidden_ribbon_groups);
     }
 
     /// Restore all ribbon groups to their default visible state.
     pub fn reset_ribbon_visibility(&mut self) {
         self.hidden_ribbon_groups.clear();
+        save_hidden_ribbon_groups(&self.hidden_ribbon_groups);
     }
 
     /// Whether a named ribbon group should be rendered.
     pub fn ribbon_group_visible(&self, group: &'static str) -> bool {
         !self.hidden_ribbon_groups.contains(group)
     }
+
+/// Stores ribbon customization separately from Studio's project data so
+/// it follows the user between places and sessions.
+fn hidden_ribbon_file() -> PathBuf {
+    rostudio_core::paths::config().join("rostudio").join("ribbon-hidden.txt")
+}
+
+fn load_hidden_ribbon_groups() -> HashSet<&'static str> {
+    let Ok(contents) = std::fs::read_to_string(hidden_ribbon_file()) else {
+        return HashSet::new();
+    };
+    contents.lines().filter_map(|line| match line.trim() {
+        "Home" => Some("Home"),
+        "Model" => Some("Model"),
+        "Avatar" => Some("Avatar"),
+        "UI" => Some("UI"),
+        "Script" => Some("Script"),
+        "Plugins" => Some("Plugins"),
+        _ => None,
+    }).collect()
+}
+
+fn save_hidden_ribbon_groups(groups: &HashSet<&'static str>) {
+    let path = hidden_ribbon_file();
+    if let Some(parent) = path.parent() {
+        if std::fs::create_dir_all(parent).is_err() {
+            return;
+        }
+    }
+    let mut sorted: Vec<_> = groups.iter().copied().collect();
+    sorted.sort_unstable();
+    let contents = sorted.join("\n");
+    let tmp = path.with_extension("txt.tmp");
+    if std::fs::write(&tmp, contents).is_ok() {
+        let _ = std::fs::rename(tmp, path);
+    }
+}
 
     /// Returns `true` when the horizontal 3D ribbon should be collapsed (either
     /// explicitly collapsed by the user or auto-collapsed for Scripting mode).
