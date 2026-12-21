@@ -1555,7 +1555,9 @@ impl Editor {
         let mut chosen: Option<String> = None;
         ui.set_min_width(224.0);
         ui.set_max_width(280.0);
+        ui.set_width(240.0);
         ui.spacing_mut().item_spacing.y = 3.0;
+        ui.spacing_mut().button_padding = egui::vec2(12.0, 8.0);
         ui.heading("Ro Studio");
         ui.label(
             RichText::new(self.game.doc.title.as_str())
