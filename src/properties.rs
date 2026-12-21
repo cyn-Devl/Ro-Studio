@@ -827,8 +827,12 @@ impl Editor {
             ui.add_space(10.0);
             let available = ui.available_rect_before_wrap();
             let center = available.center();
-            ui.allocate_ui_at_rect(
-                egui::Rect::from_center_size(center, egui::vec2(available.width().min(260.0), 76.0)),
+            let empty_state_rect = egui::Rect::from_center_size(
+                center,
+                egui::vec2(available.width().min(260.0), 76.0),
+            );
+            ui.scope_builder(
+                egui::UiBuilder::new().max_rect(empty_state_rect),
                 |ui| {
                     ui.vertical_centered(|ui| {
                         ui.label(
