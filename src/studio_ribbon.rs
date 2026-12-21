@@ -855,46 +855,48 @@ impl Editor {
                                     enabled && rresp.clicked()
                                 };
                                 {
-                                    let mut act_row = |ui: &mut egui::Ui,
-                                                       icon: &str,
-                                                       label: &str,
-                                                       action: &'static str| {
+                                    let act_row = |ui: &mut egui::Ui,
+                                                  icon: &str,
+                                                  label: &str,
+                                                  action: &'static str| -> Option<&'static str> {
                                         let (en, active) = ed.action_state(action);
                                         if row(ui, icon, label, en, active == Some(true)) {
-                                            plus_act = Some(action);
                                             ui.close();
+                                            Some(action)
+                                        } else {
+                                            None
                                         }
                                     };
-                                    act_row(ui, "cube", "Insert Part", "part");
-                                    act_row(ui, "file-code", "Insert Script", "script");
-                                    act_row(ui, "app-window", "Insert ScreenGui", "gui");
-                                    act_row(ui, "user-plus", "Insert Character", "character");
-                                    act_row(ui, "sparkles", "Insert Object…", "insert_object");
-                                    ui.separator();
-                                    act_row(ui, "file-import", "Import Local Plugin…", "import_local_plugin");
-                                    act_row(ui, "settings", "Manage Plugins", "manage_plugins");
-                                    act_row(ui, "tools", "Toolbox", "toolbox");
-                                    act_row(ui, "mountain", "Terrain Editor", "terrain_editor");
-                                    ui.separator();
-                                    ui.label("Panels · Quick Switch");
-                                    act_row(ui, "list-tree", "Explorer", "panel_explorer");
-                                    act_row(ui, "list-details", "Properties", "panel_properties");
-                                    act_row(ui, "terminal", "Output", "panel_output");
-                                    act_row(ui, "rs-assistant", "Assistant", "panel_assistant");
-                                    act_row(ui, "file-import", "File Sync", "file_sync");
-                                    act_row(ui, "activity", "Activity History", "activity_history");
-                                    act_row(ui, "cube", "Asset Manager", "asset_manager");
-                                    ui.separator();
-                                    ui.label("Workspace");
-                                    let floating_windows = rostudio_core::rostudio_settings::mobile_floating_windows();
-                                    let mode_label = if floating_windows { "Workspace Mode: Floating" } else { "Workspace Mode: Docked" };
-                                    if row(ui, "app-window", mode_label, true, floating_windows) {
-                                        plus_act = Some("mobile_floating_windows");
-                                        ui.close();
-                                    }
-                                    act_row(ui, "app-window", "Dock All Windows", "dock_all");
-                                    act_row(ui, "cube", "Reset Workspace Layout", "reset_layout");
-                                    act_row(ui, "app-window", "Floating Mobile Windows", "mobile_floating_windows");
+if let Some(action) = act_row(ui, "cube", "Insert Part", "part") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "file-code", "Insert Script", "script") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "app-window", "Insert ScreenGui", "gui") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "user-plus", "Insert Character", "character") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "sparkles", "Insert Object…", "insert_object") { plus_act = Some(action); }
+ui.separator();
+if let Some(action) = act_row(ui, "file-import", "Import Local Plugin…", "import_local_plugin") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "settings", "Manage Plugins", "manage_plugins") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "tools", "Toolbox", "toolbox") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "mountain", "Terrain Editor", "terrain_editor") { plus_act = Some(action); }
+ui.separator();
+ui.label("Panels · Quick Switch");
+if let Some(action) = act_row(ui, "list-tree", "Explorer", "panel_explorer") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "list-details", "Properties", "panel_properties") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "terminal", "Output", "panel_output") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "rs-assistant", "Assistant", "panel_assistant") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "file-import", "File Sync", "file_sync") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "activity", "Activity History", "activity_history") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "cube", "Asset Manager", "asset_manager") { plus_act = Some(action); }
+ui.separator();
+ui.label("Workspace");
+let floating_windows = rostudio_core::rostudio_settings::mobile_floating_windows();
+let mode_label = if floating_windows { "Workspace Mode: Floating" } else { "Workspace Mode: Docked" };
+if row(ui, "app-window", mode_label, true, floating_windows) {
+plus_act = Some("mobile_floating_windows");
+ui.close();
+}
+if let Some(action) = act_row(ui, "app-window", "Dock All Windows", "dock_all") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "cube", "Reset Workspace Layout", "reset_layout") { plus_act = Some(action); }
+if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobile_floating_windows") { plus_act = Some(action); }
                                 }
                                 ui.separator();
                                 let compact_enabled = ed.ui.compact_action_bar;
