@@ -2572,9 +2572,13 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         // the gap between the left menu and Play controls on compact landscape screens.
         let compact_top = rect.width() < 900.0;
         let center_max_width = if compact_top {
-            (rect.width() - 128.0 - 180.0 - 28.0).max(72.0)
+            // Reserve the left menu capsule and the Play / account controls.
+            (rect.width() - 128.0 - 180.0 - 52.0).max(72.0)
         } else {
-            rect.width() - 40.0
+            // On desktop, the centered tool dock must fit between the left
+            // menu capsule and the separate Play + insert/account capsules.
+            // A wide max-width lets it breathe without painting underneath them.
+            (rect.width() - 660.0).max(120.0)
         };
         let center = egui::Area::new(egui::Id::new("ro_floating_tool_dock"))
             .order(egui::Order::Foreground)
