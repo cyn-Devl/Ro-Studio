@@ -2559,7 +2559,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         // the gap between the left menu and Play controls on compact landscape screens.
         let compact_top = rect.width() < 900.0;
         let center_max_width = if compact_top {
-            (rect.width() - 120.0 - 286.0 - 28.0).max(116.0)
+            (rect.width() - 148.0 - 286.0 - 28.0).max(116.0)
         } else {
             rect.width() - 40.0
         };
@@ -2567,7 +2567,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             .order(egui::Order::Foreground)
             .pivot(if compact_top { egui::Align2::LEFT_TOP } else { egui::Align2::CENTER_TOP })
             .fixed_pos(egui::pos2(
-                if compact_top { rect.min.x + 120.0 } else { rect.center().x },
+                if compact_top { rect.min.x + 148.0 } else { rect.center().x },
                 top_y,
             ))
             .show(ctx, |ui| {
