@@ -877,6 +877,7 @@ impl Editor {
                                     act_row(ui, "tools", "Toolbox", "toolbox");
                                     act_row(ui, "mountain", "Terrain Editor", "terrain_editor");
                                     ui.separator();
+                                    ui.label("Panels · Quick Switch");
                                     act_row(ui, "list-tree", "Explorer", "panel_explorer");
                                     act_row(ui, "list-details", "Properties", "panel_properties");
                                     act_row(ui, "terminal", "Output", "panel_output");
