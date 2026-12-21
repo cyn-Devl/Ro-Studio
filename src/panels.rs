@@ -97,8 +97,8 @@ pub const PLACEMENTS: &[Placement] = &[
     row("object_browser", "Object Browser", Center, &[], 0.0),
     // Left (top): Explorer & Toolbox tabbed together; Left (bottom): Output under Explorer.
     // Right: Properties, Asset Manager, and Terrain Editor tabbed together.
-    row("explorer", "Explorer", Left, &[Above("output", 0.62)], 0.24),
-    row("properties", "Properties", Right, &[TabWith("asset_manager"), TabWith("terrain_editor")], 0.24),
+    row("explorer", "Explorer", Right, &[TabWith("properties"), TabWith("asset_manager")], 0.28),
+    row("properties", "Properties", Right, &[TabWith("explorer"), TabWith("asset_manager"), TabWith("terrain_editor")], 0.28),
     row("asset_manager", "Asset Manager", Right, &[TabWith("properties"), TabWith("terrain_editor")], 0.24),
     row("terrain_editor", "Terrain Editor", Right, &[TabWith("properties"), TabWith("asset_manager")], 0.24),
     row("assistant", "Assistant", Right, &[TabWith("properties"), TabWith("asset_manager"), TabWith("terrain_editor")], 0.26),
@@ -109,8 +109,8 @@ pub const PLACEMENTS: &[Placement] = &[
     row("controller_emulator", "Controller Emulator", Right, &[], 0.2),
     row("style_editor", "Style Editor", Right, &[], 0.24),
     // Left.
-    row("toolbox", "Toolbox", Left, &[TabWith("explorer")], 0.24),
-    row("output", "Output", Left, &[Below("explorer", 0.62), Below("toolbox", 0.62)], 0.24),
+    row("toolbox", "Toolbox", Left, &[], 0.26),
+    row("output", "Output", Bottom, &[], 0.22),
     row("find_in_place", "Find in Place", Left, &[], 0.2),
     row("align", "Align", Left, &[], 0.18),
     row("insert_object", "Insert Object", Left, &[], 0.18),
