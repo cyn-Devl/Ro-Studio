@@ -988,6 +988,7 @@ impl Editor {
                             }
                         }
                     }
+                        }
                 };
 
                 ui.add_space(2.0);
