@@ -1,7 +1,11 @@
 name: Android APK Build
 
 on:
-  # APK builds stay manual while the workspace redesign is in progress.
+  # Validate source changes on pushes; APK builds remain manual while the
+  # workspace redesign is in progress.
+  push:
+    branches:
+      - v0.0.2-floating-workspace
   workflow_dispatch:
 
 permissions:
@@ -17,7 +21,6 @@ env:
 
 jobs:
   android-checks:
-    if: github.event_name == 'workflow_dispatch'
     name: Android Checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -753,9 +756,8 @@ jobs:
           retention-days: 3
 
   release-android:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')
     name: Publish Android APKs to GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
     needs: [universal-apk]
     runs-on: ubuntu-latest
     permissions:
