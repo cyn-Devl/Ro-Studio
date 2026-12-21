@@ -16,7 +16,7 @@
 //! stored form ("[Server] msg  —  Path.To.Script:12", which the harnesses
 //! read); this only draws them.
 
-use egui::{Color32, FontId, RichText, Sense, Vec2};
+use egui::{Color32, FontId, Rect, RichText, Sense, Vec2};
 
 use crate::app::{Editor, Level, LogLine};
 use rostudio_engine::runtime::{error_origin, STACK_MARK};
