@@ -2650,10 +2650,12 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
 
         // Right-side tool rail: when Explorer is open, the rail docks immediately
         // to its left; when closed, it returns to the viewport's right edge.
-        let explorer_open = self.ui.panels_open.contains("Explorer");
-        let explorer_width = (rect.width() * 0.37).clamp(360.0, 620.0).min((rect.width() - 90.0).max(180.0));
-        let rail_right = if explorer_open {
-            rect.max.x - explorer_width - 10.0
+        let drawer_open = ["Explorer", "Properties", "Output", "Toolbox", "Terrain Editor", "Assistant"]
+            .iter()
+            .any(|name| self.ui.panels_open.contains(name));
+        let drawer_width = (rect.width() * 0.37).clamp(360.0, 620.0).min((rect.width() - 90.0).max(180.0));
+        let rail_right = if drawer_open {
+            rect.max.x - drawer_width - 10.0
         } else {
             rect.max.x - 14.0
         };
