@@ -1852,6 +1852,12 @@ impl MobileWindowManager {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn touch_resize_corner_is_large_enough_for_finger_input() {
+        assert_eq!(super::RESIZE_CORNER_HIT, 36.0);
+        assert!(super::RESIZE_CORNER_HIT > super::RESIZE_EDGE_HIT_TOUCH);
+    }
+
     use super::*;
 
     fn tablet_bounds() -> Rect {
