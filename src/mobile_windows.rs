@@ -475,12 +475,15 @@ pub fn default_placement_for(
             // Keep a narrow but usable viewport lane for the vertical tool rail.
             // The active panel occupies the right side, just like the landscape layout.
             let panel_w = (bounds.width() * 0.72).min(w_avail).max(DEFAULT_MIN_SIZE[0].min(bounds.width()));
-            let panel_h = (bounds.height() * 0.78).min(h_avail).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
+            // Use nearly the full usable height for the active workspace
+            // drawer. The smaller top inset leaves the editor's floating
+            // toolbar visible without wasting a large strip of screen space.
+            let panel_h = (bounds.height() * 0.86).min(h_avail).max(DEFAULT_MIN_SIZE[1].min(bounds.height()));
             let size = Vec2::new(panel_w, panel_h);
+            let top_inset = 56.0_f32.min((bounds.height() * 0.09).max(PLACEMENT_MARGIN));
             let pos = Pos2::new(
                 (bounds.max.x - PLACEMENT_MARGIN - panel_w).max(bounds.min.x),
-                (bounds.min.y + 72.0_f32.min((bounds.height() * 0.12).max(PLACEMENT_MARGIN)))
-                    .min(bounds.max.y - PLACEMENT_MARGIN - panel_h),
+                (bounds.min.y + top_inset).min(bounds.max.y - PLACEMENT_MARGIN - panel_h),
             );
             return (pos, size);
         }
