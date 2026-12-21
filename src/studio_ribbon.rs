@@ -2534,9 +2534,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
                             .show(|ui| {
                                 ui.set_min_width(240.0);
-                                ui.heading("Ro Studio");
-                                ui.separator();
-                                self.studio_menu_bar(ui);
+                                self.studio_workspace_menu(ui);
                                 ui.separator();
                                 ui.label("Workspace tools");
                                 ui.horizontal_wrapped(|ui| {
