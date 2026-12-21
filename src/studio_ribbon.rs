@@ -737,6 +737,7 @@ impl Editor {
                         }
                     } else {
                         for (i, t) in RibbonTab::ALL.into_iter().enumerate() {
+                            if !ed.ui.ribbon_group_visible(t.label()) { continue; }
                             let w = tab_widths[i];
                             let (r, resp) = ui.allocate_exact_size(Vec2::new(w, 26.0), Sense::click());
                             let active = ed.ui.tab == t;
@@ -759,9 +760,17 @@ impl Editor {
                             let col = if active { pal.text } else { pal.text_muted };
                             ui.painter().text(r.center(), egui::Align2::CENTER_CENTER, t.label(), tab_font.clone(), col);
                             ed.ui_rects.insert(tab_rect_key(t), r);
-                            if resp.clicked() {
-                                ed.ui.tab = t;
-                            }
+                            if resp.clicked() { ed.ui.tab = t; }
+                            resp.context_menu(|ui| {
+                                if ui.button("Hide this tab").clicked() {
+                                    ed.ui.set_ribbon_group_visible(t.label(), false);
+                                    ui.close();
+                                }
+                                if ui.button("Show all tabs").clicked() {
+                                    ed.ui.reset_ribbon_visibility();
+                                    ui.close();
+                                }
+                            });
                         }
                         let plus_popup_id = egui::Id::new("ribbon_plus_quick_menu");
                         let plus_open = egui::Popup::is_id_open(ui.ctx(), plus_popup_id);
