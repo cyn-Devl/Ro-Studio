@@ -1488,11 +1488,11 @@ mod tests {
         }
     }
 
-    /// The organized default layout:
-    /// - Left (top): Explorer & Toolbox tabbed together.
-    /// - Left (bottom): Output directly underneath Explorer/Toolbox.
-    /// - Right: Properties tabbed with Asset Manager & Terrain Editor.
-    /// - Bottom (under Viewport): Animation Editor (RuANIMATOR).
+    /// The redesigned default layout:
+    /// - Left: Explorer and Toolbox share the hierarchy tab group.
+    /// - Right: Properties, Asset Manager and Terrain Editor share the inspector.
+    /// - Bottom: Output and diagnostics sit below the Viewport.
+    /// - Animation tools retain their own bottom workspace group.
     #[test]
     fn default_dock_from_table() {
         let mut dock = default_dock();
@@ -1501,14 +1501,15 @@ mod tests {
             let t = dock.main_surface();
             let (vp, _) = t.find_tab(&Tab::Viewport).unwrap();
             let (ex, _) = t.find_tab(&Tab::Explorer).unwrap();
+            let (tb, _) = t.find_tab(&Tab::Toolbox).unwrap();
             let (pr, _) = t.find_tab(&Tab::Properties).unwrap();
             let (out, _) = t.find_tab(&Tab::Output).unwrap();
-            // Explorer on the left (tabbed with Toolbox), Properties on the right.
+            // Explorer and Toolbox share one hierarchy group, separate from inspector.
+            assert_eq!(ex, tb);
             assert_ne!(ex.parent(), pr.parent());
-            // Output directly underneath Explorer in the left column.
-            assert_eq!(ex.parent(), out.parent());
-            assert!(matches!(t[ex.parent().unwrap()], Node::Vertical(_)));
-            assert_ne!(vp.parent(), out.parent());
+            // Output is a bottom workspace panel, not squeezed into the hierarchy column.
+            assert_eq!(vp.parent(), out.parent());
+            assert!(matches!(t[vp.parent().unwrap()], Node::Vertical(_)));
             // Root is a horizontal split separating Left / Viewport / Right.
             assert!(matches!(t[NodeIndex::root()], Node::Horizontal(_)));
         }
