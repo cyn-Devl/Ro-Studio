@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use egui::{Color32, Pos2, Rect, Stroke};
+use egui::{Color32, Pos2, Rect, Sense, Stroke, Vec2};
 
 use super::*;
 use rostudio_engine::audio::Audio;
@@ -3111,6 +3111,41 @@ impl Game {
 
         let core_scripts = self.play.as_ref().is_some_and(|s| s.game.core_scripts_active);
 
+        // Keep a native escape hatch for the Roblox menu when CoreScripts have
+        // started but their TopBar UI failed to appear (common on slower
+        // devices / partially initialized CoreGui). It opens the same native
+        // SettingsHub fallback below; it never replaces the game's controls.
+        if core_scripts && !menu && !core_menu {
+            let button_rect = Rect::from_min_size(
+                rect.min + Vec2::new(10.0, 10.0),
+                Vec2::splat(36.0),
+            );
+            self.touch.zones.ui.push(button_rect);
+            let button = ui.interact(button_rect, ui.id().with("native_play_menu_fallback"), Sense::click());
+            let fill = if button.is_pointer_button_down_on() {
+                Color32::from_rgba_unmultiplied(30, 34, 42, 245)
+            } else {
+                Color32::from_rgba_unmultiplied(24, 28, 36, 220)
+            };
+            ui.painter().rect_filled(button_rect, 8.0, fill);
+            ui.painter().rect_stroke(
+                button_rect,
+                8.0,
+                Stroke::new(1.0, Color32::from_white_alpha(65)),
+                egui::StrokeKind::Inside,
+            );
+            ui.painter().text(
+                button_rect.center(),
+                egui::Align2::CENTER_CENTER,
+                "☰",
+                egui::FontId::proportional(21.0),
+                Color32::WHITE,
+            );
+            if button.clicked() {
+                self.toggle_game_menu();
+            }
+        }
+
         // Hotbar (native fallback only when CoreScripts aren't running).
         let info = self.play_hotbar();
         if !core_scripts && backpack_on && !info.is_empty() {
@@ -3145,7 +3180,8 @@ impl Game {
                 }
             }
         }
-        if !core_scripts {
+        let native_menu_open = self.play.as_ref().is_some_and(|s| s.game.menu_open);
+        if !core_scripts || native_menu_open {
             self.game_menu(ui, rect);
             if !menu {
                 self.emote_wheel(ui, rect, &mut slots);
