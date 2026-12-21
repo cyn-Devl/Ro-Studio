@@ -11,14 +11,14 @@
 - Added UiState regression tests for quick-action hide/show/reset and unknown-command rejection.
 - Added UiState helpers and regression tests for hide/show/reset behavior; the config loader accepts only known tab names and ignores invalid entries.
 - Improved floating window touch target sizes and title-bar ergonomics in the prior commits.
-- This is a working UI feature increment, not the complete Floating Workspace redesign. Customizable per-command visibility, compact contextual action dock, mode switch/persistence, panel quick switcher, and full visual shell remain in progress.
+- This is a working UI feature increment, not the complete Floating Workspace redesign. A compact contextual action dock, persistent workspace mode switch, panel quick switcher, and full visual shell remain in progress.
 - Build/test status is unverified; no Android APK or on-device validation is claimed.
 
 ### UI implementation progress
 - Restyled floating window surfaces, focus borders, title bars, and active-window accent rails.
 - Improved Android touch ergonomics: 54 pt title bars and larger title-bar Minimize / Dock / Close hit regions.
 - Added regression assertions for touch target dimensions and title-bar control non-overlap.
-- Existing ribbon collapse and View/Window panel visibility controls can hide broad UI areas; per-command visibility customization and the new compact action dock remain planned, not implemented.
+- Existing ribbon collapse and View/Window panel visibility controls hide broad UI areas; per-command collapsed-action visibility is now implemented, while a dedicated compact action dock remains planned.
 - No Android build or on-device validation is claimed.
 
 ### Planned (not implemented yet)
