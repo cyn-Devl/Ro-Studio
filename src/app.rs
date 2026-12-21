@@ -7672,6 +7672,15 @@ impl RoStudioApp {
                         // The floating workspace uses in-viewport drawers for its
                         // right-rail tools, matching the reference layout instead of
                         // inserting them as tabs into the legacy dock.
+                        let rail_tabs = [Tab::Explorer, Tab::Properties, Tab::Output, Tab::Toolbox, Tab::TerrainEditor];
+                        let other_drawers: Vec<String> = self.mobile_windows.windows()
+                            .iter()
+                            .filter(|w| rail_tabs.contains(&w.tab) && w.tab != tab)
+                            .map(|w| w.id.clone())
+                            .collect();
+                        for id in other_drawers {
+                            self.mobile_windows.close(&id);
+                        }
                         let title = self.ed.resolved_tab_title(&tab);
                         self.mobile_windows.open_or_focus(tab, title, dock_rect);
                     } else if tab != Tab::Assistant && self.panels.restore_window(&self.dock, tab) {
