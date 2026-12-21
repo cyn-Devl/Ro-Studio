@@ -2602,7 +2602,15 @@ fn persist_ugs_prop(key: &str, v: &Value) {
         let _ = std::fs::create_dir_all(dir);
     }
     if let Ok(text) = serde_json::to_string_pretty(&map) {
-        let _ = std::fs::write(&path, text);
+        // Replace the settings file atomically. A process exit during a direct
+        // write used to leave truncated JSON, silently resetting every saved
+        // UserGameSettings value (including graphics quality) on next launch.
+        let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
+        if std::fs::write(&tmp, text).is_ok() {
+            if std::fs::rename(&tmp, &path).is_err() {
+                let _ = std::fs::remove_file(&tmp);
+            }
+        }
     }
 }
 
