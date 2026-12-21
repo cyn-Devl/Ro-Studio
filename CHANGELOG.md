@@ -12,6 +12,8 @@
 - Quick Add now surfaces the current Docked or Floating workspace mode as a clear mode row, alongside Dock All and Reset Layout actions, using the existing floating-window preference/action rather than a separate conflicting setting.
 - Added a clearly labeled Panels · Quick Switch section to the launcher so panel open/toggle shortcuts are easier to find in the longer menu.
 - Final customization polish: added a single restore-defaults command for hidden ribbon tabs and compact quick actions, alongside the individual restore controls, giving users a quick recovery path after workspace tuning.
+- Added adaptive roomy floating-panel placement for narrow phone workspaces: panels open near-full-width and substantially taller instead of using cramped desktop side columns; windows still support drag, resize, collapse, and overlap/focus behavior.
+- Added a regression test for narrow-screen panel width, usable height, and bounds containment.
 - Added UiState regression tests for quick-action hide/show/reset and unknown-command rejection.
 - Added UiState helpers and regression tests for hide/show/reset behavior; the config loader accepts only known tab names and ignores invalid entries.
 - Improved floating window touch target sizes and title-bar ergonomics in the prior commits.
