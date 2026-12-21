@@ -1077,7 +1077,7 @@ impl Editor {
                     .link(RichText::new("GitHub").size(11.5).color(theme::current().text_dim))
                     .clicked()
                 {
-                    crate::browser::open_url(ui.ctx(), "https://github.com/ro-stud/Ro-Studio");
+                    crate::browser::open_url(ui.ctx(), "https://github.com/cyn-Devl/Ro-Studio");
                 }
             });
         });
