@@ -2689,7 +2689,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     self.rail_action(ui, "mountain", "Terrain", "terrain_editor", terrain, a);
                                     self.rail_action(ui, "file-code", "Scripts", "command_bar", false, a);
                                     self.rail_action(ui, "puzzle", "Plugins", "manage_plugins", false, a);
-                                    self.rail_action(ui, "folders", "Assets", "asset_manager", false, a);
+                                    self.rail_action(ui, "folders", "Assets", "asset_manager", self.ui.panels_open.contains("Asset Manager"), a);
                                     self.rail_action(ui, "sparkles", "AI", "panel_assistant", self.ui.panels_open.contains("Assistant"), a);
                                 });
                             });
