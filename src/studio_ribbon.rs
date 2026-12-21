@@ -653,6 +653,7 @@ impl Editor {
                             } else {
                                 ribbon_icon_color(icon, &pal)
                             };
+                            if !ed.ui.quick_action_visible(action) { return; }
                             if top_icon(ui, icon, col, enabled).on_hover_text(tip).clicked() && enabled {
                                 ed.ui_action(&top_ctx, action);
                             }
@@ -889,6 +890,34 @@ impl Editor {
                                 if row(ui, "app-window", "Compact Quick Actions", true, compact_enabled) {
                                     compact_action_bar_change = Some(!compact_enabled);
                                 }
+                                ui.label("Quick action buttons");
+                                let quick_actions: [(&str, &str); 29] = [
+                                    ("part", "Insert Part"), ("terrain_editor", "Terrain Editor"),
+                                    ("character", "Character"), ("gui", "Insert GUI"),
+                                    ("script", "Insert Script"), ("import_3d", "Import 3D"),
+                                    ("group", "Group"), ("pivot", "Edit Pivot"),
+                                    ("pivot_reset", "Reset Pivot"), ("effect", "Insert Effect"),
+                                    ("attachment", "Attachment"), ("constraint", "Constraint"),
+                                    ("weld", "Weld"), ("avatar_settings", "Avatar Settings"),
+                                    ("avatar_setup", "Avatar Setup"), ("accessory_editor", "Accessory"),
+                                    ("attach_part", "Attach Part"), ("adaptive", "Adaptive"),
+                                    ("ugc_validation", "UGC Validation"), ("smart_bones", "Smart Bones"),
+                                    ("class:Frame", "Insert Frame"), ("class:TextLabel", "Insert Label"),
+                                    ("class:TextButton", "Insert Button"), ("class:TextBox", "Insert Input"),
+                                    ("format_document", "Format Document"), ("find_in_place", "Find in Place"),
+                                    ("goto_line", "Go to Line"), ("import_local_plugin", "Import Plugin"),
+                                    ("manage_plugins", "Manage Plugins"),
+                                ];
+                                for (action_key, action_label) in quick_actions {
+                                    let visible = ed.ui.quick_action_visible(action_key);
+                                    if row(ui, "app-window", action_label, true, visible) {
+                                        ed.ui.set_quick_action_visible(action_key, !visible);
+                                    }
+                                }
+                                if row(ui, "eye", "Restore all quick actions", true, false) {
+                                    ed.ui.reset_quick_action_visibility();
+                                }
+                                ui.separator();
                                 ui.label("Ribbon tabs");
                                 for hidden_tab in RibbonTab::ALL {
                                     let visible = ed.ui.ribbon_group_visible(hidden_tab.label());
