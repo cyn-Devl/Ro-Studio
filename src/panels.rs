@@ -95,10 +95,10 @@ pub const PLACEMENTS: &[Placement] = &[
     row("script", "Script", Center, &[], 0.0),
     row("subplace", "Place", Center, &[], 0.0),
     row("object_browser", "Object Browser", Center, &[], 0.0),
-    // Left (top): Explorer & Toolbox tabbed together; Left (bottom): Output under Explorer.
-    // Right: Properties, Asset Manager, and Terrain Editor tabbed together.
-    row("explorer", "Explorer", Right, &[TabWith("properties"), TabWith("asset_manager")], 0.28),
-    row("properties", "Properties", Right, &[TabWith("explorer"), TabWith("asset_manager"), TabWith("terrain_editor")], 0.28),
+    // Left: Explorer and Toolbox share the hierarchy column.
+    // Right: Properties, Asset Manager, and Terrain Editor share the inspector column.
+    row("explorer", "Explorer", Left, &[], 0.28),
+    row("properties", "Properties", Right, &[TabWith("asset_manager"), TabWith("terrain_editor")], 0.28),
     row("asset_manager", "Asset Manager", Right, &[TabWith("properties"), TabWith("terrain_editor")], 0.24),
     row("terrain_editor", "Terrain Editor", Right, &[TabWith("properties"), TabWith("asset_manager")], 0.24),
     row("assistant", "Assistant", Right, &[TabWith("properties"), TabWith("asset_manager"), TabWith("terrain_editor")], 0.26),
