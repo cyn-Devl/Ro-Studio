@@ -33,8 +33,14 @@ fn text(t: impl Into<String>, error: bool) -> J {
 
 /// POSTs one JSON-RPC message to a window; its JSON reply.
 fn post(port: u16, token: &str, body: &J) -> Result<J, String> {
-    let mut s = TcpStream::connect(("127.0.0.1", port)).map_err(|e| format!("can't reach 127.0.0.1:{port}: {e}"))?;
-    let _ = s.set_read_timeout(Some(Duration::from_secs(25 * 60)));
+    let addr = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+    let mut s = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
+        .map_err(|e| format!("can't reach the Ro-Studio MCP window at 127.0.0.1:{port} within 5 seconds: {e}"))?;
+    s.set_nodelay(true).map_err(|e| format!("couldn't configure the MCP connection: {e}"))?;
+    s.set_write_timeout(Some(Duration::from_secs(30)))
+        .map_err(|e| format!("couldn't set the MCP write timeout: {e}"))?;
+    s.set_read_timeout(Some(Duration::from_secs(25 * 60)))
+        .map_err(|e| format!("couldn't set the MCP read timeout: {e}"))?;
     let body = body.to_string();
     write!(
         s,
