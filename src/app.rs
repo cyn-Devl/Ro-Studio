@@ -7668,12 +7668,12 @@ impl RoStudioApp {
                 (None, true) => {
                     if self.ed.ui.effective_ribbon_collapsed()
                         && (cfg!(target_os = "android") || rostudio_core::rostudio_settings::mobile_floating_windows())
-                        && matches!(tab, Tab::Explorer | Tab::Properties | Tab::Output | Tab::Toolbox | Tab::TerrainEditor | Tab::Assistant)
+                        && matches!(tab, Tab::Explorer | Tab::Properties | Tab::Output | Tab::Toolbox | Tab::TerrainEditor | Tab::Assistant | Tab::AssetManager)
                     {
                         // The floating workspace uses in-viewport drawers for its
                         // right-rail tools, matching the reference layout instead of
                         // inserting them as tabs into the legacy dock.
-                        let rail_tabs = [Tab::Explorer, Tab::Properties, Tab::Output, Tab::Toolbox, Tab::TerrainEditor, Tab::Assistant];
+                        let rail_tabs = [Tab::Explorer, Tab::Properties, Tab::Output, Tab::Toolbox, Tab::TerrainEditor, Tab::Assistant, Tab::AssetManager];
                         let other_drawers: Vec<String> = self.mobile_windows.windows()
                             .iter()
                             .filter(|w| rail_tabs.contains(&w.tab) && w.tab != tab)
