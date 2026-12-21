@@ -468,7 +468,7 @@ pub fn default_placement_for(
         let shared_drawer = matches!(
             tab_key,
             "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager"
-                | "avatar_settings" | "file_sync" | "profiler" | "anim_editor"
+                | "avatar_settings" | "file_sync" | "microprofiler | "ru_animator"
         );
         if shared_drawer {
             // Keep a narrow but usable viewport lane for the vertical tool rail.
@@ -520,7 +520,7 @@ pub fn default_placement_for(
 
     let (pref_pos, pref_size) = match tab_key {
         "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant" | "asset_manager"
-        | "avatar_settings" | "file_sync" | "profiler" | "anim_editor" => {
+        | "avatar_settings" | "file_sync" | "microprofiler | "ru_animator" => {
             // Every built-in workspace tool opens in the same right-side drawer.
             // The vertical rail remains immediately beside it; no panel is stranded
             // in an unrelated corner of the viewport.
@@ -556,7 +556,7 @@ pub fn default_placement_for(
     if matches!(
         tab_key,
         "explorer" | "properties" | "output" | "toolbox" | "terrain_editor" | "assistant"
-            | "asset_manager" | "avatar_settings" | "file_sync" | "profiler" | "anim_editor"
+            | "asset_manager" | "avatar_settings" | "file_sync" | "microprofiler | "ru_animator"
     ) {
         // These are alternate contents of one drawer, not independent floating
         // cards. Keep their geometry identical and let z-order focus the chosen tool.
@@ -1887,8 +1887,8 @@ mod tests {
             "asset_manager",
             "avatar_settings",
             "file_sync",
-            "profiler",
-            "anim_editor",
+            "microprofiler,
+            "ru_animator",
         ];
         let expected_x = default_placement_for(tool_keys[0], bounds, &[]).0.x;
         for key in tool_keys {
@@ -1912,8 +1912,8 @@ mod tests {
             "asset_manager",
             "avatar_settings",
             "file_sync",
-            "profiler",
-            "anim_editor",
+            "microprofiler,
+            "ru_animator",
         ];
         let expected = default_placement_for(tool_keys[0], bounds, &[]);
         for key in tool_keys {
