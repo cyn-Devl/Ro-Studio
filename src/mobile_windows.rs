@@ -1853,6 +1853,16 @@ mod tests {
     }
 
     #[test]
+    fn narrow_phone_panels_open_roomy_and_stay_inside_bounds() {
+        let bounds = Rect::from_min_size(Pos2::new(0.0, 24.0), Vec2::new(390.0, 820.0));
+        let (pos, size) = default_placement_for("explorer", bounds, &[]);
+        assert!(size.x >= bounds.width() * 0.85, "phone panel should use most of the available width");
+        assert!(size.y >= bounds.height() * 0.55, "phone panel should provide a useful work area");
+        assert!(Rect::from_min_size(pos, size).intersects(bounds));
+        assert!(bounds.contains_rect(Rect::from_min_size(pos, size)));
+    }
+
+    #[test]
     fn touch_workspace_chrome_has_room_for_finger_targets() {
         assert!(TITLE_BAR_HEIGHT_TOUCH >= 54.0);
         assert!(TITLE_BAR_HEIGHT_TOUCH > TITLE_BAR_HEIGHT_DESKTOP);
