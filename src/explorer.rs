@@ -741,6 +741,34 @@ impl Editor {
         if let Some(p) = ui.input(|i| if i.pointer.any_pressed() { i.pointer.press_origin() } else { None }) {
             self.explorer.focused = panel.contains(p);
         }
+        // Clear section label separates hierarchy navigation from its controls.
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 6.0;
+            rostudio_engine::ti::paint(
+                ui.painter(),
+                Rect::from_min_size(ui.cursor().min + Vec2::new(0.0, 2.0), Vec2::splat(15.0)),
+                "list-tree",
+                pal.accent,
+            );
+            ui.add_space(17.0);
+            ui.label(RichText::new("HIERARCHY").size(10.5).strong().color(pal.text_muted));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let selected = self.game.doc.selection.len();
+                if selected > 0 {
+                    egui::Frame::new()
+                        .fill(pal.pill_bg)
+                        .stroke(Stroke::new(1.0, pal.border))
+                        .corner_radius(5.0)
+                        .inner_margin(egui::Margin::symmetric(6, 2))
+                        .show(ui, |ui| {
+                            ui.label(RichText::new(format!("{selected} selected")).size(10.0).color(pal.text));
+                        });
+                }
+            });
+        });
+        ui.add_space(4.0);
+        ui.separator();
+        ui.add_space(4.0);
         // Active Play session: let the user choose which DataModel (Server or Client 1..N) Explorer inspects.
         let in_play_mode = self
             .game
