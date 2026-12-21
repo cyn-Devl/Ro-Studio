@@ -1221,7 +1221,7 @@ impl Editor {
                 ctx.data_mut(|d| d.insert_temp(egui::Id::new("reset_dock"), true));
             }
             "discord_server" => crate::browser::open_url(ctx, "https://discord.gg/WpWHUzXDsR"),
-            "github_repo" => crate::browser::open_url(ctx, "https://github.com/ro-stud/Ro-Studio"),
+            "github_repo" => crate::browser::open_url(ctx, "https://github.com/cyn-Devl/Ro-Studio"),
             "documentation" => crate::browser::open_url(ctx, "https://create.roblox.com/docs"),
             "tutorials" => crate::browser::open_url(ctx, "https://create.roblox.com/docs/tutorials"),
             "developer_forum" => crate::browser::open_url(ctx, "https://devforum.roblox.com"),
@@ -1681,7 +1681,7 @@ impl Editor {
                     crate::icons::logo(ui, 32.0);
                     ui.label(RichText::new(format!("Ro-Studio {}", env!("CARGO_PKG_VERSION"))).strong());
                     ui.label("A native Luau and .rbxl/.rbxlx 3D creation engine.");
-                    ui.label("Copyright (c) 2026 LogosForge Studios. See LICENSE & CREDITS.md.");
+                    ui.label("Copyright (c) 2026 cyn-Devl. See LICENSE & CREDITS.md.");
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
                         if ui.button("Open Source Licenses").clicked() {
@@ -1692,7 +1692,7 @@ impl Editor {
                         }
                         ui.label("·");
                         if ui.link("GitHub").clicked() {
-                            crate::browser::open_url(ctx, "https://github.com/ro-stud/Ro-Studio");
+                            crate::browser::open_url(ctx, "https://github.com/cyn-Devl/Ro-Studio");
                         }
                     });
                 });
