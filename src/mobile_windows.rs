@@ -1434,7 +1434,10 @@ impl MobileWindowManager {
                         chevron_color,
                     );
 
-                    // Title-bar action button: Minimize (−).
+                    // Title-bar action button: Minimize (−). Use a larger,
+                    // softly rounded control so the window chrome reads as one
+                    // deliberate editor surface rather than three tiny OS buttons.
+                    let control_radius = CornerRadius::same(if self.touch_mode { 9 } else { 7 });
                     let min_resp = ui
                         .interact(layout.min_rect, ui.id().with("min_btn"), Sense::click())
                         .on_hover_text("Minimize panel");
@@ -1445,18 +1448,18 @@ impl MobileWindowManager {
                     } else {
                         pal.panel_alt
                     };
-                    painter.rect_filled(layout.min_rect, CornerRadius::same(4), min_fill);
+                    painter.rect_filled(layout.min_rect, control_radius, min_fill);
                     painter.rect_stroke(
                         layout.min_rect,
-                        CornerRadius::same(4),
-                        Stroke::new(1.0, pal.border),
+                        control_radius,
+                        Stroke::new(1.0, if min_resp.hovered() { pal.border_strong } else { pal.border }),
                         StrokeKind::Inside,
                     );
                     painter.text(
                         layout.min_rect.center(),
                         Align2::CENTER_CENTER,
                         "−",
-                        FontId::proportional(if self.touch_mode { 15.0 } else { 13.5 }),
+                        FontId::proportional(if self.touch_mode { 17.0 } else { 14.0 }),
                         pal.text,
                     );
                     if min_resp.clicked() {
@@ -1474,17 +1477,17 @@ impl MobileWindowManager {
                     } else {
                         pal.panel_alt
                     };
-                    painter.rect_filled(layout.dock_rect, CornerRadius::same(4), dock_fill);
+                    painter.rect_filled(layout.dock_rect, control_radius, dock_fill);
                     painter.rect_stroke(
                         layout.dock_rect,
-                        CornerRadius::same(4),
-                        Stroke::new(1.0, pal.border),
+                        control_radius,
+                        Stroke::new(1.0, if dock_resp.hovered() { pal.border_strong } else { pal.border }),
                         StrokeKind::Inside,
                     );
                     painter.text(
                         layout.dock_rect.center(),
                         Align2::CENTER_CENTER,
-                        "Dock",
+                        "↙ Dock",
                         FontId::proportional(if self.touch_mode { 11.5 } else { 10.5 }),
                         pal.text,
                     );
@@ -1505,11 +1508,11 @@ impl MobileWindowManager {
                     } else {
                         pal.panel_alt
                     };
-                    painter.rect_filled(layout.close_rect, CornerRadius::same(4), close_fill);
+                    painter.rect_filled(layout.close_rect, control_radius, close_fill);
                     painter.rect_stroke(
                         layout.close_rect,
-                        CornerRadius::same(4),
-                        Stroke::new(1.0, pal.border),
+                        control_radius,
+                        Stroke::new(1.0, if close_resp.hovered() { pal.danger } else { pal.border }),
                         StrokeKind::Inside,
                     );
                     painter.text(
