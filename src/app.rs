@@ -7427,7 +7427,7 @@ impl RoStudioApp {
         }
         let mut dock_rect = egui::Rect::NOTHING;
         egui::CentralPanel::default()
-            .frame(egui::Frame::NONE)
+            .frame(egui::Frame::new().fill(theme::current().canvas).inner_margin(egui::Margin::same(5)))
             .show(ui, |ui| {
                 dock_rect = ui.max_rect();
                 self.ed.ui.floating_tabs.clear();
