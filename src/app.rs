@@ -7629,10 +7629,13 @@ impl RoStudioApp {
                 .find(|w| w.tab == tab)
                 .map(|w| (w.id.clone(), !w.minimized));
             let is_open = found.is_some() || mobile_id.as_ref().is_some_and(|(_, vis)| *vis);
-            let open = want.unwrap_or(!is_open);
+            let mut open = want.unwrap_or(!is_open);
             let floating_rail_tab = self.ed.ui.effective_ribbon_collapsed()
                 && (cfg!(target_os = "android") || rostudio_core::rostudio_settings::mobile_floating_windows())
                 && matches!(tab, Tab::Explorer | Tab::Properties | Tab::Output | Tab::Toolbox | Tab::TerrainEditor | Tab::Assistant | Tab::AssetManager);
+            if floating_rail_tab && mobile_id.is_none() {
+                open = true;
+            }
             if floating_rail_tab && open && mobile_id.is_none() {
                 // Migrate an already-docked rail tab into the new floating drawer
                 // the first time it is opened from the redesigned workspace.
