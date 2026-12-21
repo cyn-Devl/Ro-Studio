@@ -3,9 +3,9 @@
 ## [0.0.2] - In Development
 
 ### Workspace interaction overhaul (in progress)
-- Added a ribbon-tab visibility system: long-press/right-click a tab to hide it, and use the Quick Add (+) menu to restore individual tabs or show all.
+- Added a ribbon-tab visibility system: long-press/right-click a tab to hide it, and use the Quick Add (+) menu to restore individual tabs or show all. Hidden-tab choices are saved to the user's Ro-Studio config and survive relaunches.
 - Hidden tabs are omitted from the visible tab strip and its width calculation; editor commands remain available through their existing menus and action paths.
-- Added UiState helpers and regression tests for hide/show/reset behavior.
+- Added UiState helpers and regression tests for hide/show/reset behavior; the config loader accepts only known tab names and ignores invalid entries.
 - Improved floating window touch target sizes and title-bar ergonomics in the prior commits.
 - This is a working UI feature increment, not the complete Floating Workspace redesign. Customizable per-command visibility, compact contextual action dock, mode switch/persistence, panel quick switcher, and full visual shell remain in progress.
 - Build/test status is unverified; no Android APK or on-device validation is claimed.
