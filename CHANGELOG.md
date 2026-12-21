@@ -14,6 +14,7 @@
 - Final customization polish: added a single restore-defaults command for hidden ribbon tabs and compact quick actions, alongside the individual restore controls, giving users a quick recovery path after workspace tuning.
 - Added adaptive roomy floating-panel placement for narrow phone workspaces: panels open near-full-width and substantially taller instead of using cramped desktop side columns; windows still support drag, resize, collapse, and overlap/focus behavior.
 - Added a regression test for narrow-screen panel width, usable height, and bounds containment.
+- Enlarged floating-window corner resizing on touch devices to a 36 pt grab zone positioned outside the editor body, making it easier to resize without covering content; added a regression assertion.
 - Added UiState regression tests for quick-action hide/show/reset and unknown-command rejection.
 - Added UiState helpers and regression tests for hide/show/reset behavior; the config loader accepts only known tab names and ignores invalid entries.
 - Improved floating window touch target sizes and title-bar ergonomics in the prior commits.
