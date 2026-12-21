@@ -1458,7 +1458,11 @@ pub fn fetch_for_install(s: &Session, user_id: u64, asset_id: u64, acquire: bool
     if d.type_id != rp::PLUGIN_ASSET_TYPE {
         return Err(Failure::NotAPlugin);
     }
-    if !rp::owns(s, user_id, asset_id).unwrap_or(false) {
+    // Don't turn an inventory API/network failure into "not owned".
+    // That made owned plugins appear impossible to install when Roblox's
+    // inventory endpoint was temporarily unavailable.
+    let owned = rp::owns(s, user_id, asset_id)?;
+    if !owned {
         if acquire && d.is_free == Some(true) {
             rp::acquire_free(s, asset_id)?;
         } else {
