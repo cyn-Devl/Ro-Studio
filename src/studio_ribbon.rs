@@ -799,6 +799,7 @@ impl Editor {
                         ed.ui_rects.insert("ribbon.add", plus);
                         let mut plus_act: Option<&'static str> = None;
                         let mut toggle_wireframe = false;
+                        let mut compact_action_bar_change: Option<bool> = None;
                         egui::Popup::menu(&plus_resp)
                             .id(plus_popup_id)
                             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
@@ -878,6 +879,10 @@ impl Editor {
                                     act_row(ui, "app-window", "Floating Mobile Windows", "mobile_floating_windows");
                                 }
                                 ui.separator();
+                                let compact_enabled = ed.ui.compact_action_bar;
+                                if row(ui, "layout-dashboard", "Compact Quick Actions", true, compact_enabled) {
+                                    compact_action_bar_change = Some(!compact_enabled);
+                                }
                                 ui.label("Ribbon tabs");
                                 for hidden_tab in RibbonTab::ALL {
                                     let visible = ed.ui.ribbon_group_visible(hidden_tab.label());
@@ -899,6 +904,10 @@ impl Editor {
                         }
                         if toggle_wireframe {
                             ed.ui.wireframe_mode = !ed.ui.wireframe_mode;
+                        }
+                        if let Some(enabled) = compact_action_bar_change {
+                            ed.ui.compact_action_bar = enabled;
+                            crate::studio_ui::set_compact_action_bar(enabled);
                         }
 
                         // Collapse ribbon toolbar toggle.
