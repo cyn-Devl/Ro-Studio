@@ -886,6 +886,12 @@ impl Editor {
                                     act_row(ui, "cube", "Asset Manager", "asset_manager");
                                     ui.separator();
                                     ui.label("Workspace");
+                                    let floating_windows = rostudio_core::rostudio_settings::mobile_floating_windows();
+                                    let mode_label = if floating_windows { "Workspace Mode: Floating" } else { "Workspace Mode: Docked" };
+                                    if row(ui, "app-window", mode_label, true, floating_windows) {
+                                        plus_act = Some("mobile_floating_windows");
+                                        ui.close();
+                                    }
                                     act_row(ui, "app-window", "Dock All Windows", "dock_all");
                                     act_row(ui, "cube", "Reset Workspace Layout", "reset_layout");
                                     act_row(ui, "app-window", "Floating Mobile Windows", "mobile_floating_windows");
