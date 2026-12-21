@@ -1897,13 +1897,16 @@ mod tests {
     }
 
     #[test]
-    fn narrow_phone_panels_open_roomy_and_stay_inside_bounds() {
+    fn narrow_phone_drawers_reserve_space_for_the_tool_rail() {
         let bounds = Rect::from_min_size(Pos2::new(0.0, 24.0), Vec2::new(390.0, 820.0));
         let (pos, size) = default_placement_for("explorer", bounds, &[]);
-        assert!(size.x >= bounds.width() * 0.85, "phone panel should use most of the available width");
-        assert!(size.y >= bounds.height() * 0.55, "phone panel should provide a useful work area");
-        assert!(Rect::from_min_size(pos, size).intersects(bounds));
-        assert!(bounds.contains_rect(Rect::from_min_size(pos, size)));
+        let drawer = Rect::from_min_size(pos, size);
+        assert!(size.x >= bounds.width() * 0.68, "phone drawer should remain wide enough to work");
+        assert!(size.x <= bounds.width() * 0.75, "phone drawer must leave a lane for the tool rail");
+        assert!(size.y >= bounds.height() * 0.55, "phone drawer should provide a useful work area");
+        assert!(drawer.intersects(bounds));
+        assert!(bounds.contains_rect(drawer));
+        assert!(drawer.min.x > bounds.min.x + 40.0, "drawer should leave room for the vertical rail");
     }
 
     #[test]
