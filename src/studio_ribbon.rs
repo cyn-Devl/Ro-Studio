@@ -871,6 +871,11 @@ impl Editor {
                                     act_row(ui, "list-tree", "Explorer", "panel_explorer");
                                     act_row(ui, "list-details", "Properties", "panel_properties");
                                     act_row(ui, "terminal", "Output", "panel_output");
+                                    ui.separator();
+                                    ui.label("Workspace");
+                                    act_row(ui, "panels-top-left", "Dock All Windows", "dock_all");
+                                    act_row(ui, "layout-dashboard", "Reset Workspace Layout", "reset_layout");
+                                    act_row(ui, "app-window", "Floating Mobile Windows", "mobile_floating_windows");
                                 }
                                 ui.separator();
                                 ui.label("Ribbon tabs");
