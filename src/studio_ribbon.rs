@@ -2533,15 +2533,20 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                             .id(egui::Id::new("ro_floating_menu"))
                             .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
                             .show(|ui| {
-                                ui.set_min_width(150.0);
-                                ui.label("Workspace");
+                                ui.set_min_width(240.0);
+                                ui.heading("Ro Studio");
                                 ui.separator();
-                                for tab in RibbonTab::ALL {
-                                    if ui.selectable_label(self.ui.tab == tab, tab.label()).clicked() {
-                                        self.ui.tab = tab;
-                                        ui.close();
+                                self.studio_menu_bar(ui);
+                                ui.separator();
+                                ui.label("Workspace tools");
+                                ui.horizontal_wrapped(|ui| {
+                                    for tab in RibbonTab::ALL {
+                                        if ui.selectable_label(self.ui.tab == tab, tab.label()).clicked() {
+                                            self.ui.tab = tab;
+                                            ui.close();
+                                        }
                                     }
-                                }
+                                });
                             });
                         let undo = ui.add_enabled(self.game.doc.can_undo().is_some(), egui::Button::new("↶").fill(Color32::TRANSPARENT).stroke(egui::Stroke::NONE));
                         if undo.clicked() { self.undo(); }
@@ -2574,6 +2579,8 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                             .show(|ui| self.snap_widget(ui));
                         let focus = self.rb_icon(ui, "focus-2", None, "Focus", false, self.can_focus_or_lock_camera());
                         if focus.clicked() { self.focus_camera_on_selection(); }
+                        let fly = self.rb_icon(ui, "gamepad-2", None, "Fly", self.game.cam.fly, true);
+                        if fly.clicked() { self.game.cam.fly = !self.game.cam.fly; }
                     });
                 });
             });
