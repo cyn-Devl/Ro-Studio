@@ -171,7 +171,7 @@ impl Default for UiState {
     fn default() -> Self {
         UiState {
             tab: RibbonTab::Home,
-            ribbon_collapsed: false,
+            ribbon_collapsed: load_ribbon_collapsed(),
             hidden_ribbon_groups: load_hidden_ribbon_groups(),
             hidden_quick_actions: load_hidden_quick_actions(),
             compact_action_bar: load_compact_action_bar(),
@@ -317,6 +317,28 @@ fn save_hidden_quick_actions(actions: &HashSet<&'static str>) {
     sorted.sort_unstable();
     let tmp = path.with_extension("txt.tmp");
     if std::fs::write(&tmp, sorted.join("\n")).is_ok() {
+        let _ = std::fs::rename(tmp, path);
+    }
+}
+
+fn ribbon_collapsed_file() -> PathBuf {
+    rostudio_core::paths::config().join("rostudio").join("ribbon-collapsed.txt")
+}
+
+fn load_ribbon_collapsed() -> bool {
+    std::fs::read_to_string(ribbon_collapsed_file())
+        .ok()
+        .and_then(|v| v.trim().parse::<bool>().ok())
+        .unwrap_or(false)
+}
+
+pub fn set_ribbon_collapsed(collapsed: bool) {
+    let path = ribbon_collapsed_file();
+    if let Some(parent) = path.parent() {
+        if std::fs::create_dir_all(parent).is_err() { return; }
+    }
+    let tmp = path.with_extension("txt.tmp");
+    if std::fs::write(&tmp, collapsed.to_string()).is_ok() {
         let _ = std::fs::rename(tmp, path);
     }
 }
