@@ -812,12 +812,17 @@ fn find_page(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClie
                         if ui.add_enabled(client.is_some(), egui::Button::new("Repair")).clicked() {
                             m.repair(client.clone(), h.id);
                         }
-                    } else if h.is_free {
-                        if ui.button("Install").clicked() {
+                    } else {
+                        // Install is also valid for paid plugins already owned by
+                        // this account. The manager checks inventory before it
+                        // downloads, and never purchases a paid item automatically.
+                        let label = if h.is_free { "Install" } else { "Install if owned" };
+                        if ui.add_enabled(client.is_some(), egui::Button::new(label))
+                            .on_hover_text("Adds this plugin when it is already in your Roblox inventory. Unowned paid plugins must be purchased on the Creator Store.")
+                            .clicked()
+                        {
                             m.install(client.clone(), h.id);
                         }
-                    } else if ui.button("Buy…").on_hover_text("Paid plugins are bought on the Creator Store website").clicked() {
-                        ui.ctx().open_url(egui::OpenUrl::new_tab(format!("https://create.roblox.com/store/asset/{}", h.id)));
                     }
                     if let Some(e) = m.errors.get(&id) {
                         ui.label(RichText::new(e).small().color(pal.danger));
