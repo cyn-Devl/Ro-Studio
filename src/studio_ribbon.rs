@@ -2688,6 +2688,8 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     let terrain = self.action_state("terrain_editor").1 == Some(true);
                                     self.rail_action(ui, "mountain", "Terrain", "terrain_editor", terrain, a);
                                     self.rail_action(ui, "file-code", "Scripts", "command_bar", false, a);
+                                    let clip = self.action_state("clip_editor").1 == Some(true);
+                                    self.rail_action(ui, "movie", "Clip+", "clip_editor", clip, a);
                                     self.rail_action(ui, "puzzle", "Plugins", "manage_plugins", false, a);
                                     self.rail_action(ui, "folders", "Assets", "asset_manager", self.ui.panels_open.contains("Asset Manager"), a);
                                     self.rail_action(ui, "sparkles", "AI", "panel_assistant", self.ui.panels_open.contains("Assistant"), a);
