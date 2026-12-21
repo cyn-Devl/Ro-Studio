@@ -2728,10 +2728,10 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     self.rail_action(ui, "sparkles", "AI", "panel_assistant", self.ui.panels_open.contains("Assistant"), a);
                                     Self::rail_divider(ui);
                                     self.rail_action(ui, "user", "Avatar", "avatar_settings", self.ui.panels_open.contains("Avatar Settings"), a);
-                                    self.rail_action(ui, "refresh-cw", "File Sync", "file_sync", self.ui.panels_open.contains("File Sync"), a);
+                                    self.rail_action(ui, "refresh", "File Sync", "file_sync", self.ui.panels_open.contains("File Sync"), a);
                                     self.rail_action(ui, "activity", "Profiler", "microprofiler", self.ui.panels_open.contains("MicroProfiler"), a);
                                     self.rail_action(ui, "movie", "Animator", "ru_animator", self.ui.panels_open.contains("RuANIMATOR"), a);
-                                    self.rail_action(ui, "chart-no-axes-combined", "Graph", "graph_editor", self.ui.panels_open.contains("RuANIMATOR") && self.ui.anim.mode == crate::studio_panels::anim_editor::AnimViewMode::Graph, a);
+                                    self.rail_action(ui, "chart-line", "Graph", "graph_editor", self.ui.panels_open.contains("RuANIMATOR") && self.ui.anim.mode == crate::studio_panels::anim_editor::AnimViewMode::Graph, a);
                                     self.rail_action(ui, "bone", "Smart Bones", "smart_bones", self.ui.smart_bones.open, a);
                                 });
                             });
