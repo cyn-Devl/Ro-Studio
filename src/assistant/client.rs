@@ -645,7 +645,7 @@ fn run_openai_compat(
         }
         if settings.provider == Provider::OpenRouter {
             req = req
-                .header("HTTP-Referer", "https://github.com/ro-stud/Ro-Studio")
+                .header("HTTP-Referer", "https://github.com/cyn-Devl/Ro-Studio")
                 .header("X-Title", "Ro-Studio Assistant");
         }
         req.send_json(payload)
