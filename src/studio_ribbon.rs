@@ -2722,7 +2722,10 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
                                     self.rail_action(ui, "mountain", "Terrain", "terrain_editor", terrain, a);
                                     self.rail_action(ui, "terminal-2", "Command", "command_bar", self.action_state("command_bar").1 == Some(true), a);
                                     self.rail_action(ui, "file-code", "Analysis", "script_analysis", self.action_state("script_analysis").1 == Some(true), a);
+                                    self.rail_action(ui, "chart-dots", "Activity", "script_activity", self.action_state("script_activity").1 == Some(true), a);
                                     self.rail_action(ui, "activity", "Run Script", "run_script", self.action_state("run_script").1 == Some(true), a);
+                                    self.rail_action(ui, "palette", "Style", "style_editor", self.action_state("style_editor").1 == Some(true), a);
+                                    self.rail_action(ui, "color-swatch", "Material", "material", self.action_state("material").1 == Some(true), a);
                                     let clip = self.action_state("clip_editor").1 == Some(true);
                                     self.rail_action(ui, "movie", "Clip+", "clip_editor", clip, a);
                                     self.rail_action(ui, "puzzle", "Plugins", "manage_plugins", false, a);
