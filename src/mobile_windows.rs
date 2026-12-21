@@ -51,7 +51,7 @@ pub const RESIZE_EDGE_HIT_TOUCH: f32 = 18.0;
 /// Edge resize strip thickness in desktop mode.
 pub const RESIZE_EDGE_HIT_DESKTOP: f32 = 8.0;
 
-const WINDOW_CORNER_RADIUS: u8 = 12;
+const WINDOW_CORNER_RADIUS: u8 = 16;
 const PLACEMENT_MARGIN: f32 = 10.0;
 const PLACEMENT_GAP: f32 = 8.0;
 /// Fast ease-out cubic animation duration (155ms) for window appear and collapse/expand.
@@ -1322,10 +1322,21 @@ impl MobileWindowManager {
                     // Ro-Studio floating workspace chrome: soft card corners, a
                     // quiet surface, and a clear accent rail on the focused panel.
                     // Keep the panel body and all input / docking behavior unchanged.
-                    let rounding = CornerRadius::same(10);
+                    let rounding = CornerRadius::same(16);
                     let border_color = lerp_color(pal.border, pal.accent, focus_ease);
                     let border_width = 1.0 + 0.75 * focus_ease;
 
+                    // Layered, low-contrast shadow separates floating panels from the viewport.
+                    painter.rect_filled(
+                        win_rect.translate(Vec2::new(0.0, 7.0)),
+                        rounding,
+                        egui::Color32::from_black_alpha(42),
+                    );
+                    painter.rect_filled(
+                        win_rect.translate(Vec2::new(0.0, 3.0)),
+                        rounding,
+                        egui::Color32::from_black_alpha(28),
+                    );
                     painter.rect_filled(win_rect, rounding, pal.panel);
                     painter.rect_stroke(
                         win_rect,
@@ -1347,12 +1358,12 @@ impl MobileWindowManager {
                             se: 0,
                         }
                     };
-                    let title_bg = lerp_color(pal.chrome, pal.panel_alt, focus_ease);
+                    let title_bg = lerp_color(pal.panel_alt, pal.chrome, focus_ease);
                     painter.rect_filled(title_rect, title_rounding, title_bg);
 
                     // A narrow Ro-Studio accent rail makes the active window
                     // easy to identify without borrowing Studio's ribbon styling.
-                    let rail_w = if self.touch_mode { 3.0 } else { 2.0 };
+                    let rail_w = if self.touch_mode { 4.0 } else { 2.5 };
                     let accent_rail = Rect::from_min_max(
                         title_rect.min,
                         Pos2::new(title_rect.min.x + rail_w, title_rect.max.y),
