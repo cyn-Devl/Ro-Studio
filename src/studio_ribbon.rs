@@ -875,7 +875,6 @@ impl Editor {
                                     act_row(ui, "list-details", "Properties", "panel_properties");
                                     act_row(ui, "terminal", "Output", "panel_output");
                                     act_row(ui, "rs-assistant", "Assistant", "panel_assistant");
-                                    act_row(ui, "tools", "Toolbox", "toolbox");
                                     act_row(ui, "file-import", "File Sync", "file_sync");
                                     act_row(ui, "activity", "Activity History", "activity_history");
                                     act_row(ui, "cube", "Asset Manager", "asset_manager");
