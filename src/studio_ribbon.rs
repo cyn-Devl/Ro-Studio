@@ -2655,7 +2655,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
             .any(|name| self.ui.panels_open.contains(name));
         let drawer_width = (rect.width() * 0.37).clamp(360.0, 620.0).min((rect.width() - 90.0).max(180.0));
         let rail_right = if drawer_open {
-            rect.max.x - drawer_width - 10.0
+            rect.max.x - drawer_width - 24.0
         } else {
             rect.max.x - 14.0
         };
