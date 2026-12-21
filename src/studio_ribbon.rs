@@ -2559,7 +2559,7 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         // the gap between the left menu and Play controls on compact landscape screens.
         let compact_top = rect.width() < 900.0;
         let center_max_width = if compact_top {
-            (rect.width() - 128.0 - 104.0 - 28.0).max(72.0)
+            (rect.width() - 128.0 - 180.0 - 28.0).max(72.0)
         } else {
             rect.width() - 40.0
         };
