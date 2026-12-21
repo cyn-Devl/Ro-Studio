@@ -171,7 +171,7 @@ impl Default for UiState {
             tab: RibbonTab::Home,
             ribbon_collapsed: false,
             hidden_ribbon_groups: load_hidden_ribbon_groups(),
-            compact_action_bar: true,
+            compact_action_bar: load_compact_action_bar(),
             active_script_ref: None,
             ribbon_script_auto_collapsed: false,
             ribbon_script_user_expanded: false,
@@ -238,6 +238,28 @@ impl UiState {
     pub fn ribbon_group_visible(&self, group: &'static str) -> bool {
         !self.hidden_ribbon_groups.contains(group)
     }
+
+fn compact_action_bar_file() -> PathBuf {
+    rostudio_core::paths::config().join("rostudio").join("compact-action-bar.txt")
+}
+
+fn load_compact_action_bar() -> bool {
+    std::fs::read_to_string(compact_action_bar_file())
+        .ok()
+        .and_then(|v| v.trim().parse::<bool>().ok())
+        .unwrap_or(true)
+}
+
+pub fn set_compact_action_bar(enabled: bool) {
+    let path = compact_action_bar_file();
+    if let Some(parent) = path.parent() {
+        if std::fs::create_dir_all(parent).is_err() { return; }
+    }
+    let tmp = path.with_extension("txt.tmp");
+    if std::fs::write(&tmp, enabled.to_string()).is_ok() {
+        let _ = std::fs::rename(tmp, path);
+    }
+}
 
 /// Stores ribbon customization separately from Studio's project data so
 /// it follows the user between places and sessions.
