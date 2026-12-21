@@ -1547,6 +1547,37 @@ impl Editor {
         }
     }
 
+    /// Compact vertical menu used by the floating workspace's hamburger.
+    /// Keeps the full desktop menu tree available without recreating a second
+    /// horizontal menu bar inside the popup.
+    pub fn studio_workspace_menu(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        let mut chosen: Option<String> = None;
+        ui.set_min_width(224.0);
+        ui.set_max_width(280.0);
+        ui.spacing_mut().item_spacing.y = 3.0;
+        ui.heading("Ro Studio");
+        ui.label(
+            RichText::new(self.game.doc.title.as_str())
+                .small()
+                .color(crate::studio_ui::theme::current().text_dim),
+        );
+        ui.separator();
+        for (title, items) in MENUS {
+            let response = ui.menu_button(*title, |ui| {
+                ui.set_min_width(220.0);
+                self.menu_items(ui, items, &mut chosen);
+                if *title == "Plugins" {
+                    self.plugins_menu_toolbars(ui);
+                }
+            });
+            self.ui_rects.insert(menu_rect_key(title), response.response.rect);
+        }
+        if let Some(action) = chosen {
+            self.ui_action(&ctx, &action);
+        }
+    }
+
     fn menu_items(&mut self, ui: &mut egui::Ui, items: &'static [M], chosen: &mut Option<String>) {
         let (col, w) = menu_metrics(ui, items);
         ui.set_width(w);
