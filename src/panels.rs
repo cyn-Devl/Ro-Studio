@@ -1,10 +1,10 @@
 //! Where dock panels open, and panels popped out into their own OS windows.
 //!
-//! Placement: a table (`PLACEMENTS`), one row per panel, of where Studio
-//! docks it by default. Only the 3D view and script tabs share the centre
-//! tab group; everything else docks around it (Output at the bottom,
-//! Explorer / Properties at the right, Toolbox / Terrain Editor at the
-//! left) or goes back where it was last (`Home`, kept with the layout).
+//! Placement: a table (`PLACEMENTS`), one row per panel, of where Ro-Studio
+//! docks it by default. The 3D view and document tabs own the centre; the
+//! hierarchy and insert tools live in the left column, Properties and asset
+//! inspectors live on the right, and Output / diagnostics / animation tools
+//! live in the bottom workspace. User-arranged positions persist as Home.
 //! The rows follow app/STUDIO-PANELS.md (a survey of Studio 0.744: shipped
 //! plugins' DockWidgetPluginGuiInfo InitialDockState plus what the live
 //! Studio showed); update them from there.
@@ -95,46 +95,48 @@ pub const PLACEMENTS: &[Placement] = &[
     row("script", "Script", Center, &[], 0.0),
     row("subplace", "Place", Center, &[], 0.0),
     row("object_browser", "Object Browser", Center, &[], 0.0),
-    // Left: Explorer and Toolbox share the hierarchy column.
-    // Right: Properties, Asset Manager, and Terrain Editor share the inspector column.
-    row("explorer", "Explorer", Left, &[], 0.28),
-    row("properties", "Properties", Right, &[TabWith("asset_manager"), TabWith("terrain_editor")], 0.28),
+    // Hierarchy / creation column. Explorer and Toolbox are adjacent tabs;
+    // frequently used insert and placement tools stay with this tool group.
+    row("explorer", "Explorer", Left, &[], 0.30),
+    row("toolbox", "Toolbox", Left, &[TabWith("explorer")], 0.28),
+    row("insert_object", "Insert Object", Left, &[TabWith("toolbox"), TabWith("explorer")], 0.18),
+    row("find_in_place", "Find in Place", Left, &[TabWith("toolbox"), TabWith("explorer")], 0.18),
+    row("align", "Align", Left, &[TabWith("toolbox")], 0.18),
+    row("player_emulator", "Player Emulator", Left, &[TabWith("toolbox")], 0.2),
+    row("accessory_editor", "Accessory", Left, &[TabWith("toolbox")], 0.2),
+    row("avatar_setup", "Setup", Left, &[TabWith("toolbox")], 0.22),
+    row("localization_tools", "Localization Tools", Left, &[TabWith("toolbox")], 0.2),
+    row("activity_history", "Activity History", Left, &[TabWith("toolbox")], 0.2),
+    row("drafts", "Drafts", Left, &[TabWith("toolbox")], 0.2),
+    row("material_generator", "Material Generator", Left, &[TabWith("toolbox")], 0.22),
+    // Inspector column. Keep object properties immediately available and group
+    // the related asset / environment / collaboration inspectors beside it.
+    row("properties", "Properties", Right, &[TabWith("asset_manager"), TabWith("terrain_editor")], 0.30),
     row("asset_manager", "Asset Manager", Right, &[TabWith("properties"), TabWith("terrain_editor")], 0.24),
     row("terrain_editor", "Terrain Editor", Right, &[TabWith("properties"), TabWith("asset_manager")], 0.24),
     row("assistant", "Assistant", Right, &[TabWith("properties"), TabWith("asset_manager"), TabWith("terrain_editor")], 0.26),
     row("file_sync", "File Sync", Right, &[TabWith("properties")], 0.24),
-    row("tag_editor", "Tag Editor", Right, &[], 0.2),
-    row("collision_groups", "Collision Groups", Right, &[], 0.24),
-    row("live_collaborators", "Live Collaborators", Right, &[], 0.2),
-    row("controller_emulator", "Controller Emulator", Right, &[], 0.2),
-    row("style_editor", "Style Editor", Right, &[], 0.24),
-    // Left.
-    row("toolbox", "Toolbox", Left, &[], 0.26),
-    row("output", "Output", Bottom, &[], 0.22),
-    row("find_in_place", "Find in Place", Left, &[], 0.2),
-    row("align", "Align", Left, &[], 0.18),
-    row("insert_object", "Insert Object", Left, &[], 0.18),
-    row("perf_diagnostics", "Performance Diagnostics", Left, &[], 0.2),
-    row("script_activity", "Script Activity", Left, &[], 0.22),
-    row("task_scheduler", "Task Scheduler", Left, &[], 0.22),
-    row("localization_tools", "Localization Tools", Left, &[], 0.2),
-    row("activity_history", "Activity History", Left, &[], 0.2),
-    row("drafts", "Drafts", Left, &[], 0.2),
-    row("material_generator", "Material Generator", Left, &[], 0.22),
-    row("player_emulator", "Player Emulator", Left, &[], 0.2),
-    row("accessory_editor", "Accessory", Left, &[], 0.2),
-    row("avatar_setup", "Setup", Left, &[], 0.22),
-    // Bottom, under the 3D view (Animation Editor / RuANIMATOR and bottom tool groups).
-    row("avatar_settings", "Avatar Settings", Bottom, &[TabWith("output")], 0.24),
+    row("tag_editor", "Tag Editor", Right, &[TabWith("properties")], 0.2),
+    row("collision_groups", "Collision Groups", Right, &[TabWith("properties")], 0.24),
+    row("live_collaborators", "Live Collaborators", Right, &[TabWith("properties")], 0.2),
+    row("controller_emulator", "Controller Emulator", Right, &[TabWith("properties")], 0.2),
+    row("style_editor", "Style Editor", Right, &[TabWith("properties")], 0.24),
+    // Output and diagnostics share the bottom workspace; debugger panes stay
+    // together, while animation tools keep their own dedicated tab group.
+    row("output", "Output", Bottom, &[], 0.24),
     row("script_analysis", "Script Analysis", Bottom, &[TabWith("output")], 0.22),
     row("run_script", "Run Script", Bottom, &[TabWith("output")], 0.24),
+    row("perf_diagnostics", "Performance Diagnostics", Bottom, &[TabWith("output")], 0.2),
+    row("script_activity", "Script Activity", Bottom, &[TabWith("output")], 0.22),
+    row("task_scheduler", "Task Scheduler", Bottom, &[TabWith("output")], 0.22),
+    row("scene_analysis", "Scene Analysis", Bottom, &[TabWith("output")], 0.22),
+    row("avatar_settings", "Avatar Settings", Bottom, &[TabWith("output")], 0.24),
     row("breakpoints", "Breakpoints", Bottom, &[TabWith("watch"), TabWith("call_stack")], 0.22),
     row("watch", "Watch", Bottom, &[TabWith("breakpoints"), TabWith("call_stack")], 0.22),
     row("call_stack", "Call Stack", Bottom, &[TabWith("breakpoints"), TabWith("watch")], 0.22),
     row("material_manager", "Material Manager", Bottom, &[], 0.22),
     row("clip_editor", "Animation Editor", Bottom, &[], 0.25),
     row("ru_animator", "RuANIMATOR", Bottom, &[], 0.32),
-    row("scene_analysis", "Scene Analysis", Bottom, &[], 0.22),
     // A narrow full-width strip under all the panes.
     row("command_bar", "Command Bar", BottomFull, &[], 0.05),
     // Studio opens these floating.
