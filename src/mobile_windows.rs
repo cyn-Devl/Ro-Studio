@@ -1283,12 +1283,20 @@ impl MobileWindowManager {
                         to_focus = Some(idx);
                     }
 
-                    // Window container background & border.
-                    let rounding = CornerRadius::same(WINDOW_CORNER_RADIUS);
+                    // Ro-Studio floating workspace chrome: soft card corners, a
+                    // quiet surface, and a clear accent rail on the focused panel.
+                    // Keep the panel body and all input / docking behavior unchanged.
+                    let rounding = CornerRadius::same(10);
                     let border_color = lerp_color(pal.border, pal.accent, focus_ease);
-                    let border_width = 1.0 + 0.5 * focus_ease;
+                    let border_width = 1.0 + 0.75 * focus_ease;
 
                     painter.rect_filled(win_rect, rounding, pal.panel);
+                    painter.rect_stroke(
+                        win_rect,
+                        rounding,
+                        Stroke::new(border_width, border_color),
+                        StrokeKind::Inside,
+                    );
 
                     // Title bar background.
                     let title_rect = Rect::from_min_size(win_rect.min, Vec2::new(win_rect.width(), title_h));
@@ -1303,8 +1311,26 @@ impl MobileWindowManager {
                             se: 0,
                         }
                     };
-                    let title_bg = lerp_color(pal.bar, pal.chrome, focus_ease);
+                    let title_bg = lerp_color(pal.chrome, pal.panel_alt, focus_ease);
                     painter.rect_filled(title_rect, title_rounding, title_bg);
+
+                    // A narrow Ro-Studio accent rail makes the active window
+                    // easy to identify without borrowing Studio's ribbon styling.
+                    let rail_w = if self.touch_mode { 3.0 } else { 2.0 };
+                    let accent_rail = Rect::from_min_max(
+                        title_rect.min,
+                        Pos2::new(title_rect.min.x + rail_w, title_rect.max.y),
+                    );
+                    painter.rect_filled(
+                        accent_rail,
+                        CornerRadius {
+                            nw: WINDOW_CORNER_RADIUS,
+                            ne: 0,
+                            sw: if show_body { 0 } else { WINDOW_CORNER_RADIUS },
+                            se: 0,
+                        },
+                        lerp_color(pal.border_strong, pal.accent, focus_ease),
+                    );
 
                     if show_body {
                         painter.line_segment(
