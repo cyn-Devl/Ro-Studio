@@ -182,7 +182,15 @@ local function channel_display_name(ch)
 	return n
 end
 
+-- Channel discovery can walk the whole TextChatService tree. Keep the
+-- result between UI frames and refresh it on explicit channel-change signals.
+local cached_joinable_channels = {}
+local last_joinable_scan = -math.huge
 local function joinable_channels()
+	if os.clock() - last_joinable_scan < 0.35 then
+		return cached_joinable_channels
+	end
+	last_joinable_scan = os.clock()
 	local T = get_tcs()
 	local lp = svc.Players.LocalPlayer
 	if not lp then return {} end
@@ -215,7 +223,8 @@ local function joinable_channels()
 	for _, c in teams do table.insert(out, c) end
 	table.sort(others, function(a, b) return a.Name < b.Name end)
 	for _, c in others do table.insert(out, c) end
-	return out
+	cached_joinable_channels = out
+	return cached_joinable_channels
 end
 
 local function set_target_channel(ch)
@@ -2173,6 +2182,11 @@ return {
 	layout_query = layout_query,
 	set_core = set_core,
 	get_core = get_core,
-	refresh_tabs = function() last_channels_sig = ""; rebuild_channel_tabs(); update_target_chip() end,
+	refresh_tabs = function()
+		last_joinable_scan = -math.huge
+		last_channels_sig = ""
+		rebuild_channel_tabs()
+		update_target_chip()
+	end,
 	replace_emojis = replace_emojis,
 }
