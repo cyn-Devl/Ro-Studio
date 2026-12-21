@@ -401,6 +401,7 @@ fn save_hidden_ribbon_groups(groups: &HashSet<&'static str>) {
     if std::fs::write(&tmp, contents).is_ok() {
         let _ = std::fs::rename(tmp, path);
     }
+}
 
 impl UiState {
     /// Returns `true` when the horizontal 3D ribbon should be collapsed (either
