@@ -2713,7 +2713,11 @@ if let Some(action) = act_row(ui, "app-window", "Floating Mobile Windows", "mobi
         ]
         .iter()
         .any(|name| self.ui.panels_open.contains(name))
-            || self.ui.smart_bones.open;
+            // Animation and avatar editors can be hosted by the shared drawer
+            // without registering as a normal panels_open entry.
+            || self.ui.anim.anim_open
+            || self.ui.smart_bones.open
+            || self.action_state("style_editor").1 == Some(true);
         let drawer_width = if rect.width() < 720.0 {
             rect.width() * 0.72
         } else {
