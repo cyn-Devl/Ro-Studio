@@ -630,6 +630,7 @@ impl Editor {
                         ed.script_top_bar_icons(ui, script_ref, false);
                         let (dr, _) = ui.allocate_exact_size(Vec2::new(1.0, 16.0), Sense::hover());
                         ui.painter().rect_filled(dr, 0.0, pal.divider);
+                        }
                         let cresp = top_icon(ui, "chevron-down", pal.accent, true);
                         ed.ui_rects.insert("ribbon.collapse", cresp.rect);
                         if cresp.on_hover_text("Expand 3D Ribbon Toolbar").clicked() {
@@ -657,6 +658,7 @@ impl Editor {
                             }
                         };
 
+                        if ed.ui.compact_action_bar {
                         match ed.ui.tab {
                             RibbonTab::Home => {
                                 top_act(ui, ed, "cube", "Insert Part", "part");
