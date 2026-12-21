@@ -100,6 +100,8 @@ pub struct UiState {
     pub ribbon_collapsed: bool,
     /// User-hidden command groups in the ribbon. Presentation only; commands remain available in menus.
     pub hidden_ribbon_groups: std::collections::HashSet<&'static str>,
+    /// User-hidden quick-action commands; actions remain available in full ribbon and menus.
+    pub hidden_quick_actions: std::collections::HashSet<&'static str>,
     /// Keep the compact action bar visible independently of full ribbon collapse.
     pub compact_action_bar: bool,
     /// Active Script tab `Ref` when Scripting mode is currently active (transient, not persisted).
@@ -171,6 +173,7 @@ impl Default for UiState {
             tab: RibbonTab::Home,
             ribbon_collapsed: false,
             hidden_ribbon_groups: load_hidden_ribbon_groups(),
+            hidden_quick_actions: load_hidden_quick_actions(),
             compact_action_bar: load_compact_action_bar(),
             active_script_ref: None,
             ribbon_script_auto_collapsed: false,
@@ -234,10 +237,89 @@ impl UiState {
         save_hidden_ribbon_groups(&self.hidden_ribbon_groups);
     }
 
+    /// Hide or show a collapsed quick-action command; it remains available elsewhere.
+    pub fn set_quick_action_visible(&mut self, action: &'static str, visible: bool) {
+        if known_quick_action(action).is_none() { return; }
+        if visible {
+            self.hidden_quick_actions.remove(action);
+        } else {
+            self.hidden_quick_actions.insert(action);
+        }
+        save_hidden_quick_actions(&self.hidden_quick_actions);
+    }
+
+    pub fn quick_action_visible(&self, action: &str) -> bool {
+        !self.hidden_quick_actions.contains(action)
+    }
+
+    pub fn reset_quick_action_visibility(&mut self) {
+        self.hidden_quick_actions.clear();
+        save_hidden_quick_actions(&self.hidden_quick_actions);
+    }
+
     /// Whether a named ribbon group should be rendered.
     pub fn ribbon_group_visible(&self, group: &'static str) -> bool {
         !self.hidden_ribbon_groups.contains(group)
     }
+
+fn hidden_quick_actions_file() -> PathBuf {
+    rostudio_core::paths::config().join("rostudio").join("quick-actions-hidden.txt")
+}
+
+fn known_quick_action(key: &str) -> Option<&'static str> {
+    match key {
+        "part" => Some("part"),
+        "terrain_editor" => Some("terrain_editor"),
+        "character" => Some("character"),
+        "gui" => Some("gui"),
+        "script" => Some("script"),
+        "import_3d" => Some("import_3d"),
+        "group" => Some("group"),
+        "pivot" => Some("pivot"),
+        "pivot_reset" => Some("pivot_reset"),
+        "effect" => Some("effect"),
+        "attachment" => Some("attachment"),
+        "constraint" => Some("constraint"),
+        "weld" => Some("weld"),
+        "avatar_settings" => Some("avatar_settings"),
+        "avatar_setup" => Some("avatar_setup"),
+        "accessory_editor" => Some("accessory_editor"),
+        "attach_part" => Some("attach_part"),
+        "adaptive" => Some("adaptive"),
+        "ugc_validation" => Some("ugc_validation"),
+        "smart_bones" => Some("smart_bones"),
+        "class:Frame" => Some("class:Frame"),
+        "class:TextLabel" => Some("class:TextLabel"),
+        "class:TextButton" => Some("class:TextButton"),
+        "class:TextBox" => Some("class:TextBox"),
+        "format_document" => Some("format_document"),
+        "find_in_place" => Some("find_in_place"),
+        "goto_line" => Some("goto_line"),
+        "import_local_plugin" => Some("import_local_plugin"),
+        "manage_plugins" => Some("manage_plugins"),
+        _ => None,
+    }
+}
+
+fn load_hidden_quick_actions() -> HashSet<&'static str> {
+    let Ok(contents) = std::fs::read_to_string(hidden_quick_actions_file()) else {
+        return HashSet::new();
+    };
+    contents.lines().filter_map(|line| known_quick_action(line.trim())).collect()
+}
+
+fn save_hidden_quick_actions(actions: &HashSet<&'static str>) {
+    let path = hidden_quick_actions_file();
+    if let Some(parent) = path.parent() {
+        if std::fs::create_dir_all(parent).is_err() { return; }
+    }
+    let mut sorted: Vec<_> = actions.iter().copied().collect();
+    sorted.sort_unstable();
+    let tmp = path.with_extension("txt.tmp");
+    if std::fs::write(&tmp, sorted.join("\n")).is_ok() {
+        let _ = std::fs::rename(tmp, path);
+    }
+}
 
 fn compact_action_bar_file() -> PathBuf {
     rostudio_core::paths::config().join("rostudio").join("compact-action-bar.txt")
