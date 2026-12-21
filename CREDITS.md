@@ -43,7 +43,7 @@ Third-party crates under `vendor/` retain their respective license files and loc
 
 ## Ownership & Baseline Notice
 
-All Ro-Studio source code, UI, Android runtime, plugins, and clean-room modules are owned by **[cyn-Devl](https://github.com/cyn-Devl)** and governed exclusively by [LICENSE](LICENSE), with full ownership and unilateral freedom transferred by original creator **Gaurav**. [LICENSE-MIT](LICENSE-MIT) is retained solely as a historical attribution notice for pre-fork MIT-licensed baseline components and does not grant MIT rights over Ro-Studio or its Android implementation.
+Ro-Studio's maintainer and fork changes are attributed to **[cyn-Devl](https://github.com/cyn-Devl)**. Do not interpret this project-level statement as replacing upstream copyright, file-level notices, third-party licenses, or GPL rights in Rustudio-derived material. The repository also includes [LICENSE-MIT](LICENSE-MIT) as a historical baseline notice; its relationship to the current project license and the provenance of each inherited/modified file must be reviewed before a public binary release. No blanket ownership-transfer claim is made here.
 
 
 ## Additional Vendored & Weak-Copyleft Notices

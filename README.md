@@ -99,11 +99,11 @@ See [`docs/ANDROID.md`](docs/ANDROID.md) for the complete DEX compilation, resou
 
 ## License & Legal
 
-Ro-Studio is a modified Android-focused fork/derivative of [Rustudio](https://github.com/rustudio-org/rustudio), the native Roblox place editor by Rustudio contributors. Upstream is licensed under **GNU GPL v3.0 only (GPL-3.0-only)**. Ro-Studio retains and modifies upstream-derived code; the combined derivative is distributed under GPL-3.0-only. See [LICENSE](LICENSE), [CREDITS.md](CREDITS.md), and [docs/UPSTREAM-NOTICE.md](docs/UPSTREAM-NOTICE.md).
+Ro-Studio is a modified Android-focused fork/derivative of [Rustudio](https://github.com/rustudio-org/rustudio), the native Roblox place editor by Rustudio contributors. Upstream is licensed under **GNU GPL v3.0 only (GPL-3.0-only)**. Ro-Studio retains and modifies upstream-derived code. GPL-3.0 obligations apply to covered upstream-derived portions and to any combined derivative that the license requires to be distributed under GPL; do not assume a separate project license can override those obligations. The repository contains multiple historical and third-party notices, so verify file-level provenance and license compatibility before distributing a release. See [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), [CREDITS.md](CREDITS.md), and [docs/UPSTREAM-NOTICE.md](docs/UPSTREAM-NOTICE.md).
 
 - **Upstream credit:** Rustudio contributors — https://github.com/rustudio-org/rustudio
 - **Fork/maintainer:** cyn-Devl — https://github.com/cyn-Devl/Ro-Studio. Android packaging, UI/runtime changes, and other modifications are Ro-Studio changes; release notes identify them.
-- **Distribution:** provide applicable license, copyright and warranty notices, complete corresponding source, and build information as required by GPL-3.0. Do not impose additional restrictions that conflict with recipients' GPL rights.
+- **Distribution:** for GPL-covered binaries/APKs, provide the applicable license, copyright and warranty notices, and complete Corresponding Source plus required build/install materials using a GPL-compliant delivery method. Do not impose additional restrictions that conflict with GPL recipients' rights. Check whether Ro-Studio's separate Source-Available terms conflict with GPL-covered code before publishing.
 - **Third-party components:** retain separate license terms and notices; see CREDITS.md, LICENSE-MIT, and vendor notices.
 - **Roblox disclaimer:** Ro-Studio is independent and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox and Roblox Studio are Roblox trademarks. Do not redistribute proprietary Roblox Studio binaries or assets without authorization.
 
