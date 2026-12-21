@@ -330,7 +330,7 @@ fn load_ribbon_collapsed() -> bool {
     std::fs::read_to_string(ribbon_collapsed_file())
         .ok()
         .and_then(|v| v.trim().parse::<bool>().ok())
-        .unwrap_or(false)
+        .unwrap_or(true)
 }
 
 pub fn set_ribbon_collapsed(collapsed: bool) {
