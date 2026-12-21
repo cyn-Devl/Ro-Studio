@@ -7330,29 +7330,32 @@ impl RoStudioApp {
             }
 
             let mut restore_floating_ids: Vec<String> = Vec::new();
-            let status_resp = egui::Panel::bottom("status")
-                .exact_size(30.0)
-                .resizable(false)
-                .frame(
-                    egui::Frame::new()
-                        .fill(theme::current().bar)
-                        .inner_margin(egui::Margin::symmetric(8, 3)),
-                )
-                .show(ui, |ui| {
-                    self.ed.status_bar(
-                        ui,
-                        &mut self.status_info_collapsed,
-                        &minimized_items,
-                        &mut restore_floating_ids,
-                    );
-                });
-            let sr = status_resp.response.rect;
-            ui.painter().hline(sr.x_range(), sr.min.y, egui::Stroke::new(1.0, theme::current().divider));
-            self.ed.game.touch.zones.ui.push(sr);
-            if !restore_floating_ids.is_empty() {
-                ctx.data_mut(|d| {
-                    d.insert_temp(egui::Id::new("rostudio_restore_floating_ids"), restore_floating_ids);
-                });
+            if !self.ed.ui.effective_ribbon_collapsed() {
+                let status_resp = egui::Panel::bottom("status")
+                    .exact_size(30.0)
+                    .resizable(false)
+                    .frame(
+                        egui::Frame::new()
+                            .fill(theme::current().bar)
+                            .inner_margin(egui::Margin::symmetric(8, 3)),
+                    )
+                    .show(ui, |ui| {
+                        self.ed.status_bar(
+                            ui,
+                            &mut self.status_info_collapsed,
+                            &minimized_items,
+                            &mut restore_floating_ids,
+                        );
+                    });
+                let sr = status_resp.response.rect;
+                ui.painter().hline(sr.x_range(), sr.min.y, egui::Stroke::new(1.0, theme::current().divider));
+                self.ed.game.touch.zones.ui.push(sr);
+                if !restore_floating_ids.is_empty() {
+                    ctx.data_mut(|d| {
+                        d.insert_temp(egui::Id::new("rostudio_restore_floating_ids"), restore_floating_ids);
+                    });
+                }
+    
             }
         }
 
@@ -7451,6 +7454,13 @@ impl RoStudioApp {
             if let Some(card_rect) = self.ed.show_anim_split_view(&ctx, dock_rect) {
                 self.ed.mobile_window_rects.push(card_rect);
             }
+        } else if self.ed.ui.effective_ribbon_collapsed()
+            && self.ed.game.play.is_none()
+            && !self.ed.plugin_mode
+        {
+            let view_selector = self.ed.ui.show_view_selector;
+            let overlay_rects = self.ed.collapsed_viewport_toolbar(&ctx, dock_rect, None, view_selector);
+            self.ed.ui.collapsed_toolbar_rects = overlay_rects;
         }
         drop(_dock_scope);
         self.reset_document_tabs();
